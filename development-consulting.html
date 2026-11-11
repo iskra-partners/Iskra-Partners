@@ -76,14 +76,15 @@ body {
 
 /* Atmosphere */
 .bg-glow {
-  position: fixed; inset: 0;
+  position: fixed;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(150,113,60,0.055) 0%, transparent 60%),
-    radial-gradient(ellipse 80% 60% at 0% 100%, rgba(1,19,58,0.055) 0%, transparent 55%),
-    radial-gradient(ellipse 80% 60% at 100% 50%, rgba(1,19,58,0.045) 0%, transparent 55%),
-    linear-gradient(180deg, #ffffff 0%, var(--navy) 100%);
+  /* Fond uni. Le degre vertical vers var(--navy) etait fixe a l'ecran : le
+     bas de la fenetre restait toujours plus gris, quel que soit le
+     defilement, et chaque section qui passait par la paraissait teintee.
+     Seuls les paves et les en-tetes portent desormais une couleur. */
+  background: var(--navy-deep);
 }
 
 .grain {
@@ -671,7 +672,21 @@ section {
   background: var(--cream-faint);
   align-self: center;
 }
-.mobile-menu .nav-practice { padding-left: 1.1rem; }
+/* Dans le panneau mobile les entrees sont centrees : la pastille doit
+   suivre le texte, pas se caler au bord gauche du lien. Et le corps doit
+   laisser tenir « ISKRA Partners Tech » sur une ligne en 375px. */
+.mobile-menu .nav-practice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-left: 0;
+}
+.mobile-menu .nav-practice::before {
+  position: static;
+  transform: none;
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+}
 
 /* ---------- En-tete des pages interieures : pas de hero, un titre pose
    sur un filet, et le fil d'Ariane vers l'accueil. ---------- */
@@ -1111,7 +1126,10 @@ footer a:hover { color: var(--gold); }
   display: none;
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(1,19,58,0.97);
+  /* Le site est sur fond clair : le panneau doit l'etre aussi. Il etait
+     reste en bleu nuit depuis la version sombre, avec un texte lui aussi
+     en bleu nuit (--cream) — donc illisible. */
+  background: rgba(255,255,255,0.98);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   z-index: 99;
@@ -1301,32 +1319,9 @@ footer a:hover { color: var(--gold); }
 .inline-cta:hover { color: var(--gold); border-bottom-color: var(--gold); }
 .inline-cta:hover::after { transform: translateX(5px); }
 
-/* Pied de page interieur : une ligne, un bouton. L'adresse e-mail n'est
-   jamais ecrite en clair, elle vit dans le bouton. */
-.page-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-.page-cta p { font-size: 0.95rem; color: var(--cream-dim); line-height: 1.85; }
-.contact-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 1.05rem 2.6rem;
-  background: var(--cream);
-  color: var(--navy-deep);
-  text-decoration: none;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-weight: 500;
-  transition: background 0.4s var(--ease);
-}
-.contact-btn::after { content: '\2192'; transition: transform 0.35s var(--ease); }
-.contact-btn:hover { background: var(--gold); }
-.contact-btn:hover::after { transform: translateX(5px); }
-
 @media (max-width: 860px) {
   .dot-list li { font-size: 0.88rem; }
-  .contact-btn { padding: 0.95rem 2rem; font-size: 0.68rem; }
-}
+  }
 
 /* ---------- Evenements : la photo d'abord, puis la date, le titre, le propos.
    Toutes les images passent dans le meme cadre 16/10 quelle que soit leur
@@ -1342,7 +1337,9 @@ footer a:hover { color: var(--gold); }
 .ev-media {
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--navy-light);
+  /* Pas de fond : un cadre teinte se lisait comme un encadre, alors que les
+     evenements doivent rester a plat, sans pave, contrairement au metier. */
+  background: none;
 }
 .ev-media img {
   width: 100%;
@@ -1355,7 +1352,7 @@ footer a:hover { color: var(--gold); }
 /* Une affiche ou une banniere ne se recadre pas : on la montre entiere dans
    le meme cadre que les photos, posee sur le fond clair du site. Seules les
    vraies photos sont recadrees en remplissage. */
-.ev-media.is-fit { background: var(--navy); }
+.ev-media.is-fit { background: none; }
 .ev-media.is-fit img { object-fit: contain; }
 .ev-row:hover .ev-media.is-fit img { transform: none; }
 .ev-row h3 {
@@ -1445,6 +1442,51 @@ footer a:hover { color: var(--gold); }
 .page-head.is-practice.is-tech .about-p { color: rgba(255,255,255,0.82); }
 
 .page-head.is-practice.is-dev { background: var(--dev); }
+
+/* Un corps qui laisse tenir le plus long libelle — « Development
+   Consulting » — sur une seule ligne en 375px : sinon le lien occupe toute
+   la largeur et sa pastille se detache au bord gauche. Placee en fin de
+   feuille : une regle .mobile-menu a de meme specificite, declaree plus bas,
+   l'emportait sinon. */
+.mobile-menu a { font-size: 1.2rem; text-align: center; line-height: 1.3; max-width: 100%; }
+
+/* ---------- Les deux volets du pole Development Consulting — assistance
+   technique et reconstruction — sont deux sous-ensembles d'un meme metier :
+   un seul intitule de section les coiffe, et chacun porte son titre, plus
+   gros que l'intitule mais plus petit que le titre de page. ---------- */
+.sub-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 300;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  color: var(--cream);
+  margin-bottom: 0.9rem;
+}
+/* La seconde n'ouvre pas une nouvelle section : pas d'intitule, donc le
+   titre doit retrouver la hauteur qu'occupait l'en-tete. */
+section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
+@media (max-width: 860px) {
+  .sub-title { font-size: 1.35rem; }
+}
+
+/* ---------- Les deux volets du pole sont deux ensembles distincts, pas une
+   suite de paragraphes : chacun occupe son propre pave, sur un fond legerement
+   plus soutenu que la page. Sans cela toutes les informations se lisaient sur
+   un seul plan. ---------- */
+.fields { display: flex; flex-direction: column; gap: 1.2rem; }
+.field {
+  /* Un gris nettement plus soutenu que la page : --navy-light (#eceff4) ne
+     se detachait pas assez du blanc pour que le pave se lise comme tel. */
+  background: #e3e8f0;
+  padding: clamp(1.9rem, 3vw, 2.9rem);
+}
+.field .sub-title { margin-bottom: 0.7rem; }
+.field .svc-grid { border-top-color: var(--cream-faint); }
+@media (max-width: 860px) {
+  .fields { gap: 0.9rem; }
+  .field { padding: 1.5rem 1.3rem; }
+}
 </style>
 </head>
 <body>
@@ -1495,82 +1537,82 @@ footer a:hover { color: var(--gold); }
   </div>
 </section>
 
-<section id="technical-assistance">
+<section id="what-we-do">
   <div class="section-header fade-in">
-    <span class="section-label" data-i18n="lbl_ta">Technical assistance</span>
+    <span class="section-label" data-i18n="lbl_what">What we do</span>
   </div>
   <div class="band">
-    <p class="lede fade-in" data-i18n="ta_lede">Expertise for development programmes in emerging countries, across four domains.</p>
-    <div class="after-lede svc-grid">
-      <div class="svc">
-        <span class="svc-num">01</span>
-        <h3 data-i18n="d1_h">Policy and regulatory frameworks, energy sector reform</h3>
-        <ul class="dot-list">
-            <li data-i18n="d1_1">Sector diagnostics, regulatory gap assessments and alignment with EU frameworks</li>
-            <li data-i18n="d1_2">Electricity-market reform, renewable-energy permitting and energy communities</li>
-            <li data-i18n="d1_3">Institutional responsibilities, implementation barriers and regulatory recommendations</li>
-        </ul>
+    <div class="fields">
+      <div class="field" id="technical-assistance">
+      <h2 class="sub-title fade-in" data-i18n="lbl_ta">Technical assistance</h2>
+      <p class="lede fade-in" data-i18n="ta_lede">Expertise for development programmes in emerging countries, across four domains.</p>
+      <div class="after-lede svc-grid">
+        <div class="svc">
+          <span class="svc-num">01</span>
+          <h3 data-i18n="d1_h">Policy and regulatory frameworks, energy sector reform</h3>
+          <ul class="dot-list">
+              <li data-i18n="d1_1">Sector diagnostics, regulatory gap assessments and alignment with EU frameworks</li>
+              <li data-i18n="d1_2">Electricity-market reform, renewable-energy permitting and energy communities</li>
+              <li data-i18n="d1_3">Institutional responsibilities, implementation barriers and regulatory recommendations</li>
+          </ul>
+        </div>
+        <div class="svc">
+          <span class="svc-num">02</span>
+          <h3 data-i18n="d2_h">Private-sector engagement and project finance</h3>
+          <ul class="dot-list">
+              <li data-i18n="d2_1">Private-sector engagement strategies, investor outreach and partnership facilitation</li>
+              <li data-i18n="d2_2">Investment opportunity identification, project screening and investor information materials</li>
+              <li data-i18n="d2_3">Assessment of investment barriers, financing mechanisms and risk-mitigation instruments</li>
+          </ul>
+        </div>
+        <div class="svc">
+          <span class="svc-num">03</span>
+          <h3 data-i18n="d3_h">Capacity building and knowledge transfer</h3>
+          <ul class="dot-list">
+              <li data-i18n="d3_1">Training needs assessments and development of tailored learning materials</li>
+              <li data-i18n="d3_2">Applied training on energy reform, industrial decarbonisation and project preparation</li>
+          </ul>
+        </div>
+        <div class="svc">
+          <span class="svc-num">04</span>
+          <h3 data-i18n="d4_h">Energy planning and industrial decarbonisation</h3>
+          <ul class="dot-list">
+              <li data-i18n="d4_1">Energy planning, scenario analysis and investment prioritisation</li>
+              <li data-i18n="d4_2">Assessment of renewable-energy, storage and electricity-flexibility options</li>
+              <li data-i18n="d4_3">Industrial decarbonisation roadmaps, emissions analysis and CBAM assessments</li>
+          </ul>
+        </div>
       </div>
-      <div class="svc">
-        <span class="svc-num">02</span>
-        <h3 data-i18n="d2_h">Private-sector engagement and project finance</h3>
-        <ul class="dot-list">
-            <li data-i18n="d2_1">Private-sector engagement strategies, investor outreach and partnership facilitation</li>
-            <li data-i18n="d2_2">Investment opportunity identification, project screening and investor information materials</li>
-            <li data-i18n="d2_3">Assessment of investment barriers, financing mechanisms and risk-mitigation instruments</li>
-        </ul>
       </div>
-      <div class="svc">
-        <span class="svc-num">03</span>
-        <h3 data-i18n="d3_h">Capacity building and knowledge transfer</h3>
-        <ul class="dot-list">
-            <li data-i18n="d3_1">Training needs assessments and development of tailored learning materials</li>
-            <li data-i18n="d3_2">Applied training on energy reform, industrial decarbonisation and project preparation</li>
-        </ul>
+      <div class="field" id="reconstruction">
+      <h2 class="sub-title fade-in" data-i18n="lbl_recon">Ukraine reconstruction</h2>
+      <p class="lede fade-in" data-i18n="recon_lede">We prepare projects in the energy and water sectors with Ukrainian beneficiaries, international companies and specialist partners. Each project moves through four stages.</p>
+      <div class="after-lede svc-grid">
+        <div class="svc">
+          <span class="svc-num">01</span>
+          <h3 data-i18n="r1_h">Identify needs and assess project readiness</h3>
+            <p class="svc-intro" data-i18n="r1_a">Collaboration with municipal and regional authorities to identify priority recovery and reconstruction needs.</p>
+            <p class="svc-body" data-i18n="r1_b">Preliminary assessment of project maturity, beneficiary commitment and institutional responsibilities.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">02</span>
+          <h3 data-i18n="r2_h">Define scope and coordinate technical contributions</h3>
+            <p class="svc-intro" data-i18n="r2_a">Identification and mobilisation of companies and specialist partners with technologies suited to the identified needs.</p>
+            <p class="svc-body" data-i18n="r2_b">Definition of project scope, expected results and partner responsibilities, with coordination of technical, regulatory and legal inputs.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">03</span>
+          <h3 data-i18n="r3_h">Assess financing and prepare funding applications</h3>
+            <p class="svc-intro" data-i18n="r3_a">Assessment of financing eligibility and relevant grants, concessional finance, guarantees and risk-mitigation instruments.</p>
+            <p class="svc-body" data-i18n="r3_b">Preparation of project concepts and funding applications aligned with beneficiary priorities and financing institutions’ requirements.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">04</span>
+          <h3 data-i18n="r4_h">Support implementation, coordination and reporting</h3>
+            <p class="svc-intro" data-i18n="r4_a">Facilitation of coordination among beneficiaries, public authorities, participating companies and technical partners.</p>
+            <p class="svc-body" data-i18n="r4_b">Monitoring of agreed workplans and milestones, with consolidation of progress and results reporting.</p>
+        </div>
       </div>
-      <div class="svc">
-        <span class="svc-num">04</span>
-        <h3 data-i18n="d4_h">Energy planning and industrial decarbonisation</h3>
-        <ul class="dot-list">
-            <li data-i18n="d4_1">Energy planning, scenario analysis and investment prioritisation</li>
-            <li data-i18n="d4_2">Assessment of renewable-energy, storage and electricity-flexibility options</li>
-            <li data-i18n="d4_3">Industrial decarbonisation roadmaps, emissions analysis and CBAM assessments</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="reconstruction">
-  <div class="section-header fade-in">
-    <span class="section-label" data-i18n="lbl_recon">Ukraine reconstruction</span>
-  </div>
-  <div class="band">
-    <p class="lede fade-in" data-i18n="recon_lede">We prepare projects in the energy and water sectors with Ukrainian beneficiaries, international companies and specialist partners. Each project moves through four stages.</p>
-    <div class="after-lede svc-grid">
-      <div class="svc">
-        <span class="svc-num">01</span>
-        <h3 data-i18n="r1_h">Identify needs and assess project readiness</h3>
-          <p class="svc-intro" data-i18n="r1_a">Collaboration with municipal and regional authorities to identify priority recovery and reconstruction needs.</p>
-          <p class="svc-body" data-i18n="r1_b">Preliminary assessment of project maturity, beneficiary commitment and institutional responsibilities.</p>
-      </div>
-      <div class="svc">
-        <span class="svc-num">02</span>
-        <h3 data-i18n="r2_h">Define scope and coordinate technical contributions</h3>
-          <p class="svc-intro" data-i18n="r2_a">Identification and mobilisation of companies and specialist partners with technologies suited to the identified needs.</p>
-          <p class="svc-body" data-i18n="r2_b">Definition of project scope, expected results and partner responsibilities, with coordination of technical, regulatory and legal inputs.</p>
-      </div>
-      <div class="svc">
-        <span class="svc-num">03</span>
-        <h3 data-i18n="r3_h">Assess financing and prepare funding applications</h3>
-          <p class="svc-intro" data-i18n="r3_a">Assessment of financing eligibility and relevant grants, concessional finance, guarantees and risk-mitigation instruments.</p>
-          <p class="svc-body" data-i18n="r3_b">Preparation of project concepts and funding applications aligned with beneficiary priorities and financing institutions’ requirements.</p>
-      </div>
-      <div class="svc">
-        <span class="svc-num">04</span>
-        <h3 data-i18n="r4_h">Support implementation, coordination and reporting</h3>
-          <p class="svc-intro" data-i18n="r4_a">Facilitation of coordination among beneficiaries, public authorities, participating companies and technical partners.</p>
-          <p class="svc-body" data-i18n="r4_b">Monitoring of agreed workplans and milestones, with consolidation of progress and results reporting.</p>
       </div>
     </div>
   </div>
@@ -1584,11 +1626,11 @@ footer a:hover { color: var(--gold); }
     <p class="lede fade-in" data-i18n="dev_ev_lede">We contribute to sector dialogue and institutional exchanges on development, investment and reconstruction, bringing together public institutions, companies, research organisations and financing actors.</p>
     <div class="ev-list fade-in after-lede">
       <div class="ev-row">
-        <div class="ev-media is-fit"><img src="bpifrance.jpeg" alt="Webinaire Bpifrance" loading="lazy"></div>
+        <div class="ev-media is-fit"><img src="rebuild.jpeg" alt="Rebuild Ukraine 2026, Warsaw" loading="lazy"></div>
         <div>
-          <span class="ev-date" data-i18n="ev2_d">March 2026</span>
-          <h3 data-i18n="dv1_h">Reconstruction-financing webinar with Bpifrance</h3>
-          <p data-i18n="dv1_p">Co-organised webinar for French SMEs and mid-sized companies on the French Treasury’s Ukraine bilateral fund, financing instruments, regulatory considerations and reconstruction project preparation.</p>
+          <span class="ev-date" data-i18n="rb_d">12–13 November 2026 · Warsaw, Poland</span>
+          <h3>Rebuild Ukraine 2026</h3>
+          <p data-i18n="rb_p">Sixth edition of the international exhibition and conference dedicated to Ukraine’s reconstruction, covering construction and energy. ISKRA Partners takes part in the business programme, with meetings between Ukrainian beneficiaries, international companies and financing institutions.</p>
         </div>
       </div>
       <div class="ev-row">
@@ -1599,18 +1641,14 @@ footer a:hover { color: var(--gold); }
           <p data-i18n="dv2_p">Contribution to a conference on Ukraine’s energy reconstruction, addressing energy resilience, reconstruction priorities and international financing mechanisms.</p>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="section-header fade-in">
-    <span class="section-label" data-i18n="lbl_contact">Contact</span>
-  </div>
-  <div class="band">
-    <div class="page-cta fade-in">
-      <p data-i18n="dev_cta_p">Tell us about your programme or project. We will come back to you with the expertise and partners we would mobilise.</p>
-      <a class="contact-btn" href="contact.html" data-i18n="btn_contact">Contact us</a>
+      <div class="ev-row">
+        <div class="ev-media is-fit"><img src="bpifrance.jpeg" alt="Webinaire Bpifrance" loading="lazy"></div>
+        <div>
+          <span class="ev-date" data-i18n="ev2_d">March 2026</span>
+          <h3 data-i18n="dv1_h">Reconstruction-financing webinar with Bpifrance</h3>
+          <p data-i18n="dv1_p">Co-organised webinar for French SMEs and mid-sized companies on the French Treasury’s Ukraine bilateral fund, financing instruments, regulatory considerations and reconstruction project preparation.</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1638,10 +1676,11 @@ footer a:hover { color: var(--gold); }
 <script>
 const translations = {
   en: {
+    rb_d:"12–13 November 2026 · Warsaw, Poland",
+    rb_p:"Sixth edition of the international exhibition and conference dedicated to Ukraine’s reconstruction, covering construction and energy. ISKRA Partners takes part in the business programme, with meetings between Ukrainian beneficiaries, international companies and financing institutions.",
+    lbl_what:"What we do",
     pr_tag:"Practice",
     lbl_events:"Events",
-    lbl_contact:"Contact",
-    btn_contact:"Contact us",
     ev2_d:"March 2026",
     dev_lede:"ISKRA Partners Development Consulting provides sector advisory and delivers technical assistance projects in developing countries, working with public institutions, development partners and programme implementers. Our expertise includes energy-sector reform, legal and regulatory frameworks, institutional capacity building and industrial decarbonisation.",
     dev_p2:"The practice also supports private-sector engagement for the reconstruction of Ukraine’s energy and water sectors.",
@@ -1682,16 +1721,16 @@ const translations = {
     dv2_d:"June 2026",
     dv2_h:"Conference at the French National Assembly",
     dv2_p:"Contribution to a conference on Ukraine’s energy reconstruction, addressing energy resilience, reconstruction priorities and international financing mechanisms.",
-    dev_cta_p:"Tell us about your programme or project. We will come back to you with the expertise and partners we would mobilise.",
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
     footer:"© ISKRA Partners 2026. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
   },
   fr: {
+    rb_d:"12–13 novembre 2026 · Varsovie, Pologne",
+    rb_p:"Sixième édition du salon et de la conférence internationale consacrés à la reconstruction de l’Ukraine, sur la construction et l’énergie. ISKRA Partners participe au programme d’affaires, avec des rendez-vous entre bénéficiaires ukrainiens, entreprises internationales et institutions de financement.",
+    lbl_what:"Notre métier",
     pr_tag:"Pôle",
     lbl_events:"Événements",
-    lbl_contact:"Contact",
-    btn_contact:"Nous contacter",
     ev2_d:"Mars 2026",
     dev_lede:"ISKRA Partners Development Consulting fournit du conseil sectoriel et met en œuvre des projets d’assistance technique dans les pays en développement, aux côtés des institutions publiques, des bailleurs et des opérateurs de programmes. Notre expertise couvre la réforme du secteur de l’énergie, les cadres juridiques et réglementaires, le renforcement des capacités institutionnelles et la décarbonation industrielle.",
     dev_p2:"Le pôle accompagne également l’engagement du secteur privé dans la reconstruction des secteurs de l’énergie et de l’eau en Ukraine.",
@@ -1732,7 +1771,6 @@ const translations = {
     dv2_d:"Juin 2026",
     dv2_h:"Conférence à l’Assemblée nationale",
     dv2_p:"Contribution à une conférence sur la reconstruction énergétique de l’Ukraine : résilience énergétique, priorités de reconstruction et mécanismes de financement internationaux.",
-    dev_cta_p:"Parlez-nous de votre programme ou de votre projet. Nous reviendrons vers vous avec l’expertise et les partenaires que nous mobiliserions.",
     nav_about:"À propos",
     nav_partners:"Partenaires",nav_contact:"Contact",
     footer:"© ISKRA Partners 2026. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",

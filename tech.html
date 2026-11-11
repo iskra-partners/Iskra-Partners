@@ -76,14 +76,15 @@ body {
 
 /* Atmosphere */
 .bg-glow {
-  position: fixed; inset: 0;
+  position: fixed;
+  inset: 0;
   pointer-events: none;
   z-index: 0;
-  background:
-    radial-gradient(ellipse 65% 45% at 50% 0%, rgba(150,113,60,0.055) 0%, transparent 60%),
-    radial-gradient(ellipse 80% 60% at 0% 100%, rgba(1,19,58,0.055) 0%, transparent 55%),
-    radial-gradient(ellipse 80% 60% at 100% 50%, rgba(1,19,58,0.045) 0%, transparent 55%),
-    linear-gradient(180deg, #ffffff 0%, var(--navy) 100%);
+  /* Fond uni. Le degre vertical vers var(--navy) etait fixe a l'ecran : le
+     bas de la fenetre restait toujours plus gris, quel que soit le
+     defilement, et chaque section qui passait par la paraissait teintee.
+     Seuls les paves et les en-tetes portent desormais une couleur. */
+  background: var(--navy-deep);
 }
 
 .grain {
@@ -671,7 +672,21 @@ section {
   background: var(--cream-faint);
   align-self: center;
 }
-.mobile-menu .nav-practice { padding-left: 1.1rem; }
+/* Dans le panneau mobile les entrees sont centrees : la pastille doit
+   suivre le texte, pas se caler au bord gauche du lien. Et le corps doit
+   laisser tenir « ISKRA Partners Tech » sur une ligne en 375px. */
+.mobile-menu .nav-practice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-left: 0;
+}
+.mobile-menu .nav-practice::before {
+  position: static;
+  transform: none;
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+}
 
 /* ---------- En-tete des pages interieures : pas de hero, un titre pose
    sur un filet, et le fil d'Ariane vers l'accueil. ---------- */
@@ -1111,7 +1126,10 @@ footer a:hover { color: var(--gold); }
   display: none;
   position: fixed;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(1,19,58,0.97);
+  /* Le site est sur fond clair : le panneau doit l'etre aussi. Il etait
+     reste en bleu nuit depuis la version sombre, avec un texte lui aussi
+     en bleu nuit (--cream) — donc illisible. */
+  background: rgba(255,255,255,0.98);
   backdrop-filter: blur(30px);
   -webkit-backdrop-filter: blur(30px);
   z-index: 99;
@@ -1301,32 +1319,9 @@ footer a:hover { color: var(--gold); }
 .inline-cta:hover { color: var(--gold); border-bottom-color: var(--gold); }
 .inline-cta:hover::after { transform: translateX(5px); }
 
-/* Pied de page interieur : une ligne, un bouton. L'adresse e-mail n'est
-   jamais ecrite en clair, elle vit dans le bouton. */
-.page-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }
-.page-cta p { font-size: 0.95rem; color: var(--cream-dim); line-height: 1.85; }
-.contact-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 1.05rem 2.6rem;
-  background: var(--cream);
-  color: var(--navy-deep);
-  text-decoration: none;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  font-weight: 500;
-  transition: background 0.4s var(--ease);
-}
-.contact-btn::after { content: '\2192'; transition: transform 0.35s var(--ease); }
-.contact-btn:hover { background: var(--gold); }
-.contact-btn:hover::after { transform: translateX(5px); }
-
 @media (max-width: 860px) {
   .dot-list li { font-size: 0.88rem; }
-  .contact-btn { padding: 0.95rem 2rem; font-size: 0.68rem; }
-}
+  }
 
 /* ---------- Evenements : la photo d'abord, puis la date, le titre, le propos.
    Toutes les images passent dans le meme cadre 16/10 quelle que soit leur
@@ -1342,7 +1337,9 @@ footer a:hover { color: var(--gold); }
 .ev-media {
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: var(--navy-light);
+  /* Pas de fond : un cadre teinte se lisait comme un encadre, alors que les
+     evenements doivent rester a plat, sans pave, contrairement au metier. */
+  background: none;
 }
 .ev-media img {
   width: 100%;
@@ -1355,7 +1352,7 @@ footer a:hover { color: var(--gold); }
 /* Une affiche ou une banniere ne se recadre pas : on la montre entiere dans
    le meme cadre que les photos, posee sur le fond clair du site. Seules les
    vraies photos sont recadrees en remplissage. */
-.ev-media.is-fit { background: var(--navy); }
+.ev-media.is-fit { background: none; }
 .ev-media.is-fit img { object-fit: contain; }
 .ev-row:hover .ev-media.is-fit img { transform: none; }
 .ev-row.is-noimg { grid-template-columns: minmax(0, 1fr); }
@@ -1446,6 +1443,29 @@ footer a:hover { color: var(--gold); }
 .page-head.is-practice.is-tech .about-p { color: rgba(255,255,255,0.82); }
 
 .page-head.is-practice.is-dev { background: var(--dev); }
+
+/* Un corps qui laisse tenir le plus long libelle — « Development
+   Consulting » — sur une seule ligne en 375px : sinon le lien occupe toute
+   la largeur et sa pastille se detache au bord gauche. Placee en fin de
+   feuille : une regle .mobile-menu a de meme specificite, declaree plus bas,
+   l'emportait sinon. */
+.mobile-menu a { font-size: 1.2rem; text-align: center; line-height: 1.3; max-width: 100%; }
+
+/* ---------- Meme pave que sur Development Consulting : les deux pages de
+   pole partagent la meme grammaire — l'intitule de section, puis le ou les
+   paves du metier, puis les evenements a plat. ---------- */
+.fields { display: flex; flex-direction: column; gap: 1.2rem; }
+.field {
+  /* Un gris nettement plus soutenu que la page : --navy-light (#eceff4) ne
+     se detachait pas assez du blanc pour que le pave se lise comme tel. */
+  background: #e3e8f0;
+  padding: clamp(1.9rem, 3vw, 2.9rem);
+}
+.field .svc-grid { border-top-color: var(--cream-faint); }
+@media (max-width: 860px) {
+  .fields { gap: 0.9rem; }
+  .field { padding: 1.5rem 1.3rem; }
+}
 </style>
 </head>
 <body>
@@ -1500,36 +1520,40 @@ footer a:hover { color: var(--gold); }
     <span class="section-label" data-i18n="lbl_what">What we do</span>
   </div>
   <div class="band">
-    <div class="svc-grid">
-      <div class="svc">
-        <span class="svc-num">01</span>
-        <h3 data-i18n="t1_h">Market intelligence</h3>
-          <p class="svc-intro" data-i18n="t1_a">We assess market demand, customer needs and competition to identify priority markets and segments.</p>
-          <p class="svc-body" data-i18n="t1_b">We examine relevant use cases, purchasing practices and regulatory conditions to determine where the company’s offer has the strongest fit.</p>
+    <div class="fields">
+      <div class="field">
+      <div class="svc-grid">
+        <div class="svc">
+          <span class="svc-num">01</span>
+          <h3 data-i18n="t1_h">Market intelligence</h3>
+            <p class="svc-intro" data-i18n="t1_a">We assess market demand, customer needs and competition to identify priority markets and segments.</p>
+            <p class="svc-body" data-i18n="t1_b">We examine relevant use cases, purchasing practices and regulatory conditions to determine where the company’s offer has the strongest fit.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">02</span>
+          <h3 data-i18n="t2_h">Market entry strategy</h3>
+            <p class="svc-intro" data-i18n="t2_a">We define suitable entry routes and refine the offer for target customers.</p>
+            <p class="svc-body" data-i18n="t2_b">This includes adapting the value proposition and commercial materials to local expectations, and setting out the actions required to develop a market presence.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">03</span>
+          <h3 data-i18n="t3_h">Business development</h3>
+            <p class="svc-intro" data-i18n="t3_a">We identify prospective customers, distributors, buyers and partners, then conduct targeted outreach.</p>
+            <p class="svc-body" data-i18n="t3_b">We support business meetings and participation in trade shows and conferences, followed by lead qualification, preparation for negotiations and commercial follow-up.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">04</span>
+          <h3 data-i18n="t4_h">Local establishment and cross-border structuring</h3>
+            <p class="svc-intro" data-i18n="t4_a">We compare distribution agreements, partnerships, subsidiaries and joint ventures from a strategic and operating perspective.</p>
+            <p class="svc-body" data-i18n="t4_b">With specialist legal counsel, we clarify establishment requirements and coordinate the necessary contractual arrangements. Where relevant, we also map public funding and private investment options supporting the company’s development.</p>
+        </div>
+        <div class="svc">
+          <span class="svc-num">05</span>
+          <h3 data-i18n="t5_h">Corporate cooperation</h3>
+            <p class="svc-intro" data-i18n="t5_a">We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.</p>
+            <p class="svc-body" data-i18n="t5_b">We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.</p>
+        </div>
       </div>
-      <div class="svc">
-        <span class="svc-num">02</span>
-        <h3 data-i18n="t2_h">Market entry strategy</h3>
-          <p class="svc-intro" data-i18n="t2_a">We define suitable entry routes and refine the offer for target customers.</p>
-          <p class="svc-body" data-i18n="t2_b">This includes adapting the value proposition and commercial materials to local expectations, and setting out the actions required to develop a market presence.</p>
-      </div>
-      <div class="svc">
-        <span class="svc-num">03</span>
-        <h3 data-i18n="t3_h">Business development</h3>
-          <p class="svc-intro" data-i18n="t3_a">We identify prospective customers, distributors, buyers and partners, then conduct targeted outreach.</p>
-          <p class="svc-body" data-i18n="t3_b">We support business meetings and participation in trade shows and conferences, followed by lead qualification, preparation for negotiations and commercial follow-up.</p>
-      </div>
-      <div class="svc">
-        <span class="svc-num">04</span>
-        <h3 data-i18n="t4_h">Local establishment and cross-border structuring</h3>
-          <p class="svc-intro" data-i18n="t4_a">We compare distribution agreements, partnerships, subsidiaries and joint ventures from a strategic and operating perspective.</p>
-          <p class="svc-body" data-i18n="t4_b">With specialist legal counsel, we clarify establishment requirements and coordinate the necessary contractual arrangements. Where relevant, we also map public funding and private investment options supporting the company’s development.</p>
-      </div>
-      <div class="svc">
-        <span class="svc-num">05</span>
-        <h3 data-i18n="t5_h">Corporate cooperation</h3>
-          <p class="svc-intro" data-i18n="t5_a">We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.</p>
-          <p class="svc-body" data-i18n="t5_b">We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.</p>
       </div>
     </div>
   </div>
@@ -1579,18 +1603,6 @@ footer a:hover { color: var(--gold); }
   </div>
 </section>
 
-<section id="contact">
-  <div class="section-header fade-in">
-    <span class="section-label" data-i18n="lbl_contact">Contact</span>
-  </div>
-  <div class="band">
-    <div class="page-cta fade-in">
-      <p data-i18n="tech_cta_p">Tell us about your technology and the markets you are targeting. We will come back to you with the steps we would take.</p>
-      <a class="contact-btn" href="contact.html" data-i18n="btn_contact">Contact us</a>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
@@ -1618,8 +1630,6 @@ const translations = {
     ev4_p:"Second edition of the annual event of the European Defence Alliance, organised by Bpifrance. ISKRA Partners supported the identification of Ukrainian military and industry speakers, and moderated three panels: “Women in Defence”, “War of the Drones: from Strike Systems to Evacuation” and “Ukraine Investment Framework”.",
     pr_tag:"Practice",
     lbl_events:"Events",
-    lbl_contact:"Contact",
-    btn_contact:"Contact us",
     tech_lede:"ISKRA Partners Tech supports startups and technology companies in entering and developing international markets. We provide market intelligence, market-entry strategies, business development and support for local establishment. The practice covers civilian technologies, defence and dual-use applications.",
     lbl_what:"What we do",
     t1_h:"Market intelligence",
@@ -1645,7 +1655,6 @@ const translations = {
     ev2_p:"Support for Ukrainian participation and exchanges with French research, innovation and institutional actors, in partnership with Bpifrance.",
     ev3_d:"February–May 2026",
     ev3_p:"International partner contribution to the programme led by UANIPIO, supporting research commercialisation and connections with international industry and investment networks.",
-    tech_cta_p:"Tell us about your technology and the markets you are targeting. We will come back to you with the steps we would take.",
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
     footer:"© ISKRA Partners 2026. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
@@ -1655,8 +1664,6 @@ const translations = {
     ev4_p:"Deuxième édition de l’événement annuel de l’European Defence Alliance, organisé par Bpifrance. ISKRA Partners a contribué à l’identification des intervenants militaires et industriels ukrainiens, et a animé trois panels : « Women in Defence », « War of the Drones: from Strike Systems to Evacuation » et « Ukraine Investment Framework ».",
     pr_tag:"Pôle",
     lbl_events:"Événements",
-    lbl_contact:"Contact",
-    btn_contact:"Nous contacter",
     tech_lede:"ISKRA Partners Tech accompagne les startups et les entreprises technologiques dans leur entrée et leur développement sur les marchés internationaux : intelligence de marché, stratégie d’entrée, développement commercial et implantation locale. Le pôle couvre les technologies civiles, de défense et à double usage.",
     lbl_what:"Notre métier",
     t1_h:"Intelligence de marché",
@@ -1682,7 +1689,6 @@ const translations = {
     ev2_p:"Appui à la participation ukrainienne et aux échanges avec les acteurs français de la recherche, de l’innovation et des institutions, en partenariat avec Bpifrance.",
     ev3_d:"Février–mai 2026",
     ev3_p:"Contribution en tant que partenaire international au programme porté par l’UANIPIO, pour la valorisation de la recherche et la mise en relation avec les réseaux industriels et d’investissement internationaux.",
-    tech_cta_p:"Parlez-nous de votre technologie et des marchés que vous visez. Nous reviendrons vers vous avec les étapes que nous proposons.",
     nav_about:"À propos",
     nav_partners:"Partenaires",nav_contact:"Contact",
     footer:"© ISKRA Partners 2026. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
