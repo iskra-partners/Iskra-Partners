@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500&family=Fraunces:opsz,wght@9..144,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..700;1,300..600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -39,8 +39,20 @@
   --gold-light: #7a5a2c;
   --gold-soft: rgba(138,103,52,0.55);
   --gold-faint: rgba(138,103,52,0.24);
-  --serif: 'Fraunces', 'Georgia', serif;
-  --sans: 'DM Sans', sans-serif;
+  /* Les deux poles forment un diptyque : une moitie pleine bleu nuit,
+     une moitie gris clair. Pas de teinte supplementaire — le contraste
+     vient de la valeur, pas de la couleur. */
+  --tech: #01133a;
+  --tech-deep: #061d52;
+  --dev: #edeff2;
+  --dev-mark: #5c6679;
+  --dev-deep: #e2e6ec;
+  /* La police du deck de la maison : Source Sans Pro, servie par Google
+     sous son nom actuel Source Sans 3. Les deux jetons pointent dessus ;
+     la hierarchie se fait par la graisse et l'interlettrage, plus par
+     l'opposition serif / sans. */
+  --serif: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -175,14 +187,15 @@ nav.scrolled {
 
 /* Hero */
 .hero {
-  min-height: 100vh;
-  min-height: 100svh;
+  /* Plus un ecran entier : le hero se dimensionne sur son contenu, pour
+     que les deux poles entrent dans le meme regard. */
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: clamp(6rem, 13vh, 9rem) 4rem clamp(3.5rem, 8vh, 6rem);
+  padding: clamp(7rem, 11vh, 8rem) 4rem clamp(1.8rem, 3vh, 2.6rem);
   position: relative;
   overflow: hidden;
 }
@@ -208,12 +221,12 @@ nav.scrolled {
 .hero-logo-shell {
   display: block;
   width: fit-content;
-  margin-bottom: clamp(1.1rem, 2.2vh, 2.4rem);
+  margin-bottom: clamp(0.9rem, 1.7vh, 1.7rem);
   opacity: 0;
   animation: fadeUp 1.4s var(--ease) 0.5s forwards;
 }
 .hero-logo {
-  height: clamp(64px, 12vh, 112px);
+  height: clamp(84px, 13vh, 128px);
   width: auto;
   display: block;
   transform-origin: 0 0;
@@ -222,24 +235,27 @@ nav.scrolled {
 
 .hero h1 {
   font-family: var(--serif);
-  font-size: clamp(1.9rem, min(4.6vw, 6.2vh), 3.9rem);
-  font-weight: 400;
+  font-size: clamp(2.1rem, min(4.2vw, 5.6vh), 3.4rem);
+  font-weight: 300;
   font-style: normal;
   line-height: 1.18;
-  max-width: 12ch;
-  margin-bottom: clamp(1rem, 2vh, 1.8rem);
-  letter-spacing: 0.005em;
+  max-width: 23ch;
+  text-wrap: balance;
+  margin-bottom: clamp(0.8rem, 1.5vh, 1.3rem);
+  letter-spacing: -0.015em;
   color: var(--cream);
   opacity: 0;
   animation: fadeUp 1.2s var(--ease) 0.75s forwards;
 }
 
-.hero p {
+.hero p:not(.home-place) {
   font-size: 1.02rem;
   font-weight: 300;
   color: var(--cream-dim);
-  max-width: 600px;
-  margin-bottom: clamp(1.5rem, 3.4vh, 3rem);
+  /* Une seule ligne : la phrase se lit d'un trait, elle ne se casse qu'une
+     fois l'ecran trop etroit pour la tenir. */
+  max-width: none;
+  margin-bottom: clamp(1rem, 2.2vh, 2rem);
   line-height: 1.85;
   opacity: 0;
   animation: fadeUp 1.2s var(--ease) 0.95s forwards;
@@ -295,7 +311,7 @@ nav.scrolled {
 
 /* Sections */
 section {
-  padding: 8rem 4rem;
+  padding: clamp(3.2rem, 5.6vh, 4.4rem) 4rem;
   border-top: 1px solid var(--cream-whisper);
 }
 
@@ -303,7 +319,7 @@ section {
   display: flex;
   align-items: baseline;
   gap: 1.8rem;
-  margin: 0 auto 5rem;
+  margin: 0 auto 1.9rem;
   max-width: 1240px;
 }
 
@@ -317,20 +333,20 @@ section {
 }
 
 .section-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.32em;
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--cream-soft);
   display: flex;
   align-items: center;
-  gap: 1.2rem;
-  flex: 1;
+  gap: 0.9rem;
 }
-.section-label::after {
+.section-label::before {
   content: '';
-  flex: 1;
+  width: 26px;
   height: 1px;
-  background: linear-gradient(90deg, var(--cream-faint), transparent);
+  background: var(--gold-soft);
+  flex-shrink: 0;
 }
 
 /* Carousel */
@@ -407,6 +423,7 @@ section {
 }
 .track h3 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-style: normal;
   font-weight: 300;
   font-size: clamp(1.9rem, 3.6vw, 2.8rem);
@@ -437,6 +454,7 @@ section {
 .ch-index {
   display: block;
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-style: normal;
   font-size: clamp(3rem, 5.4vw, 4.8rem);
   line-height: 0.85;
@@ -447,6 +465,7 @@ section {
 }
 .ch-main h3 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-style: normal;
   font-weight: 300;
   font-size: clamp(1.9rem, 3.6vw, 2.8rem);
@@ -483,6 +502,7 @@ section {
 
 .iskra-statement {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: clamp(1.1rem, 1.5vw, 1.3rem);
   font-style: normal;
   color: var(--gold-light);
@@ -515,6 +535,167 @@ section {
     rgba(255,255,255,0) 70%, #ffffff 100%);
 }
 
+/* ---------- Socle de mise en page : la bande, la mesure du texte,
+   et les lignes a deux colonnes. ---------- */
+
+.home-place {
+  font-size: 0.64rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+  white-space: nowrap;
+  margin-bottom: clamp(1.4rem, 3vh, 2rem);
+  opacity: 0;
+  animation: fadeUp 1s var(--ease) 0.15s forwards;
+}
+
+.band { max-width: 1240px; margin: 0 auto; }
+
+.lede { font-size: 1rem; color: var(--cream-dim); line-height: 1.9; max-width: none; }
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+.crumb:hover { color: var(--gold); }
+
+/* Un intitule a gauche, son propos a droite : la grammaire de toutes
+   les listes du site. */
+.reasons { border-top: 1px solid var(--cream-faint); }
+.reason {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 0.5rem 4rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--cream-whisper);
+  align-items: start;
+}
+.reason h3 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  color: var(--cream);
+}
+.reason p { font-size: 0.95rem; color: var(--cream-dim); line-height: 1.85; }
+.reasons.is-compact .reason { padding: 1.25rem 0; }
+
+/* ---------- Les deux poles : deux pleins de couleur sur toute la largeur.
+   Pas de carte, pas de bordure — chaque pole occupe la moitie de l'ecran
+   et porte sa propre couleur jusque sur sa page. ---------- */
+
+.practice-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+.practice {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  min-height: clamp(300px, 42vh, 460px);
+  padding: clamp(2.4rem, 4vw, 4rem);
+  text-decoration: none;
+  position: relative;
+  transition: background 0.5s var(--ease);
+}
+.practice.is-tech { background: var(--tech); }
+.practice.is-dev  { background: var(--dev); }
+.practice.is-tech:hover { background: var(--tech-deep); }
+.practice.is-dev:hover  { background: var(--dev-deep); }
+
+.practice.is-dev .practice-eyebrow { color: rgba(1,19,58,0.55); }
+.practice.is-dev .practice-name { color: var(--cream); }
+.practice.is-dev .practice-line { color: var(--cream-dim); }
+.practice.is-dev .practice-cta { color: var(--cream); border-top-color: var(--cream-faint); }
+
+.practice-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+.practice-name {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  text-wrap: balance;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  color: #fff;
+  margin-top: auto;
+}
+.practice-line {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.82);
+  max-width: 42ch;
+}
+.practice-cta {
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+.practice-cta::after { content: '\2192'; transition: transform 0.35s var(--ease); }
+.practice:hover .practice-cta::after { transform: translateX(6px); }
+
+.nav-links a.nav-practice,
+.mobile-menu a.nav-practice { position: relative; padding-left: 1rem; }
+.nav-practice { position: relative; }
+.nav-practice::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 5px; height: 5px;
+  transform: translateY(-50%);
+}
+.nav-practice.is-tech::before { background: var(--tech); }
+.nav-practice.is-dev::before  { background: var(--dev-mark); }
+.nav-practice.is-tech:hover { color: var(--tech); }
+.nav-practice.is-dev:hover  { color: var(--dev-mark); }
+.nav-links .nav-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--cream-faint);
+  align-self: center;
+}
+.mobile-menu .nav-practice { padding-left: 1.1rem; }
+
+/* ---------- En-tete des pages interieures : pas de hero, un titre pose
+   sur un filet, et le fil d'Ariane vers l'accueil. ---------- */
+
+.page-head { padding-top: clamp(6.5rem, 11vh, 8.5rem); padding-bottom: 0; border-top: 0; }
+.page-head .crumb { margin-bottom: 1.6rem; }
+.page-title {
+  max-width: 20ch;
+  text-wrap: balance;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--cream);
+}
+.page-lede { font-size: 1rem; color: var(--cream-dim); line-height: 1.9; max-width: none; margin-top: 1.2rem; }
+section.no-rule { border-top: 0; padding-top: 0; }
+
+.about-p { font-size: 0.95rem; color: var(--cream-dim); line-height: 1.9; margin-top: 1.2rem; }
+
 /* ---------- Services : trois bandes reglees, titre a gauche, propos a droite.
    Le detail reste replie : on lit trois titres, on ouvre celui qui concerne. ---------- */
 
@@ -525,7 +706,7 @@ section {
   gap: 1.4rem 4.5rem;
   align-items: start;
   border-top: 1px solid var(--cream-faint);
-  padding: 2.6rem 0 2.9rem;
+  padding: 2.4rem 0;
 }
 .service-row:last-child { border-bottom: 1px solid var(--cream-faint); }
 
@@ -538,8 +719,9 @@ section {
 }
 .service-row h3 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: clamp(1.25rem, 1.8vw, 1.55rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.3;
   color: var(--cream);
 }
@@ -562,6 +744,7 @@ section {
   grid-column: 1 / -1;
   padding: 2.6rem 3rem;
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: clamp(1.1rem, 1.7vw, 1.4rem);
   font-style: normal;
   font-weight: 300;
@@ -611,9 +794,10 @@ section {
 
 .team-card h3 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-style: normal;
   font-size: clamp(1.7rem, 2.6vw, 2.3rem);
-  font-weight: 400;
+  font-weight: 300;
   margin-bottom: 0.6rem;
   color: var(--cream);
 }
@@ -688,8 +872,9 @@ section {
 
 .partner-card h3 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: 1.25rem;
-  font-weight: 400;
+  font-weight: 300;
   margin-bottom: 0.5rem;
   color: var(--cream);
 }
@@ -747,7 +932,6 @@ section {
   text-transform: uppercase;
   color: var(--gold-soft);
   margin: 0 0 1.3rem;
-  text-align: center;
 }
 .block-caption.is-second { margin-top: 5rem; }
 
@@ -835,8 +1019,9 @@ section {
 
 .initiative-card h3 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: 1.3rem;
-  font-weight: 400;
+  font-weight: 300;
   font-style: normal;
   margin-bottom: 0.6rem;
   color: var(--cream);
@@ -868,6 +1053,7 @@ section {
 
 .contact-section h2 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: clamp(2.2rem, 4.5vw, 3.8rem);
   font-weight: 300;
   font-style: normal;
@@ -1001,9 +1187,9 @@ footer a:hover { color: var(--gold); }
   .nav-actions .lang-btn { font-size: 0.56rem; letter-spacing: 0.08em; padding: 0.3rem 0.5rem; }
   .hamburger { display: flex; }
 
-  .hero { padding: 7rem 1.5rem 5rem; }
-  .hero h1 { font-size: 2rem; margin-bottom: 1.3rem; padding: 0 0.5rem; max-width: 14ch; }
-  .hero p { font-size: 0.92rem; margin-bottom: 2rem; }
+  .hero { padding: 7rem 1.5rem 2.6rem; }
+  .hero h1 { font-size: 2rem; margin-bottom: 1.3rem; max-width: none; }
+  .hero p:not(.home-place) { font-size: 0.92rem; margin-bottom: 1.4rem; }
   .hero-cta { padding: 0.9rem 2.2rem; font-size: 0.7rem; }
   .hero-cities { font-size: 0.6rem; gap: 0.7rem; margin-top: 3rem; letter-spacing: 0.22em; }
   .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.32em; margin-bottom: 1.8rem; }
@@ -1024,7 +1210,10 @@ footer a:hover { color: var(--gold); }
   .track p, .track ul li { font-size: 0.85rem; line-height: 1.75; }
 
   .challenge-block { grid-template-columns: 1fr; gap: 1.4rem; padding: 0.5rem 0.2rem; }
-  .service-row { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 2rem 0 2.2rem; }
+  .service-row { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.9rem 0; }
+  .reason { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; padding: 1.2rem 0; }
+  .practice-split { grid-template-columns: minmax(0, 1fr); }
+  .practice { min-height: 0; padding: 2rem 1.4rem 1.8rem; gap: 0.8rem; }
   .ch-aside { border-right: none; padding-right: 0; display: flex; align-items: baseline; gap: 1.1rem; }
   .ch-index { margin-bottom: 0; font-size: 3rem; }
   .ch-main h3 { font-size: 1.4rem; margin-bottom: 1.2rem; }
@@ -1069,6 +1258,27 @@ footer a:hover { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+.inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.6rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--cream-faint);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.inline-cta::after { content: '\2192'; transition: transform 0.35s var(--ease); }
+.inline-cta:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.inline-cta:hover::after { transform: translateX(5px); }
+
+@media (max-width: 860px) {
+}
 </style>
 </head>
 <body>
@@ -1078,14 +1288,14 @@ footer a:hover { color: var(--gold); }
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <nav id="mainNav">
-  <a href="#" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup_navy.svg" alt="ISKRA Partners"></a>
+  <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup_navy.svg" alt="ISKRA Partners"></a>
   <ul class="nav-links">
-    <li><a href="#what-we-do" data-i18n="nav_what">Services</a></li>
-    <li><a href="#team" data-i18n="nav_team">Team</a></li>
-    <li><a href="#partners" data-i18n="nav_partners">Partners</a></li>
-    <li><a href="#initiatives" data-i18n="nav_initiatives">Initiatives</a></li>
-    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-    <li><a href="adopt-ai-2026.html" class="nav-live">Adopt AI</a></li>
+    <li><a class="nav-practice is-tech" href="tech.html">Tech</a></li>
+    <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
+    <li class="nav-sep" aria-hidden="true"></li>
+    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+    <li><a href="partners.html" data-i18n="nav_partners">Partners</a></li>
+    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
   </ul>
   <div class="nav-actions" style="display:flex;align-items:center;gap:0.7rem;">
     <div class="lang-switcher">
@@ -1099,244 +1309,49 @@ footer a:hover { color: var(--gold); }
 </nav>
 
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#what-we-do" onclick="toggleMenu()" data-i18n="nav_what">Services</a>
-  <a href="#team" onclick="toggleMenu()" data-i18n="nav_team">Team</a>
-  <a href="#partners" onclick="toggleMenu()" data-i18n="nav_partners">Partners</a>
-  <a href="#initiatives" onclick="toggleMenu()" data-i18n="nav_initiatives">Initiatives</a>
-  <a href="#contact" onclick="toggleMenu()" data-i18n="nav_contact">Contact</a>
+  <a class="nav-practice is-tech" href="tech.html">ISKRA Partners Tech</a>
+  <a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a>
+  <a href="about.html" data-i18n="nav_about">About</a>
+  <a href="partners.html" data-i18n="nav_partners">Partners</a>
+  <a href="contact.html" data-i18n="nav_contact">Contact</a>
   <a href="adopt-ai-2026.html" class="nav-live">Adopt AI</a>
 </div>
 
 <main>
 
 <section class="hero">
+  <p class="home-place">Paris, France</p>
   <span class="hero-logo-shell"><img class="hero-logo" src="logo_lockup_navy.svg" alt="ISKRA Partners"></span>
   <h1 data-i18n="hero_headline">Strategic advisory and international cooperation</h1>
-  <p data-i18n="hero_p">We support businesses entering international markets, provide sector advisory and technical assistance to development programmes, and prepare energy and water projects for Ukraine&rsquo;s reconstruction.</p>
-  <a href="mailto:valentin@iskra-partners.com" class="hero-cta" data-i18n="hero_cta">Get in touch</a>
-  <div class="hero-cities">
-    <span>Paris, France</span>
-  </div>
+  <p data-i18n="hero_p">ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices.</p>
 </section>
 
-
-<section id="what-we-do">
-  <div class="section-header fade-in">
-    <span class="section-label" data-i18n="what_label">Services</span>
-  </div>
-  <div class="services-band">
-      <article class="service-row fade-in">
-        <div class="service-aside">
-          <span class="service-num">01</span>
-          <h3 data-i18n="track1_h3">Strategy and international business development</h3>
-        </div>
-        <div class="service-main">
-          <p class="track-intro" data-i18n="track1_intro">Helping startups, industrial and service companies assess opportunities and establish a presence in new markets.</p>
-          <p class="track-body" data-i18n="track1_p">We support companies from initial market assessment through commercial development and preparation of local operations. The scope reflects the company&rsquo;s objectives, resources and requirements in the target market.</p>
-        </div>
-      </article>
-      <article class="service-row fade-in">
-        <div class="service-aside">
-          <span class="service-num">02</span>
-          <h3 data-i18n="track2_h3">Sector advisory and technical assistance</h3>
-        </div>
-        <div class="service-main">
-          <p class="track-intro" data-i18n="track2_intro">Expertise supporting development programmes in developing and emerging economies.</p>
-          <p class="track-body" data-i18n="track2_p">We contribute expert inputs to projects implemented by public institutions, development partners and programme implementers.</p>
-        </div>
-      </article>
-      <article class="service-row fade-in">
-        <div class="service-aside">
-          <span class="service-num">03</span>
-          <h3 data-i18n="track3_h3">Ukraine reconstruction: energy and water sectors</h3>
-        </div>
-        <div class="service-main">
-          <p class="track-intro" data-i18n="track3_intro">We prepare projects with Ukrainian beneficiaries, international companies and specialist partners.</p>
-          <p class="track-body" data-i18n="track3_p">Our work connects priority reconstruction needs with relevant industrial capabilities and potential financing mechanisms. We support the preparation of project scope and delivery arrangements, coordinating the institutional, technical, legal and financial contributions required.</p>
-        </div>
-      </article>
-  </div>
-</section>
-
-<section id="team">
-  <div class="section-header fade-in">
-    <span class="section-label" data-i18n="team_label">Our team</span>
-  </div>
-  <div class="team-grid">
-    <div class="team-card fade-in stagger-1">
-      <img src="valentin.jpg" alt="Valentin Jedraszyk">
-      <div class="team-card-content">
-        <h3>Valentin Jedraszyk</h3>
-        <p class="role" data-i18n="valentin_role">Founder &amp; CEO</p>
-        <p data-i18n="valentin_bio">Valentin combines experience in industrial policy, public institutions and international business development. At the French Ministry of the Economy, he designed and managed national emergency support schemes and coordinated a Presidential programme supporting some of France's most innovative growth companies. He then led Bpifrance's North American operations in New York, advising French startups, scale-ups and SMEs on their expansion across the United States and Canada through export finance, strategic advisory and institutional partnerships. Graduate of Sciences Po Paris.</p>
-      </div>
-    </div>
-    <div class="team-card reverse fade-in stagger-1">
-      <img src="lyuba.jpeg" alt="Lyubov Smachylo">
-      <div class="team-card-content">
-        <h3>Lyubov Smachylo</h3>
-        <p class="role" data-i18n="lyubov_role">Partner, Legal &amp; Regulatory Affairs</p>
-        <p data-i18n="lyubov_bio">Lyubov combines a background in international consulting and institutional work with expertise in international law compliance, regulatory analysis, and strategic litigation. Her private-sector background includes work with a Big Four firm and the French company Loxam. Her experience includes leading analytical and legal work on accountability for the Russian aggression against Ukraine, coordinating cross-functional teams, managing complex projects and presenting findings to institutional stakeholders. Graduate of Paris-Panthéon-Assas University (Master's in International Law).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="partners">
-  <div class="section-header fade-in">
-    <span class="section-label" data-i18n="partners_label">Our partners</span>
-  </div>
-  <div class="partners-band">
-    <p class="block-caption fade-in" data-i18n="grp_legal">Legal counsel</p>
-    <div class="carousel is-sync partner-box fade-in" data-carousel data-sync-group="partners">
-      <div class="carousel-viewport">
-        <div class="carousel-track">
-            <div class="partner-card carousel-slide">
-              <div class="partner-logo-wrap"><img src="logo__apl_home.png" alt="Appleton Luff"></div>
-              <h3>Appleton Luff</h3>
-              <p class="partner-type" data-i18n="app_type">International Legal Counsel</p>
-              <p data-i18n="app_p">An international law firm with offices across Europe and the United States, advising companies in regulated and strategic sectors including defense and dual-use environments. Appleton Luff supports ISKRA Partners and its clients on international trade, export controls, sanctions compliance and regulatory matters related to strategic sectors and international market expansion.</p>
-              <div class="partner-rep">
-              <img src="marc.jpeg" alt="Marc Tejtel">
-              <p data-i18n="app_rep"><strong>Marc Tejtel</strong> — Partner, Washington, D.C.<br>Former Deputy Chief Counsel for Strategic Initiatives at the U.S. Department of Commerce.</p>
-              </div>
-            </div>
-            <div class="partner-card carousel-slide">
-              <div class="partner-logo-wrap"><img src="rasons-legal-01-r.png" alt="Rasons Legal"></div>
-              <h3>Rasons Legal</h3>
-              <p class="partner-type" data-i18n="ras_type">Ukrainian Legal Counsel</p>
-              <p data-i18n="ras_p">A Ukrainian law firm with headquarters in Kyiv, advising international companies and investors on corporate, regulatory and legal matters in Ukraine. Rasons Legal supports ISKRA Partners and its clients on all legal aspects of operating in Ukraine, including corporate establishment, regulatory compliance, anti-corruption and governance frameworks, public sector projects, and complex cross-border transactions.</p>
-              <div class="partner-rep">
-              <img src="gia.jpeg" alt="Gia Getsadze">
-              <p data-i18n="ras_rep"><strong>Gia Getsadze</strong> — Senior Partner &amp; Founder, Kyiv<br>Former First Deputy Minister of Justice of Georgia (2003-2004) and Deputy Minister of Justice of Ukraine (2015-2018).</p>
-              </div>
-            </div>
-        </div>
-      </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow prev" aria-label="Previous">‹</button>
-          <div class="carousel-dots"></div>
-          <button class="carousel-arrow next" aria-label="Next">›</button>
-        </div>
-    </div>
-
-    <p class="block-caption is-second fade-in" data-i18n="grp_eco">Ecosystem &amp; institutions</p>
-    <div class="carousel is-sync partner-box fade-in" data-carousel data-sync-group="partners">
-      <div class="carousel-viewport">
-        <div class="carousel-track">
-<div class="partner-card carousel-slide">
-              <div class="partner-logo-wrap"><img src="kharkiv_IT.png" alt="Kharkiv IT Cluster"></div>
-              <h3>Kharkiv IT Cluster</h3>
-              <p class="partner-type" data-i18n="khar_type">Strategic Ecosystem Partner</p>
-              <p data-i18n="khar_short">One of Ukraine's leading technology ecosystems, bringing together more than 1,000 companies and partners, 50,000 professionals and 250 educational institutions. ISKRA Partners connects its members with European partners, with a particular focus on France.</p>
-            </div>
-            <div class="partner-card carousel-slide">
-              <div class="partner-logo-wrap"><img src="artefact-logo-768x784-1.png" alt="Artefact"></div>
-              <h3>Artefact</h3>
-              <p class="partner-type" data-i18n="art_type">Strategic Ecosystem Partner</p>
-              <p data-i18n="art_short">Global consulting and engineering company specialising in data and artificial intelligence, and organiser of the Adopt AI Summit — one of Europe's leading AI events. ISKRA Partners works with Artefact to bring Ukrainian technology companies and innovation ecosystems into the European AI community.</p>
-            </div>
-            <div class="partner-card carousel-slide">
-              <div class="partner-logo-wrap is-square"><img src="sikorsky.png" alt="Sikorsky Challenge"></div>
-              <h3>Sikorsky Challenge</h3>
-              <p class="partner-type" data-i18n="sik_type">Strategic Ecosystem Partner</p>
-              <p data-i18n="sik_short">One of Ukraine's largest innovation ecosystems, built around the Igor Sikorsky Kyiv Polytechnic Institute and combining a national startup competition, innovation parks and startup schools. ISKRA Partners works with Sikorsky Challenge to connect Ukrainian deep-tech teams with European investors and industrial partners.</p>
-            </div>
-            <div class="partner-card carousel-slide">
-              <div class="partner-logo-wrap is-square"><img src="lviv.png" alt="Lviv Polytechnic National University"></div>
-              <h3>Lviv Polytechnic National University</h3>
-              <p class="partner-type" data-i18n="lviv_type">Academic &amp; Research Partner</p>
-              <p data-i18n="lviv_short">Founded in 1816, Lviv Polytechnic is one of Ukraine's oldest and largest technical universities, with strong engineering and applied research capacity. ISKRA Partners works with its research and innovation teams to open European pathways for technology transfer and industrial cooperation.</p>
-            </div>
-            <div class="partner-card carousel-slide">
-              <div class="partner-logo-wrap"><img src="kyiv.png" alt="Regional Development Agency of Kyiv Region"></div>
-              <h3>Regional Development Agency — Kyiv Region</h3>
-              <p class="partner-type" data-i18n="rdak_type">Institutional Partner</p>
-              <p data-i18n="rdak_short">Institutional partner for the Kyiv region, supporting the identification, preparation and structuring of reconstruction and modernisation projects. ISKRA Partners works with the agency to connect regional priorities with European industrial partners and international financing mechanisms.</p>
-            </div>
-            <div class="partner-card carousel-slide">
-              <div class="partner-logo-wrap is-square"><img src="rda-logo-name-down-5.png" alt="Regional Development Agency of Odesa Region"></div>
-              <h3>Regional Development Agency — Odesa Region</h3>
-              <p class="partner-type" data-i18n="rdao_type">Institutional Partner</p>
-              <p data-i18n="rdao_short">Institutional partner for the Odesa region, supporting the identification, preparation and structuring of reconstruction and modernisation projects, including in energy, logistics and municipal infrastructure. ISKRA Partners works with the agency to bring these projects to European partners and financing institutions.</p>
-            </div>
-        </div>
-      </div>
-        <div class="carousel-controls">
-          <button class="carousel-arrow prev" aria-label="Previous">‹</button>
-          <div class="carousel-dots"></div>
-          <button class="carousel-arrow next" aria-label="Next">›</button>
-        </div>
-    </div>
-  </div>
-</section>
-
-<section id="initiatives">
-  <div class="section-header fade-in">
-    <span class="section-label" data-i18n="initiatives_label">Selected initiatives</span>
-  </div>
-  <div class="carousel carousel-band is-sync fade-in" data-carousel data-sync-group="init">
-    <div class="carousel-viewport">
-      <div class="carousel-track">
-<div class="initiative-card carousel-slide">
-            <img class="initiative-media" style="object-position: center 32%;" src="parliament.jpg" alt="French Parliament">
-            <div class="initiative-body">
-            <p class="initiative-date" data-i18n="init4_date">June 2026</p>
-            <h3 data-i18n="init4_h3">Conference at the French Parliament</h3>
-            <p data-i18n="init4_p">Participation in the conference "Ukraine: Rebuilding with Sustainable, Carbon-Free Energy" on the panel "Energy as a Strategic Asset for Resilience", presenting Ukraine's energy reconstruction priorities, international financing mechanisms and reconstruction projects developed with Ukrainian institutional partners — the Regional Development Agency of Odesa Region and Kyiv Polytechnic Institute.</p>
-            </div>
-            </div>
-            <div class="initiative-card carousel-slide">
-            <img class="initiative-media" src="lab2market.JPG" alt="Lab2Market AgroTech">
-            <div class="initiative-body">
-            <p class="initiative-date" data-i18n="init3_date">February – May 2026</p>
-            <h3 data-i18n="init3_h3">Lab2Market AgroTech — International Partner</h3>
-            <p data-i18n="init3_p">International Partner of Ukraine's national agri-innovation programme led by UANIPIO (Ukraine's national intellectual property office), supporting 20+ research teams in commercialising technologies through access to European and North American investors, industrial partners and innovation ecosystems.</p>
-            </div>
-            </div>
-            <div class="initiative-card carousel-slide">
-            <img class="initiative-media" src="deeptech.JPG" alt="European Deep Tech Week">
-            <div class="initiative-body">
-            <p class="initiative-date" data-i18n="init2_date">March 2026</p>
-            <h3 data-i18n="init2_h3">Ukrainian delegation at European Deep Tech Week</h3>
-            <p data-i18n="init2_p">In partnership with Bpifrance, facilitated a high-level exchange between Ukrainian research and innovation actors and leading French institutions, supporting dialogue across academia, technology, investment and innovation ecosystems.</p>
-            </div>
-            </div>
-            <div class="initiative-card carousel-slide">
-            <img class="initiative-media is-contain" src="bpifrance.jpeg" alt="Bpifrance">
-            <div class="initiative-body">
-            <p class="initiative-date" data-i18n="init1_date">March 2026</p>
-            <h3 data-i18n="init1_h3">Webinar with Bpifrance (French Public Investment Bank)</h3>
-            <p data-i18n="init1_p">Co-organised webinar for French SMEs and mid-sized companies in the context of the French Treasury's Ukraine bilateral fund, covering financing instruments, regulatory considerations and practical pathways for developing bankable reconstruction projects in Ukraine.</p>
-            </div>
-            </div>
-      </div>
-    </div>
-          <div class="carousel-controls">
-            <button class="carousel-arrow prev" aria-label="Previous">‹</button>
-            <div class="carousel-dots"></div>
-            <button class="carousel-arrow next" aria-label="Next">›</button>
-          </div>
-  </div>
-</section>
-
-<section id="contact" class="contact-section">
-  <h2 data-i18n="contact_h2" class="fade-in">Let's work together</h2>
-  <p data-i18n="contact_p" class="fade-in stagger-1">We define each assignment around the client&rsquo;s priorities, with agreed outputs and shared responsibilities.</p>
-  <a href="mailto:valentin@iskra-partners.com" class="contact-link fade-in stagger-2" data-i18n="contact_btn">Get in touch</a>
-</section>
+<div class="practice-split">
+  <a class="practice is-tech" href="tech.html">
+    <span class="practice-eyebrow" data-i18n="gate_eyebrow">Practice</span>
+    <span class="practice-name">ISKRA Partners Tech</span>
+    <span class="practice-line" data-i18n="gate_tech">Startups and technology companies entering international markets.</span>
+    <span class="practice-cta" data-i18n="gate_cta">Explore our expertise</span>
+  </a>
+  <a class="practice is-dev" href="development-consulting.html">
+    <span class="practice-eyebrow" data-i18n="gate_eyebrow">Practice</span>
+    <span class="practice-name">ISKRA Partners Development Consulting</span>
+    <span class="practice-line" data-i18n="gate_dev">Technical assistance in developing countries, and private-sector engagement in Ukraine.</span>
+    <span class="practice-cta" data-i18n="gate_cta">Explore our expertise</span>
+  </a>
+</div>
 
 </main>
 
 <footer>
   <p data-i18n="footer">© ISKRA Partners 2026. All rights reserved.</p>
-  <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
+  <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
 <div id="legal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
   <div style="max-width:700px;margin:0 auto;">
     <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
-    <h2 style="font-family:'Fraunces',serif;font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
+    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
     <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
       <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>Valentin Jedraszyk — ISKRA Partners<br>25 rue de Ponthieu, 75008 Paris, France<br>SIREN 109542746<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
       <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages — GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
@@ -1349,118 +1364,26 @@ footer a:hover { color: var(--gold); }
 <script>
 const translations = {
   en: {
-    nav_what:"Services",nav_team:"Team",nav_partners:"Partners",nav_initiatives:"Initiatives",nav_contact:"Contact",
-    hero_cta:"Get in touch",
+    nav_about:"About",
+    gate_eyebrow:"Practice",
+    nav_partners:"Partners",nav_contact:"Contact",
     hero_headline:"Strategic advisory and international cooperation",
-    hero_p:"We support businesses entering international markets, provide sector advisory and technical assistance to development programmes, and prepare energy and water projects for Ukraine’s reconstruction.",
-    what_label:"Services",
-    team_label:"Our team",valentin_role:"Founder & CEO",
-    valentin_bio:"Valentin combines experience in industrial policy, public institutions and international business development. At the French Ministry of the Economy, he designed and managed national emergency support schemes and coordinated a Presidential programme supporting some of France's most innovative growth companies. He then led Bpifrance's North American operations in New York, advising French startups, scale-ups and SMEs on their expansion across the United States and Canada through export finance, strategic advisory and institutional partnerships. Graduate of Sciences Po Paris.",
-    lyubov_role:"Partner, Legal & Regulatory Affairs",
-    lyubov_bio:"Lyubov combines a background in international consulting and institutional work with expertise in international law compliance, regulatory analysis, and strategic litigation. Her private-sector background includes work with a Big Four firm and the French company Loxam. Her experience includes leading analytical and legal work on accountability for the Russian aggression against Ukraine, coordinating cross-functional teams, managing complex projects and presenting findings to institutional stakeholders. Graduate of Paris-Panthéon-Assas University (Master's in International Law).",
-    partners_label:"Our partners",
-    app_type:"International Legal Counsel",app_p:"An international law firm with offices across Europe and the United States, advising companies in regulated and strategic sectors including defense and dual-use environments. Appleton Luff supports ISKRA Partners and its clients on international trade, export controls, sanctions compliance and regulatory matters related to strategic sectors and international market expansion.",
-    app_rep:"<strong>Marc Tejtel</strong> — Partner, Washington, D.C.<br>Former Deputy Chief Counsel for Strategic Initiatives at the U.S. Department of Commerce.",
-    ras_type:"Ukrainian Legal Counsel",ras_p:"A Ukrainian law firm with headquarters in Kyiv, advising international companies and investors on corporate, regulatory and legal matters in Ukraine. Rasons Legal supports ISKRA Partners and its clients on all legal aspects of operating in Ukraine, including corporate establishment, regulatory compliance, anti-corruption and governance frameworks, public sector projects, and complex cross-border transactions.",
-    ras_rep:"<strong>Gia Getsadze</strong> — Senior Partner &amp; Founder, Kyiv<br>Former First Deputy Minister of Justice of Georgia (2003-2004) and Deputy Minister of Justice of Ukraine (2015-2018).",
-    grp_legal:"Legal counsel",
-    grp_eco:"Ecosystem & institutions",
-    khar_type:"Strategic Ecosystem Partner",
-    khar_short:"One of Ukraine's leading technology ecosystems, bringing together more than 1,000 companies and partners, 50,000 professionals and 250 educational institutions. ISKRA Partners connects its members with European partners, with a particular focus on France.",
-    art_type:"Strategic Ecosystem Partner",
-    art_short:"Global consulting and engineering company specialising in data and artificial intelligence, and organiser of the Adopt AI Summit — one of Europe's leading AI events. ISKRA Partners works with Artefact to bring Ukrainian technology companies and innovation ecosystems into the European AI community.",
-    sik_type:"Strategic Ecosystem Partner",
-    sik_short:"One of Ukraine's largest innovation ecosystems, built around the Igor Sikorsky Kyiv Polytechnic Institute and combining a national startup competition, innovation parks and startup schools. ISKRA Partners works with Sikorsky Challenge to connect Ukrainian deep-tech teams with European investors and industrial partners.",
-    lviv_type:"Academic & Research Partner",
-    lviv_short:"Founded in 1816, Lviv Polytechnic is one of Ukraine's oldest and largest technical universities, with strong engineering and applied research capacity. ISKRA Partners works with its research and innovation teams to open European pathways for technology transfer and industrial cooperation.",
-    rdak_type:"Institutional Partner",
-    rdak_short:"Institutional partner for the Kyiv region, supporting the identification, preparation and structuring of reconstruction and modernisation projects. ISKRA Partners works with the agency to connect regional priorities with European industrial partners and international financing mechanisms.",
-    rdao_type:"Institutional Partner",
-    rdao_short:"Institutional partner for the Odesa region, supporting the identification, preparation and structuring of reconstruction and modernisation projects, including in energy, logistics and municipal infrastructure. ISKRA Partners works with the agency to bring these projects to European partners and financing institutions.",
-    initiatives_label:"Selected initiatives",
-    init1_h3:"Webinar with Bpifrance (French Public Investment Bank)",
-    init1_date:"March 2026",
-    init1_p:"Co-organised webinar for French SMEs and mid-sized companies in the context of the French Treasury's Ukraine bilateral fund, covering financing instruments, regulatory considerations and practical pathways for developing bankable reconstruction projects in Ukraine.",
-    init2_h3:"Ukrainian delegation at European Deep Tech Week",
-    init2_date:"March 2026",
-    init2_p:"In partnership with Bpifrance, facilitated a high-level exchange between Ukrainian research and innovation actors and leading French institutions, supporting dialogue across academia, technology, investment and innovation ecosystems.",
-    init3_h3:"Lab2Market AgroTech — International Partner",
-    init3_date:"February – May 2026",
-    init3_p:"International Partner of Ukraine's national agri-innovation programme led by UANIPIO (Ukraine's national intellectual property office), supporting 20+ research teams in commercialising technologies through access to European and North American investors, industrial partners and innovation ecosystems.",
-    init4_h3:"Conference at the French Parliament",
-    init4_date:"June 2026",
-    init4_p:"Participation in the conference \"Ukraine: Rebuilding with Sustainable, Carbon-Free Energy\" on the panel \"Energy as a Strategic Asset for Resilience\", presenting Ukraine's energy reconstruction priorities, international financing mechanisms and reconstruction projects developed with Ukrainian institutional partners — the Regional Development Agency of Odesa Region and Kyiv Polytechnic Institute.",
-    contact_h2:"Let's work together",
-    contact_p:"We define each assignment around the client’s priorities, with agreed outputs and shared responsibilities.",
-    contact_btn:"Get in touch",
     footer:"© ISKRA Partners 2026. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
-    track1_h3:"Strategy and international business development",
-    track1_intro:"Helping startups, industrial and service companies assess opportunities and establish a presence in new markets.",
-    track1_p:"We support companies from initial market assessment through commercial development and preparation of local operations. The scope reflects the company’s objectives, resources and requirements in the target market.",
-    track2_h3:"Sector advisory and technical assistance",
-    track2_intro:"Expertise supporting development programmes in developing and emerging economies.",
-    track2_p:"We contribute expert inputs to projects implemented by public institutions, development partners and programme implementers.",
-    track3_h3:"Ukraine reconstruction: energy and water sectors",
-    track3_intro:"We prepare projects with Ukrainian beneficiaries, international companies and specialist partners.",
-    track3_p:"Our work connects priority reconstruction needs with relevant industrial capabilities and potential financing mechanisms. We support the preparation of project scope and delivery arrangements, coordinating the institutional, technical, legal and financial contributions required.",
+    hero_p:"ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices.",
+    gate_tech:"Startups and technology companies entering international markets.",
+    gate_dev:"Technical assistance in developing countries, and private-sector engagement in Ukraine.",
+    gate_cta:"Explore our expertise",
   },
   fr: {
-    nav_what:"Services",nav_team:"Équipe",nav_partners:"Partenaires",nav_initiatives:"Initiatives",nav_contact:"Contact",
-    hero_cta:"Nous écrire",
+    nav_about:"À propos",
+    gate_eyebrow:"Pôle",
+    nav_partners:"Partenaires",nav_contact:"Contact",
     hero_headline:"Conseil stratégique et coopération internationale",
-    hero_p:"Nous accompagnons les entreprises dans leur accès aux marchés internationaux, apportons un conseil sectoriel et une assistance technique aux programmes de développement, et préparons des projets dans l’énergie et l’eau pour la reconstruction de l’Ukraine.",
-    what_label:"Services",
-    team_label:"Notre équipe",valentin_role:"Fondateur & CEO",
-    valentin_bio:"Valentin conjugue une expérience en politique industrielle, institutions publiques et développement international des entreprises. Au ministère de l'Économie, il a conçu et piloté des dispositifs nationaux d'aide d'urgence et coordonné un programme présidentiel d'accompagnement de certaines des entreprises de croissance les plus innovantes de France. Il a ensuite dirigé le bureau nord-américain de Bpifrance à New York, conseillant startups, scale-ups et PME françaises dans leur développement aux États-Unis et au Canada via le financement export, le conseil stratégique et les partenariats institutionnels. Diplômé de Sciences Po Paris.",
-    lyubov_role:"Associée, Affaires juridiques & réglementaires",
-    lyubov_bio:"Lyubov conjugue un parcours en conseil international et en milieu institutionnel avec une expertise en conformité au droit international, analyse réglementaire et contentieux stratégique. Dans le secteur privé, elle a travaillé pour un cabinet du Big Four et l'entreprise française Loxam. Son expérience inclut la conduite des travaux d'analyse et juridiques sur la responsabilité liée à l'agression russe contre l'Ukraine, la coordination d'équipes transverses, la gestion de projets complexes et la présentation de conclusions à des interlocuteurs institutionnels. Diplômée de l'Université Paris-Panthéon-Assas (Master en droit international).",
-    partners_label:"Nos partenaires",
-    app_type:"Conseil juridique international",
-    app_p:"Cabinet d'avocats international présent en Europe et aux États-Unis, conseillant des entreprises dans des secteurs réglementés et stratégiques, dont la défense et le double usage. Appleton Luff accompagne ISKRA Partners et ses clients sur le commerce international, le contrôle des exportations, la conformité aux sanctions et les questions réglementaires liées aux secteurs stratégiques et au développement international.",
-    app_rep:"<strong>Marc Tejtel</strong> — Associé, Washington, D.C.<br>Ancien Deputy Chief Counsel for Strategic Initiatives au Département du Commerce des États-Unis.",
-    ras_type:"Conseil juridique ukrainien",
-    ras_p:"Cabinet d'avocats ukrainien basé à Kyiv, conseillant des entreprises et investisseurs internationaux sur les aspects corporate, réglementaires et juridiques en Ukraine. Rasons Legal accompagne ISKRA Partners et ses clients sur l'ensemble des aspects juridiques liés à l'activité en Ukraine, y compris la création de sociétés, la conformité réglementaire, les dispositifs anti-corruption et de gouvernance, les projets du secteur public et les transactions transfrontalières complexes.",
-    ras_rep:"<strong>Gia Getsadze</strong> — Associé principal &amp; Fondateur, Kyiv<br>Ancien Premier vice-ministre de la Justice de Géorgie (2003-2004) et vice-ministre de la Justice d'Ukraine (2015-2018).",
-    grp_legal:"Conseil juridique",
-    grp_eco:"Écosystème & institutions",
-    khar_type:"Partenaire écosystème stratégique",
-    khar_short:"L'un des principaux écosystèmes technologiques d'Ukraine, réunissant plus de 1 000 entreprises et partenaires, 50 000 professionnels et 250 établissements d'enseignement. ISKRA Partners met ses membres en relation avec des partenaires européens, avec un accent particulier sur la France.",
-    art_type:"Partenaire écosystème stratégique",
-    art_short:"Société internationale de conseil et d'ingénierie spécialisée dans la donnée et l'intelligence artificielle, organisatrice de l'Adopt AI Summit — l'un des principaux événements européens dédiés à l'IA. ISKRA Partners travaille avec Artefact à intégrer les entreprises technologiques et les écosystèmes d'innovation ukrainiens à la communauté européenne de l'IA.",
-    sik_type:"Partenaire écosystème stratégique",
-    sik_short:"L'un des plus vastes écosystèmes d'innovation d'Ukraine, constitué autour de l'Institut polytechnique Igor Sikorsky de Kyiv et réunissant un concours national de startups, des parcs d'innovation et des écoles de startups. ISKRA Partners travaille avec Sikorsky Challenge pour mettre en relation les équipes deep tech ukrainiennes avec des investisseurs et des partenaires industriels européens.",
-    lviv_type:"Partenaire académique & recherche",
-    lviv_short:"Fondée en 1816, l'École polytechnique de Lviv est l'une des plus anciennes et des plus grandes universités techniques d'Ukraine, dotée de solides capacités en ingénierie et en recherche appliquée. ISKRA Partners travaille avec ses équipes de recherche et d'innovation pour ouvrir des voies européennes de transfert de technologie et de coopération industrielle.",
-    rdak_type:"Partenaire institutionnel",
-    rdak_short:"Partenaire institutionnel pour la région de Kyiv, accompagnant l'identification, la préparation et la structuration de projets de reconstruction et de modernisation. ISKRA Partners travaille avec l'agence pour relier les priorités régionales aux partenaires industriels européens et aux mécanismes de financement internationaux.",
-    rdao_type:"Partenaire institutionnel",
-    rdao_short:"Partenaire institutionnel pour la région d'Odesa, accompagnant l'identification, la préparation et la structuration de projets de reconstruction et de modernisation, notamment dans l'énergie, la logistique et les infrastructures municipales. ISKRA Partners travaille avec l'agence pour présenter ces projets aux partenaires et aux institutions de financement européens.",
-    initiatives_label:"Initiatives sélectionnées",
-    init1_h3:"Webinaire avec Bpifrance (Banque publique d'investissement)",
-    init1_date:"Mars 2026",
-    init1_p:"Webinaire co-organisé pour les PME et ETI françaises dans le cadre du fonds bilatéral Ukraine du Trésor français, couvrant les instruments de financement, les considérations réglementaires et les démarches concrètes pour développer des projets de reconstruction finançables en Ukraine.",
-    init2_h3:"Délégation ukrainienne à l'European Deep Tech Week",
-    init2_date:"Mars 2026",
-    init2_p:"En partenariat avec Bpifrance, organisation d'un échange de haut niveau entre acteurs ukrainiens de la recherche et de l'innovation et institutions françaises de premier plan, favorisant le dialogue entre le monde académique, technologique, de l'investissement et de l'innovation.",
-    init3_h3:"Lab2Market AgroTech — Partenaire international",
-    init3_date:"Février – mai 2026",
-    init3_p:"Partenaire international du programme national d'agro-innovation ukrainien porté par l'UANIPIO (l'office national ukrainien de la propriété intellectuelle), accompagnant plus de 20 équipes de recherche dans la valorisation commerciale de leurs technologies via l'accès à des investisseurs, partenaires industriels et écosystèmes d'innovation européens et nord-américains.",
-    init4_h3:"Conférence à l'Assemblée nationale",
-    init4_date:"Juin 2026",
-    init4_p:"Participation à la conférence « Ukraine : reconstruire avec une énergie durable et décarbonée » lors du panel « L'énergie comme atout stratégique de résilience », présentant les priorités ukrainiennes de reconstruction énergétique, les mécanismes de financement internationaux et des projets de reconstruction développés avec des partenaires institutionnels ukrainiens — l'Agence de développement régional d'Odesa et l'Institut polytechnique de Kyiv.",
-    contact_h2:"Travaillons ensemble",
-    contact_p:"Nous définissons chaque mission autour des priorités du client, avec des livrables convenus et des responsabilités partagées.",
-    contact_btn:"Nous écrire",
     footer:"© ISKRA Partners 2026. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
-    track1_h3:"Stratégie et développement international",
-    track1_intro:"Accompagner les start-ups et les entreprises industrielles et de services dans l’évaluation des opportunités et la préparation de leur présence sur de nouveaux marchés.",
-    track1_p:"Nous intervenons depuis l’analyse initiale du marché jusqu’au développement commercial et à la préparation de l’implantation locale. Le périmètre de la mission tient compte des objectifs et des moyens de l’entreprise, ainsi que des exigences du marché cible.",
-    track2_h3:"Conseil sectoriel et assistance technique",
-    track2_intro:"Une expertise au service des programmes de développement dans les pays émergents et en développement.",
-    track2_p:"Nous apportons des contributions d’expertise aux projets mis en œuvre par les institutions publiques, les partenaires du développement et les organismes de mise en œuvre des programmes.",
-    track3_h3:"Reconstruction de l’Ukraine : secteurs de l’énergie et de l’eau",
-    track3_intro:"Nous préparons des projets avec les bénéficiaires ukrainiens, les entreprises internationales et les partenaires spécialisés.",
-    track3_p:"Nos interventions rapprochent les besoins prioritaires de reconstruction des capacités industrielles pertinentes et des mécanismes de financement envisageables. Nous accompagnons la définition du périmètre des projets et de leurs modalités de mise en œuvre, en coordonnant les contributions institutionnelles, techniques, juridiques et financières nécessaires.",
+    hero_p:"ISKRA Partners est un cabinet de conseil qui intervient dans des secteurs stratégiques, organisé en deux pôles.",
+    gate_tech:"Start-ups et entreprises technologiques en développement international.",
+    gate_dev:"Assistance technique dans les pays en développement et mobilisation du secteur privé en Ukraine.",
+    gate_cta:"Découvrir notre expertise",
   },
 };
 

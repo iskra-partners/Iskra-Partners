@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500&family=Fraunces:opsz,wght@9..144,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..700;1,300..600&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
    Sous-page du site ISKRA Partners. Le decor (bandeau, menu mobile, fond,
@@ -43,8 +43,12 @@
   --gold-light: #7a5a2c;
   --gold-soft: rgba(138,103,52,0.55);
   --gold-faint: rgba(138,103,52,0.24);
-  --serif: 'Fraunces', 'Georgia', serif;
-  --sans: 'DM Sans', system-ui, sans-serif;
+  /* La police du deck de la maison : Source Sans Pro, servie par Google
+     sous son nom actuel Source Sans 3. Les deux jetons pointent dessus ;
+     la hierarchie se fait par la graisse et l'interlettrage, plus par
+     l'opposition serif / sans. */
+  --serif: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --band: 1100px;
 }
@@ -225,7 +229,7 @@ nav.scrolled {
 /* ---------- Rythme des sections, identique au site principal ---------- */
 
 section {
-  padding: 5rem 4rem;
+  padding: clamp(3.2rem, 5.6vh, 4.4rem) 4rem;
   border-top: 1px solid var(--cream-whisper);
   position: relative;
 }
@@ -236,32 +240,32 @@ section.no-rule { border-top: 0; }
   display: flex;
   align-items: baseline;
   gap: 1.8rem;
-  margin: 0 auto 3rem;
+  margin: 0 auto 2.6rem;
   max-width: var(--band);
 }
 .section-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.32em;
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--cream-soft);
   display: flex;
   align-items: center;
-  gap: 1.2rem;
-  flex: 1;
+  gap: 0.9rem;
 }
-.section-label::after {
+.section-label::before {
   content: '';
-  flex: 1;
+  width: 26px;
   height: 1px;
-  background: linear-gradient(90deg, var(--cream-faint), transparent);
+  background: var(--gold-soft);
+  flex-shrink: 0;
 }
 
 h2 {
   font-family: var(--serif);
   font-size: clamp(1.7rem, 3vw, 2.4rem);
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.22;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.015em;
   margin-bottom: 1.4rem;
 }
 
@@ -324,8 +328,9 @@ h2 {
 
 .hero h1 {
   font-family: var(--serif);
-  font-size: clamp(2.2rem, 5.4vw, 4.2rem);
-  font-weight: 400;
+  letter-spacing: -0.012em;
+  font-size: clamp(2.1rem, min(4.2vw, 5.6vh), 3.4rem);
+  font-weight: 300;
   line-height: 1.1;
   max-width: 20ch;
   margin-bottom: 1.6rem;
@@ -401,8 +406,9 @@ h2 {
 }
 .reason h3 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: 1.2rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1.3;
   color: var(--cream);
   margin-bottom: 0.6rem;
@@ -436,8 +442,9 @@ h2 {
 }
 .fact .amount-figure {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: 1.7rem;
-  font-weight: 400;
+  font-weight: 300;
   line-height: 1;
   color: var(--gold);
   margin: 0;
@@ -452,7 +459,8 @@ h2 {
   border-bottom: 1px solid currentColor;
   min-width: 190px;
 }
-.plate .amount-figure { font-family: var(--serif); font-weight: 400; line-height: 1; display: block; }
+.plate .amount-figure { font-family: var(--serif);
+  letter-spacing: -0.012em; font-weight: 300; line-height: 1; display: block; }
 .plate .unit {
   font-size: 0.6rem;
   letter-spacing: 0.24em;
@@ -598,8 +606,9 @@ footer a:hover { color: var(--cream); }
 }
 .aside-note h3 {
   font-family: var(--serif);
+  letter-spacing: -0.012em;
   font-size: 1.05rem;
-  font-weight: 400;
+  font-weight: 300;
   color: var(--cream);
 }
 .aside-note .tag {
@@ -664,7 +673,7 @@ footer a:hover { color: var(--cream); }
   .hero { padding: 6rem 1.4rem 3rem; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2.2rem; }
   .hero-poster { max-width: 420px; }
-  .hero h1 { max-width: none; font-size: clamp(1.95rem, 8.5vw, 2.6rem); margin-bottom: 1.1rem; }
+  .hero h1 { max-width: none; font-size: clamp(2.1rem, min(4.2vw, 5.6vh), 3.4rem); margin-bottom: 1.1rem; }
   .hero p.lede { font-size: 0.95rem; margin-bottom: 1.8rem; }
   .hero-actions { gap: 0.9rem; }
   .hero-credit { padding-top: 1.4rem; font-size: 0.72rem; gap: 0.9rem; }
@@ -696,6 +705,30 @@ footer a:hover { color: var(--cream); }
   footer { padding-bottom: 5rem; }
   footer { flex-direction: column; text-align: center; padding: 2rem 1.4rem; }
 }
+
+/* ---------- Les deux poles, rappeles dans le menu : meme pastille,
+   memes couleurs que sur le reste du site. ---------- */
+.nav-links a.nav-practice,
+.mobile-menu a.nav-practice { position: relative; padding-left: 1rem; }
+.nav-practice { position: relative; }
+.nav-practice::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 5px; height: 5px;
+  transform: translateY(-50%);
+}
+.nav-practice.is-tech::before { background: #01133a; }
+.nav-practice.is-dev::before  { background: #5c6679; }
+.nav-practice.is-tech:hover { color: #01133a; }
+.nav-practice.is-dev:hover  { color: #5c6679; }
+.nav-links .nav-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--cream-faint);
+  align-self: center;
+}
+.mobile-menu .nav-practice { padding-left: 1.1rem; }
 </style>
 </head>
 <body>
@@ -707,12 +740,12 @@ footer a:hover { color: var(--cream); }
 <nav id="mainNav">
   <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup_navy.svg" alt="ISKRA Partners"></a>
   <ul class="nav-links">
-    <li><a href="index.html#challenges">Challenges</a></li>
-    <li><a href="index.html#what-we-do">Services</a></li>
-    <li><a href="index.html#team">Team</a></li>
-    <li><a href="index.html#partners">Partners</a></li>
-    <li><a href="index.html#initiatives" class="is-here">Initiatives</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
+    <li><a class="nav-practice is-tech" href="tech.html">Tech</a></li>
+    <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
+    <li class="nav-sep" aria-hidden="true"></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="partners.html">Partners</a></li>
+    <li><a href="contact.html">Contact</a></li>
   </ul>
   <div class="nav-actions">
     <a class="nav-cta" href="#register"><span class="cta-long">Apply to join</span><span class="cta-short">Apply</span></a>
@@ -727,6 +760,11 @@ footer a:hover { color: var(--cream); }
   <a href="#pass" onclick="toggleMenu()">What's included</a>
   <a href="#beyond" onclick="toggleMenu()">Beyond the summit</a>
   <a href="#register" onclick="toggleMenu()">Apply</a>
+  <a class="nav-practice is-tech" href="tech.html">ISKRA Partners Tech</a>
+  <a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a>
+  <a href="about.html">About</a>
+  <a href="partners.html">Partners</a>
+  <a href="contact.html">Contact</a>
   <a class="mm-back" href="index.html">&larr; ISKRA Partners</a>
   <a class="nav-cta" href="#register" onclick="toggleMenu()">Apply to join the delegation</a>
 </div>
@@ -736,7 +774,7 @@ footer a:hover { color: var(--cream); }
   <!-- 1. Hero : qui, quoi, quand, et le bouton de candidature -->
   <section class="hero no-rule">
     <div class="hero-inner">
-      <a class="crumb" href="index.html#initiatives">&larr; ISKRA Partners &nbsp;/&nbsp; Initiatives</a>
+      <a class="crumb" href="tech.html#events">&larr; ISKRA Partners Tech &nbsp;/&nbsp; Events</a>
       <p class="coords">
         <span>3&ndash;4 December 2026</span>
         <span class="sep" aria-hidden="true"></span>
