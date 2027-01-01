@@ -184,3 +184,8 @@ footer p a { font-size: 0.88rem !important; letter-spacing: 0 !important; }
 .ev-media.is-photo { background: none; }
 @media (min-width: 901px) { .hero.is-cover { padding-top: 11.5rem; } }
 @media (max-width: 900px) { .p-grid.is-two { row-gap: 3.4rem; } .page-head.is-filled:not(.is-contact) { padding-top: 7.5rem; } }
+
+/* logos partenaires : les versions monochromes du deck */
+.p-logo.is-small { height: 58px; gap: 1.4rem; }
+.p-logo.is-small img { max-width: 150px; max-height: 58px; }
+.p-logo.is-small img:not(:only-child) { max-width: 120px; max-height: 42px; }
