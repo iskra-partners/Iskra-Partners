@@ -163,36 +163,26 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   check();
 })();
 
-// Partenaires sur telephone : les cartes se glissent, et tous les logos servent
-// de sommaire. Sur ordinateur, la grille reste telle quelle.
-document.querySelectorAll('[data-rail]').forEach(function (rail) {
-  const cards = Array.from(rail.children);
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const list = document.createElement('div');
-  const full = rail.dataset.rail === 'index';
-  list.className = full ? 'rail-index' : 'rail-dots';
+// Partenaires sur telephone : un damier de logos, et une seule fiche dessous,
+// celle du logo touche. Sur ordinateur, toutes les fiches restent affichees.
+document.querySelectorAll('[data-picker]').forEach(function (grid) {
+  const cards = Array.from(grid.children);
+  const board = document.createElement('div');
+  board.className = 'rail-index';
   const marks = cards.map(function (card, i) {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', card.querySelector('h3').textContent);
-    if (full) { const im = card.querySelector('.p-logo img').cloneNode(); im.alt = ''; b.append(im); }
-    b.addEventListener('click', function () {
-      rail.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: calm.matches ? 'auto' : 'smooth' });
-    });
-    list.append(b);
+    const im = card.querySelector('.p-logo img').cloneNode(); im.alt = ''; b.append(im);
+    b.addEventListener('click', function () { pick(i); });
+    board.append(b);
     return b;
   });
-  if (full) rail.before(list); else rail.after(list);
-  let now = -1, queued = false;
-  function paint() {
-    queued = false;
-    let best = 0, gap = Infinity;
-    cards.forEach(function (c, k) { const d = Math.abs(c.offsetLeft - cards[0].offsetLeft - rail.scrollLeft); if (d < gap) { gap = d; best = k; } });
-    if (rail.scrollLeft > 0 && rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2) best = cards.length - 1;
-    if (best === now) return;
-    now = best;
-    marks.forEach(function (m, k) { m.classList.toggle('is-on', k === best); m.setAttribute('aria-pressed', k === best); });
+  function pick(n) {
+    cards.forEach(function (c, k) { c.classList.toggle('is-picked', k === n); });
+    marks.forEach(function (m, k) { m.classList.toggle('is-on', k === n); m.setAttribute('aria-pressed', k === n); });
   }
-  rail.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
-  paint();
+  grid.before(board);
+  grid.classList.add('has-board');
+  pick(0);
 });
