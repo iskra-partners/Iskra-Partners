@@ -78,14 +78,9 @@
   "legal_ip_p": "L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",
   "legal_data_title": "Données personnelles",
   "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
-  "mk1_h": "France et Europe",
-  "mk1_p": "S’implanter en France, en Pologne et sur les autres marchés européens, et y approcher clients, partenaires industriels et investisseurs.",
-  "mk2_h": "Ukraine",
-  "mk2_p": "Travailler avec l’écosystème technologique ukrainien, ou se développer à l’international depuis l’Ukraine.",
-  "mk3_h": "États-Unis et Amérique du Nord",
-  "mk3_p": "Préparer son entrée sur le marché américain et identifier les bons interlocuteurs.",
   "mk_t": "Nos marchés",
-  "mk_l": "Nous accompagnons les entreprises technologiques entre l’Europe, l’Ukraine et l’Amérique du Nord."
+  "mk_a": "L’Ukraine est notre marché de spécialité : nous y accompagnons des entreprises internationales, et nous aidons les entreprises ukrainiennes à se développer à l’étranger.",
+  "mk_b": "Nous intervenons aussi plus largement en Europe, notamment en France et en Pologne, ainsi qu’aux États-Unis et au Canada."
  },
  "development-consulting": {
   "_title": "ISKRA Partners Development Consulting | Assistance technique",
