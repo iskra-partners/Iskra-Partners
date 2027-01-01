@@ -342,3 +342,30 @@ footer p a { font-size: 0.88rem !important; letter-spacing: 0 !important; }
 .practice-split.is-about { background: none; }
 .ev-grid .ev-row { border-top-color: #7f91b0; }
 @media (max-width: 900px) { .ev-grid .ev-row:not(:first-child) { border-top-color: var(--cream); } }
+
+/* ---------- Carrousels ---------- */
+.home-news .slider-track { display: flex; gap: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative; }
+.slider-track::-webkit-scrollbar { display: none; }
+.home-news .slider-track > * { flex: 0 0 calc((100% - 4rem) / 3); scroll-snap-align: start; }
+.news-media.is-fit { background: #f1f3f8; }
+.news-media.is-fit img { object-fit: contain; }
+.slider-track:focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
+.slider-bar { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.6rem; }
+.slider-bar[hidden] { display: none; }
+.slider-dots { display: flex; gap: 0.5rem; margin-right: auto; }
+.slider-dots span { width: 22px; height: 3px; background: #c9d2e6; transition: background 0.3s var(--ease); }
+.slider-dots span.active { background: #021f59; }
+.slider-arrow { width: 46px; height: 46px; border: 1px solid #021f59; background: #fff; color: #021f59; font: 600 1.15rem var(--sans); cursor: pointer; transition: background 0.3s var(--ease), color 0.3s var(--ease), opacity 0.3s; }
+.slider-arrow:hover:not(:disabled) { background: #021f59; color: #fff; }
+.slider-arrow:disabled { opacity: 0.3; cursor: default; }
+.ev-row.is-feature > .photo-slider { grid-column: 1 / -1; }
+@media (max-width: 900px) {
+  .home-news .slider-track { gap: 0.9rem; margin-right: -1.5rem; padding-right: 1.5rem; }
+  .home-news .slider-track > * { flex-basis: 84%; }
+  .news-card + .news-card { border-top: 0; padding-top: 0; }
+  .photo-slider { margin-bottom: 1.3rem; }
+  .ev-row.is-feature .photo-slider .ev-photos { margin-bottom: 0; }
+  .photo-slider .ev-photos { position: relative; }
+  .photo-slider .slider-bar { margin-top: 0.8rem; }
+  .photo-slider .slider-arrow { display: none; }
+}

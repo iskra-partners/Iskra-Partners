@@ -1475,7 +1475,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=2">
+<link rel="stylesheet" href="iskra.css?v=3">
 </head>
 <body>
 
@@ -1587,9 +1587,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <div class="band">
     <div class="ev-list ev-grid">
       <div class="ev-row is-feature fade-in">
-        <div class="ev-photos">
+        <div class="slider photo-slider" data-slider>
+        <div class="ev-photos slider-track">
           <div class="ev-media"><img src="photos/adopt-ai-delegation.jpg" alt="The Ukrainian delegation at Adopt AI, Grand Palais, Paris" loading="lazy"></div>
           <div class="ev-media"><img src="photos/adopt-ai-gide.jpg" alt="Side event at Gide, Paris" loading="lazy"></div>
+        </div>
         </div>
         <div>
           <span class="ev-date" data-i18n="ev1_d">3–4 December 2026 · Grand Palais, Paris</span>
@@ -1603,9 +1605,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
         </div>
       </div>
       <div class="ev-row is-feature is-flipped fade-in">
-        <div class="ev-photos">
+        <div class="slider photo-slider" data-slider>
+        <div class="ev-photos slider-track">
           <div class="ev-media"><img src="edw.jpg" alt="Panel at European Defence Week 2026, Paris" loading="lazy"></div>
           <div class="ev-media"><img src="photos/edw-women.jpg" alt="Women in Defence panel, European Defence Week 2026" loading="lazy"></div>
+        </div>
         </div>
         <div>
           <span class="ev-date" data-i18n="ev4_d">2–6 November 2026 · Bpifrance, Paris</span>
@@ -1977,5 +1981,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
+<script src="iskra.js?v=3"></script>
 </body>
 </html>
