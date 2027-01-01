@@ -2,25 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>if(/[?&]lang=fr\b/.test(location.search))location.replace("fr/about.html"+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#021f59">
-<title>About | ISKRA Partners</title>
-<meta name="description" content="ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices. How we work, and the team.">
-<meta property="og:title" content="About | ISKRA Partners">
-<meta property="og:description" content="ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices. How we work, and the team.">
+<title>About ISKRA Partners | Team and approach</title>
+<meta name="description" content="The partners of ISKRA Partners, a Paris-based advisory firm, and how we support our clients: public-sector knowledge, commercial insight and regulatory expertise.">
+<meta property="og:title" content="About ISKRA Partners | Team and approach">
+<meta property="og:description" content="The partners of ISKRA Partners, a Paris-based advisory firm, and how we support our clients: public-sector knowledge, commercial insight and regulatory expertise.">
 <meta property="og:image" content="https://iskra-partners.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ISKRA Partners">
 <meta property="og:url" content="https://iskra-partners.com/about.html">
 <link rel="canonical" href="https://iskra-partners.com/about.html">
+<link rel="alternate" hreflang="en" href="https://iskra-partners.com/about.html">
+<link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/about.html">
+<link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/about.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="ISKRA Partners">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,300..600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1328,7 +1333,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=19">
+<link rel="stylesheet" href="iskra.css?v=20">
 </head>
 <body>
 
@@ -1337,7 +1342,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <nav id="mainNav">
-  <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup.svg" alt="ISKRA Partners"></a>
+  <a href="./" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup.svg" alt="ISKRA Partners"></a>
   <ul class="nav-links">
     <li><a class="nav-practice is-tech" href="tech.html">Tech</a></li>
     <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
@@ -1348,8 +1353,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   </ul>
   <div class="nav-actions" style="display:flex;align-items:center;gap:0.7rem;">
     <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <a class="lang-btn active" href="about.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a class="lang-btn" href="fr/about.html" hreflang="fr" lang="fr" aria-label="FR, version française">FR</a>
     </div>
     <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -1371,20 +1376,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <section class="page-head is-filled">
   <div class="band">
     <h1 class="page-title" data-i18n="nav_about">About</h1>
-    <p class="page-lede" data-i18n="about_p2">Our work focuses on sectors in which public policy, industrial priorities and regulatory conditions shape commercial opportunities and project implementation.</p>
+    <p class="page-lede" data-i18n="about_p2">Our work focuses on sectors in which public policy, industrial priorities and regulatory conditions shape commercial opportunities and project implementation. We combine knowledge of public institutions, commercial insight, regulatory expertise and hands-on implementation.</p>
   </div>
 </section>
 
 <section id="team">
   <div class="section-header fade-in">
-    <span class="section-label" data-i18n="team_label">Our team</span>
+    <h2 class="section-label" data-i18n="team_label">Our team</h2>
   </div>
   <div class="team-grid">
     <div class="team-card fade-in stagger-1">
       <img src="valentin.jpg" alt="Valentin Jedraszyk">
       <div class="team-card-content">
         <h3>Valentin Jedraszyk</h3>
-        <p class="role" data-i18n="valentin_role">President and Partner, Strategy and Partnerships</p>
+        <p class="role" data-i18n="valentin_role">Founder &amp; President | Strategy and Partnerships</p>
         <p data-i18n="valentin_bio">Valentin specialises in international business development and investment mobilisation. Previously, he represented Bpifrance, the French public investment bank, in North America, advising companies on expansion and export finance, following roles at the French Ministry of Economy.</p>
       </div>
     </div>
@@ -1392,7 +1397,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
       <img src="lyuba.jpeg" alt="Lyubov Smachylo">
       <div class="team-card-content">
         <h3>Lyubov Smachylo</h3>
-        <p class="role" data-i18n="lyubov_role">Partner, Legal and Regulatory Affairs</p>
+        <p class="role" data-i18n="lyubov_role">Partner | Legal and Regulatory Affairs</p>
         <p data-i18n="lyubov_bio">Lyubov specialises in regulatory analysis and cross-border compliance, drawing on corporate advisory experience at LOXAM and Deloitte. She also heads the Analytical Department of the Media Initiative for Human Rights (MIHR), leading multidisciplinary research and legal submissions to international institutions.</p>
       </div>
     </div>
@@ -1401,7 +1406,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 <section id="how">
   <div class="section-header fade-in">
-    <span class="section-label" data-i18n="how_label">How we support our clients</span>
+    <h2 class="section-label" data-i18n="how_label">How we support our clients</h2>
   </div>
   <div class="band">
     <div class="reasons is-compact" data-lit>
@@ -1436,85 +1441,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
-<div id="legal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
+<div id="legal-modal" role="dialog" aria-modal="true" aria-label="Legal notice" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
   <div style="max-width:700px;margin:0 auto;">
     <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#021f59;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
     <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#021f59;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
     <div style="font-size:0.9rem;color:rgba(2,31,89,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners, SAS au capital de 1 000 €<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(2,31,89,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners, SAS au capital de 1 000 €<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br><span data-i18n="legal_dir">Publication director: Valentin Jedraszyk, President</span><br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(2,31,89,0.76);">valentin@iskra-partners.com</a></p></div>
       <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
-      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
-      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">The texts, graphic identity and logo of ISKRA Partners are protected and may not be reproduced without prior authorisation. Third-party trademarks, logos and photographs remain the property of their respective owners and are shown for information only.</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site uses no tracking cookies and no forms. Data sent by email is processed by ISKRA Partners solely to answer enquiries and follow up on the relationship, on the basis of its legitimate interest. It is kept for as long as needed for that follow-up and is not sold. You may request access to, correction or deletion of your data, or object to its processing, at contact@iskra-partners.com. You may also contact the French data protection authority (cnil.fr).</p></div>
     </div>
   </div>
 </div>
 
 <script>
-const translations = {
-  en: {
-    nav_about:"About",
-    nav_partners:"Partners",nav_contact:"Contact",
-    team_label:"Our team",
-    footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
-    about_p2:"Our work focuses on sectors in which public policy, industrial priorities and regulatory conditions shape commercial opportunities and project implementation.",
-    how_label:"How we support our clients",
-    how1_h3:"Advice built around your business",
-    how1_p:"We begin by understanding your technology, commercial objectives and operating constraints. This provides the basis for a strategy adapted to your market, resources and stage of development.",
-    how2_h3:"Public-sector knowledge and commercial insight",
-    how2_p:"Our experience combines public institutions and private-sector advisory. We assess how market demand, public priorities and regulatory requirements affect your options and the steps needed to advance them.",
-    how3_h3:"Established relationships in France and Ukraine",
-    how3_p:"Our relationships with public institutions, industry and innovation organisations support access to relevant counterparts. We mobilise specialist partners according to the requirements of each assignment.",
-    how4_h3:"Continuity from strategy to implementation",
-    how4_p:"We support clients through analysis, commercial engagement and project preparation. As work progresses, we coordinate the partners and specialist contributions required to move agreed actions forward.",
-    how5_h3:"Resources matched to the assignment",
-    how5_p:"We agree the scope, deliverables and resources for each mandate. Direct involvement of the partners maintains continuity in the client relationship and oversight of the work.",
-    valentin_role:"President and Partner, Strategy and Partnerships",
-    valentin_bio:"Valentin specialises in international business development and investment mobilisation. Previously, he represented Bpifrance, the French public investment bank, in North America, advising companies on expansion and export finance, following roles at the French Ministry of Economy.",
-    lyubov_role:"Partner, Legal and Regulatory Affairs",
-    lyubov_bio:"Lyubov specialises in regulatory analysis and cross-border compliance, drawing on corporate advisory experience at LOXAM and Deloitte. She also heads the Analytical Department of the Media Initiative for Human Rights (MIHR), leading multidisciplinary research and legal submissions to international institutions."
-  },
-  fr: {
-    nav_about:"À propos",
-    nav_partners:"Partenaires",nav_contact:"Contact",
-    team_label:"Notre équipe",
-    footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
-    about_p2:"Nous travaillons dans des secteurs où les politiques publiques, les priorités industrielles et la réglementation déterminent l’accès aux marchés et la conduite des projets.",
-    how_label:"Comment nous accompagnons nos clients",
-    how1_h3:"Un conseil adapté à votre activité",
-    how1_p:"Nous commençons par comprendre votre technologie, vos objectifs commerciaux et vos contraintes opérationnelles. Nous construisons ensuite une stratégie adaptée à votre marché, à vos moyens et à votre stade de développement.",
-    how2_h3:"La connaissance du secteur public et des entreprises",
-    how2_p:"Nous avons travaillé dans des institutions publiques et dans le conseil aux entreprises. Nous analysons l’effet de la demande, des priorités publiques et de la réglementation sur vos options, et les étapes à suivre pour avancer.",
-    how3_h3:"Un réseau établi en France et en Ukraine",
-    how3_p:"Nos relations avec les institutions publiques, les industriels et les acteurs de l’innovation facilitent l’accès aux bons interlocuteurs. Nous mobilisons des partenaires spécialisés selon les besoins de chaque mission.",
-    how4_h3:"Un suivi de la stratégie à la mise en œuvre",
-    how4_p:"Nous accompagnons nos clients dans l’analyse, le développement commercial et la préparation des projets. Au fil de la mission, nous coordonnons les partenaires et les experts nécessaires à la réalisation des actions prévues.",
-    how5_h3:"Des moyens adaptés à chaque mission",
-    how5_p:"Nous définissons avec vous le périmètre, les livrables et les moyens de chaque mission. Les associés y participent directement : ils restent vos interlocuteurs et suivent les travaux.",
-    valentin_role:"Président et associé, Stratégie et partenariats",
-    valentin_bio:"Valentin est spécialisé dans le développement international des entreprises et la recherche d’investisseurs. Après avoir travaillé au ministère de l’Économie, il a représenté Bpifrance, la banque publique d’investissement française, en Amérique du Nord, où il conseillait les entreprises sur leur développement et le financement de leurs exportations.",
-    lyubov_role:"Associée, Affaires juridiques et réglementaires",
-    lyubov_bio:"Lyubov est spécialisée en analyse réglementaire et en conformité internationale, après des expériences de conseil aux entreprises chez LOXAM et Deloitte. Elle dirige aussi le département d’analyse de la Media Initiative for Human Rights (MIHR), où elle pilote des recherches pluridisciplinaires et des contributions juridiques destinées aux institutions internationales."
-  },
-};
-
-const htmlKeys = ['valentin_bio','app_p','app_rep','ras_p','ras_rep','hero_p','contact_p'];
-
-function setLang(lang) {
-  const t = translations[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) {
-      if (htmlKeys.includes(key)) { el.innerHTML = t[key]; }
-      else { el.textContent = t[key]; }
-    }
-  });
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.lang-btn[onclick="setLang(\'' + lang + '\')"]').forEach(b => b.classList.add('active'));
-  document.documentElement.lang = lang;
-  try { localStorage.setItem('iskra-lang', lang); } catch (e) {}
-  requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-}
-
 function toggleMenu() {
   const open = document.getElementById('hamburger').classList.toggle('open');
   document.getElementById('hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1548,114 +1488,6 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 setTimeout(() => {
   document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
 }, 1500);
-
-// Carousels
-// Les carrousels qui partagent un data-sync-group gardent exactement la meme
-// hauteur, calculee sur la diapositive la plus haute de tout le groupe.
-function syncGroupHeights(group) {
-  const roots = Array.from(document.querySelectorAll('[data-sync-group="' + group + '"]'));
-  if (!roots.length) return;
-  roots.forEach(r => {
-    r.classList.add('measuring');
-    r.querySelector('.carousel-viewport').style.height = 'auto';
-  });
-  let h = 0;
-  roots.forEach(r => {
-    r.querySelectorAll('.carousel-slide').forEach(sl => {
-      if (sl.offsetHeight > h) h = sl.offsetHeight;
-    });
-  });
-  roots.forEach(r => {
-    r.classList.remove('measuring');
-    r.querySelector('.carousel-viewport').style.height = h + 'px';
-  });
-}
-
-function initCarousel(root) {
-  const viewport = root.querySelector('.carousel-viewport');
-  const track = root.querySelector('.carousel-track');
-  const slides = Array.from(root.querySelectorAll('.carousel-slide'));
-  const prevBtn = root.querySelector('.carousel-arrow.prev');
-  const nextBtn = root.querySelector('.carousel-arrow.next');
-  const dotsWrap = root.querySelector('.carousel-dots');
-  let index = 0;
-  let perView = 1;
-  let pages = slides.length;
-
-  // How many slides actually fit in the viewport (driven by CSS, so it adapts on resize).
-  function measurePerView() {
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const slideW = slides[0].getBoundingClientRect().width;
-    if (!slideW) return 1;
-    return Math.max(1, Math.round((viewport.clientWidth + gap) / (slideW + gap)));
-  }
-
-  function buildDots() {
-    dotsWrap.innerHTML = '';
-    for (let i = 0; i < pages; i++) {
-      const dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (i === index ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-      dot.addEventListener('click', () => goTo(i));
-      dotsWrap.appendChild(dot);
-    }
-    const hide = pages <= 1;
-    if (prevBtn) prevBtn.style.display = hide ? 'none' : '';
-    if (nextBtn) nextBtn.style.display = hide ? 'none' : '';
-  }
-
-  function setHeight() {
-    const group = root.getAttribute('data-sync-group');
-    if (group) { syncGroupHeights(group); return; }
-    const start = index * perView;
-    const visible = slides.slice(start, start + perView);
-    const h = Math.max.apply(null, visible.map(s => s.offsetHeight));
-    viewport.style.height = h + 'px';
-  }
-
-  function update() {
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    // one page shifts by the full viewport width plus one gap
-    track.style.transform = 'translateX(calc(' + (-index * 100) + '% - ' + (index * gap) + 'px))';
-    Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === index));
-    setHeight();
-  }
-
-  function goTo(i) {
-    index = (i + pages) % pages;
-    update();
-  }
-
-  function relayout() {
-    const pv = measurePerView();
-    if (pv !== perView) {
-      perView = pv;
-      pages = Math.ceil(slides.length / perView);
-      if (index > pages - 1) index = pages - 1;
-      buildDots();
-    }
-    update();
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', () => goTo(index - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goTo(index + 1));
-
-  let startX = 0;
-  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-  track.addEventListener('touchend', e => {
-    const diff = e.changedTouches[0].clientX - startX;
-    if (Math.abs(diff) > 40) { goTo(diff > 0 ? index - 1 : index + 1); }
-  }, { passive: true });
-
-  window.addEventListener('resize', relayout);
-  setTimeout(relayout, 50);
-  perView = measurePerView();
-  pages = Math.ceil(slides.length / perView);
-  buildDots();
-  update();
-}
-
-document.querySelectorAll('[data-carousel]').forEach(initCarousel);
 
 // Recompute carousel heights once web fonts have loaded and after full load
 if (document.fonts && document.fonts.ready) {
@@ -1724,16 +1556,6 @@ window.addEventListener('load', () => window.dispatchEvent(new Event('resize')))
   window.addEventListener('load', remeasure);
   remeasure();
 })();
-// La langue choisie suit le visiteur d'une page a l'autre ; ?lang=fr permet
-// aussi de partager directement la version francaise.
-(function () {
-  let lang = new URLSearchParams(location.search).get('lang');
-  if (lang !== 'en' && lang !== 'fr') {
-    try { lang = localStorage.getItem('iskra-lang'); } catch (e) { lang = null; }
-  }
-  if (lang === 'fr') setLang('fr');
-  else if (lang === 'en') setLang('en');
-})();
 // Echap ferme les mentions legales et le menu mobile
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape') return;
@@ -1741,6 +1563,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=19"></script>
+<script src="iskra.js?v=20"></script>
 </body>
 </html>

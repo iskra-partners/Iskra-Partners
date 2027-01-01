@@ -1,3 +1,15 @@
+// Textes des boutons selon la langue de la page.
+const FR = document.documentElement.lang === 'fr';
+const PREV = FR ? 'Pr\u00e9c\u00e9dent' : 'Previous', NEXT = FR ? 'Suivant' : 'Next';
+
+// EN / FR : on reste sur la meme page et sur la meme actualite.
+document.querySelectorAll('.lang-btn').forEach(function (a) {
+  a.addEventListener('click', function () {
+    const ev = document.querySelector('.stage-moved ~ .ev-row.is-active');
+    a.hash = ev ? ev.id : location.hash;
+  });
+});
+
 // Actualites des practices : une galerie de panneaux construite a partir de la
 // liste HTML. Sans JavaScript, la liste reste lisible telle quelle.
 document.querySelectorAll('[data-stage]').forEach(function (root) {
@@ -31,7 +43,17 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
     const title = row.querySelector('h3');
     const front = document.createElement('span');
     front.className = 'stage-front';
-    front.append(copy(row.querySelector('.ev-date'), 'stage-date'), copy(title, 'stage-title'));
+    const date = copy(row.querySelector('.ev-date'), 'stage-date');
+    // date et lieu : sur une ligne, ou l'un sous l'autre sur telephone
+    const parts = date.textContent.split(' \u00b7 ');
+    if (parts[1]) {
+      date.textContent = '';
+      parts.forEach(function (t, k) {
+        if (k) { const s = document.createElement('i'); s.textContent = ' \u00b7 '; date.append(s); }
+        const b = document.createElement('span'); b.textContent = t; date.append(b);
+      });
+    }
+    front.append(date, copy(title, 'stage-title'));
     const side = copy(title, 'stage-side');
     side.setAttribute('aria-hidden', 'true');
     b.append(img, side, front);
@@ -50,7 +72,7 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
     b.addEventListener('click', function () { go((current + dir + rows.length) % rows.length); });
     return b;
   }
-  nav.append(count, arrow('Previous', '\u2190', -1), arrow('Next', '\u2192', 1));
+  nav.append(count, arrow(PREV, '\u2190', -1), arrow(NEXT, '\u2192', 1));
   root.closest('section').querySelector('.section-header').append(nav);
 
   function show(i) {
@@ -65,7 +87,7 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
     stage.scrollTo({ left: p.offsetLeft - (stage.clientWidth - p.offsetWidth) / 2, behavior: smooth && !calm.matches ? 'smooth' : 'auto' });
   }
   // Sur telephone le defilement decide du panneau actif ; ailleurs, le clic.
-  function go(i) { if (phone.matches) slideTo(i, true); else show(i); }
+  function go(i) { stage.classList.add('stage-moved'); if (phone.matches) slideTo(i, true); else show(i); }
   let queued = false;
   stage.addEventListener('scroll', function () {
     if (queued || !phone.matches) return;
@@ -185,7 +207,7 @@ document.querySelectorAll('[data-picker]').forEach(function (grid) {
     b.addEventListener('click', function () { step(dir); });
     return b;
   }
-  nav.append(count, arrow('Previous', '\u2190', -1), arrow('Next', '\u2192', 1));
+  nav.append(count, arrow(PREV, '\u2190', -1), arrow(NEXT, '\u2192', 1));
   head.append(caption, nav);
 
   if (grid.dataset.picker === 'board') {
