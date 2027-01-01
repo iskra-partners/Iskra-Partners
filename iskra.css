@@ -1055,7 +1055,7 @@ footer .socials { grid-column: 2; grid-row: 1; }
 footer > p:last-child { text-align: right; }
 @media (max-width: 900px) {
   .markets > div { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 0 1.3rem; } .markets dd { font-size: 1.06rem; }
-  .page-head.is-practice { padding-bottom: 2.6rem; }
+  .page-head.is-practice, .page-head.is-practice.is-dev { min-height: 0; padding-bottom: 2rem; }
   footer { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.1rem; padding: 2.4rem 1.5rem 2.2rem; }
   .foot-contact { flex-direction: column; align-items: center; } footer .socials { grid-column: 1; grid-row: auto; } footer > p:last-child { text-align: center; }
   footer > p { order: 3; }
@@ -1073,5 +1073,26 @@ footer > p:last-child { text-align: right; }
 }
 @media (max-width: 700px) {
   .page-head.is-contact .page-title { max-width: none !important; font-size: clamp(1.75rem, 8.4vw, 2.3rem) !important; white-space: nowrap; }
-  .page-head.is-practice { min-height: 100vh; min-height: 100svh; }
 }
+/* ---------- Actualites : la meme forme pour toutes : une phrase, puis « Avec » ---------- */
+.ev-stage.is-ready .ev-row.is-active, .ev-stage.is-ready .ev-row.has-second.is-open { grid-template-columns: minmax(0, 1fr) !important; gap: 1.4rem !important; }
+.ev-stage .ev-row.is-active .ev-text { display: block; }
+.ev-stage .ev-row .ev-more { display: flex; width: 100%; justify-content: space-between; align-items: center; margin: 1.3rem 0 0; padding: 1rem 0 0; border: 0; border-top: 1px solid #7f91b0; background: none; color: #fff; font-size: 1.1rem; font-weight: 700; }
+.ev-more:hover { background: none; color: #c9d2e6; }
+.ev-more::after, .ev-more[aria-expanded="true"]::after { content: ''; width: 10px; height: 10px; margin-right: 4px; border-right: 2px solid; border-bottom: 2px solid; transform: translateY(-3px) rotate(45deg); transition: transform 0.3s var(--ease); }
+.ev-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+.ev-stage.is-ready .ev-row .ev-side, .ev-row.is-brief .ev-side { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; grid-column: 1 !important; order: 1 !important; }
+.ev-row.is-brief .ev-side > :first-child { grid-row: auto; }
+.ev-stage.is-ready .ev-row.has-second.is-open .ev-photos { order: 2; grid-column: 1; max-width: 34rem; }
+.ev-stage .ev-logos > div, .ev-stage .ev-logos.is-big > div { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.ev-stage .ev-logos span, .ev-stage .ev-logos.is-big span { height: 84px; min-height: 0; padding: 0 0.7rem; }
+.ev-stage .ev-logos img, .ev-stage .ev-logos.is-big img { max-height: 52px; }
+.ev-stage .ev-names > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ev-stage .ev-names span { height: auto; min-height: 72px; padding: 0.7rem 0.8rem; font-size: 1rem; }
+.ev-logos h4 { font-size: 0.98rem; margin-bottom: 0.6rem; color: #c9d2e6; }
+@media (max-width: 900px) {
+  .ev-stage .ev-logos > div, .ev-stage .ev-logos.is-big > div { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ev-stage .ev-logos span, .ev-stage .ev-logos.is-big span { height: 74px; padding: 0 0.5rem; }
+  .ev-stage .ev-names > div { grid-template-columns: minmax(0, 1fr); } .ev-stage .ev-names span { height: auto; min-height: 50px; }
+}
+.ev-side > .ev-logos:only-child h4[data-i18n="l_with"] { display: none; }

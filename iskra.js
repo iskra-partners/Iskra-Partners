@@ -63,21 +63,16 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   });
 
   // Les logos et la seconde photo ne s'affichent qu'a la demande.
-  const MORE = FR ? 'Plus d\u2019infos' : 'More information';
-  const LESS = FR ? 'R\u00e9duire' : 'Show less';
+  const WITH = FR ? 'Avec' : 'With';
   rows.forEach(function (row) {
     const side = row.querySelector('.ev-side');
     if (!side) return;
-    const label = MORE;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'ev-more'; b.textContent = label;
+    b.type = 'button'; b.className = 'ev-more'; b.textContent = WITH;
     side.id = row.id + '-details';
     b.setAttribute('aria-controls', side.id);
     b.setAttribute('aria-expanded', 'false');
-    b.addEventListener('click', function () {
-      const open = row.classList.toggle('is-open');
-      b.setAttribute('aria-expanded', open); b.textContent = open ? LESS : label;
-    });
+    b.addEventListener('click', function () { b.setAttribute('aria-expanded', row.classList.toggle('is-open')); });
     row.querySelector('.ev-text').append(b);
   });
 
