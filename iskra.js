@@ -52,7 +52,7 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
         if (k) { const s = document.createElement('i'); s.textContent = ' \u00b7 '; date.append(s); }
         const b = document.createElement('span'); b.textContent = t; date.append(b);
       });
-    }
+    } else date.classList.add('is-solo');
     front.append(date, copy(title, 'stage-title'));
     const side = copy(title, 'stage-side');
     side.setAttribute('aria-hidden', 'true');
