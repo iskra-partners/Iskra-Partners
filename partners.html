@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..700;1,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,300..600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -31,11 +31,11 @@
   --navy: #f6f7f9;
   --navy-deep: #ffffff;
   --navy-light: #eceff4;
-  --cream: #01133a;
-  --cream-dim: rgba(1,19,58,0.76);
-  --cream-soft: rgba(1,19,58,0.72);
-  --cream-faint: rgba(1,19,58,0.16);
-  --cream-whisper: rgba(1,19,58,0.07);
+  --cream: #021f59;
+  --cream-dim: rgba(2,31,89,0.76);
+  --cream-soft: rgba(2,31,89,0.72);
+  --cream-faint: rgba(2,31,89,0.16);
+  --cream-whisper: rgba(2,31,89,0.07);
   --gold: #8a6734;
   --gold-light: #7a5a2c;
   --gold-soft: rgba(138,103,52,0.55);
@@ -43,7 +43,7 @@
   /* Les deux poles forment un diptyque : une moitie pleine bleu nuit,
      une moitie gris clair. Pas de teinte supplementaire — le contraste
      vient de la valeur, pas de la couleur. */
-  --tech: #01133a;
+  --tech: #021f59;
   --tech-deep: #061d52;
   --dev: #edeff2;
   --corp: #4a4f57;
@@ -680,7 +680,7 @@ section {
 .practice.is-tech:hover { background: var(--tech-deep); }
 .practice.is-dev:hover  { background: var(--dev-deep); }
 
-.practice.is-dev .practice-eyebrow { color: rgba(1,19,58,0.55); }
+.practice.is-dev .practice-eyebrow { color: rgba(2,31,89,0.55); }
 .practice.is-dev .practice-name { color: var(--cream); }
 .practice.is-dev .practice-line { color: var(--cream-dim); }
 .practice.is-dev .practice-cta { color: var(--cream); border-top-color: var(--cream-faint); }
@@ -1391,6 +1391,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
+<link rel="stylesheet" href="iskra.css">
 </head>
 <body>
 
@@ -1405,7 +1406,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
     <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
     <li class="nav-sep" aria-hidden="true"></li>
     <li><a href="about.html" data-i18n="nav_about">About</a></li>
-    <li><a href="partners.html" data-i18n="nav_partners">Partners</a></li>
+    <li><a href="partners.html" aria-current="page" data-i18n="nav_partners">Partners</a></li>
     <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
   </ul>
   <div class="nav-actions" style="display:flex;align-items:center;gap:0.7rem;">
@@ -1514,13 +1515,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 <div id="legal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
   <div style="max-width:700px;margin:0 auto;">
-    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
-    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
-    <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners SAS<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
+    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#021f59;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
+    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#021f59;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
+    <div style="font-size:0.9rem;color:rgba(2,31,89,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners, SAS au capital de 1 000 €<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(2,31,89,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
     </div>
   </div>
 </div>

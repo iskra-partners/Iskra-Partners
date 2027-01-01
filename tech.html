@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..700;1,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,300..600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -31,11 +31,11 @@
   --navy: #f6f7f9;
   --navy-deep: #ffffff;
   --navy-light: #eceff4;
-  --cream: #01133a;
-  --cream-dim: rgba(1,19,58,0.76);
-  --cream-soft: rgba(1,19,58,0.72);
-  --cream-faint: rgba(1,19,58,0.16);
-  --cream-whisper: rgba(1,19,58,0.07);
+  --cream: #021f59;
+  --cream-dim: rgba(2,31,89,0.76);
+  --cream-soft: rgba(2,31,89,0.72);
+  --cream-faint: rgba(2,31,89,0.16);
+  --cream-whisper: rgba(2,31,89,0.07);
   --gold: #8a6734;
   --gold-light: #7a5a2c;
   --gold-soft: rgba(138,103,52,0.55);
@@ -43,7 +43,7 @@
   /* Les deux poles forment un diptyque : une moitie pleine bleu nuit,
      une moitie gris clair. Pas de teinte supplementaire — le contraste
      vient de la valeur, pas de la couleur. */
-  --tech: #01133a;
+  --tech: #021f59;
   --tech-deep: #061d52;
   --dev: #edeff2;
   --dev-mark: #5c6679;
@@ -612,7 +612,7 @@ section {
 .practice.is-tech:hover { background: var(--tech-deep); }
 .practice.is-dev:hover  { background: var(--dev-deep); }
 
-.practice.is-dev .practice-eyebrow { color: rgba(1,19,58,0.55); }
+.practice.is-dev .practice-eyebrow { color: rgba(2,31,89,0.55); }
 .practice.is-dev .practice-name { color: var(--cream); }
 .practice.is-dev .practice-line { color: var(--cream-dim); }
 .practice.is-dev .practice-cta { color: var(--cream); border-top-color: var(--cream-faint); }
@@ -1475,6 +1475,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
+<link rel="stylesheet" href="iskra.css">
 </head>
 <body>
 
@@ -1485,7 +1486,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <nav id="mainNav">
   <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup_navy.svg" alt="ISKRA Partners"></a>
   <ul class="nav-links">
-    <li><a class="nav-practice is-tech" href="tech.html">Tech</a></li>
+    <li><a class="nav-practice is-tech" href="tech.html" aria-current="page">Tech</a></li>
     <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
     <li class="nav-sep" aria-hidden="true"></li>
     <li><a href="about.html" data-i18n="nav_about">About</a></li>
@@ -1513,6 +1514,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 <main>
 
+<div class="deck-split">
 <section class="page-head is-practice is-tech">
   <div class="band">
     <a class="crumb" href="index.html">&larr; ISKRA Partners</a>
@@ -1531,40 +1533,52 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
       <div class="field">
       <div class="svc-grid">
         <div class="svc">
-          <span class="svc-num">01</span>
-          <h3 data-i18n="t1_h">Market intelligence</h3>
+          <div class="svc-head"><span class="svc-num">1.</span>
+          <h3 data-i18n="t1_h">Market intelligence</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t1_a">We assess market demand, customer needs and competition to identify priority markets and segments.</p>
             <p class="svc-body" data-i18n="t1_b">We examine relevant use cases, purchasing practices and regulatory conditions to determine where the company’s offer has the strongest fit.</p>
+          </div>
         </div>
         <div class="svc">
-          <span class="svc-num">02</span>
-          <h3 data-i18n="t2_h">Market entry strategy</h3>
+          <div class="svc-head"><span class="svc-num">2.</span>
+          <h3 data-i18n="t2_h">Market entry strategy</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t2_a">We define suitable entry routes and refine the offer for target customers.</p>
             <p class="svc-body" data-i18n="t2_b">This includes adapting the value proposition and commercial materials to local expectations, and setting out the actions required to develop a market presence.</p>
+          </div>
         </div>
         <div class="svc">
-          <span class="svc-num">03</span>
-          <h3 data-i18n="t3_h">Business development</h3>
+          <div class="svc-head"><span class="svc-num">3.</span>
+          <h3 data-i18n="t3_h">Business development</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t3_a">We identify prospective customers, distributors, buyers and partners, then conduct targeted outreach.</p>
             <p class="svc-body" data-i18n="t3_b">We support business meetings and participation in trade shows and conferences, followed by lead qualification, preparation for negotiations and commercial follow-up.</p>
+          </div>
         </div>
         <div class="svc">
-          <span class="svc-num">04</span>
-          <h3 data-i18n="t4_h">Local establishment and cross-border structuring</h3>
+          <div class="svc-head"><span class="svc-num">4.</span>
+          <h3 data-i18n="t4_h">Local establishment and cross-border structuring</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t4_a">We compare distribution agreements, partnerships, subsidiaries and joint ventures from a strategic and operating perspective.</p>
             <p class="svc-body" data-i18n="t4_b">With specialist legal counsel, we clarify establishment requirements and coordinate the necessary contractual arrangements. Where relevant, we also map public funding and private investment options supporting the company’s development.</p>
+          </div>
         </div>
         <div class="svc">
-          <span class="svc-num">05</span>
-          <h3 data-i18n="t5_h">Corporate cooperation</h3>
+          <div class="svc-head"><span class="svc-num">5.</span>
+          <h3 data-i18n="t5_h">Corporate cooperation</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t5_a">We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.</p>
             <p class="svc-body" data-i18n="t5_b">We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.</p>
+          </div>
         </div>
       </div>
       </div>
     </div>
   </div>
 </section>
+
+</div>
 
 <section id="events">
   <div class="section-header fade-in">
@@ -1573,12 +1587,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <div class="band">
     <div class="ev-list fade-in">
       <div class="ev-row">
-        <div class="ev-media is-fit"><img src="adopt-venue.jpg" alt="Adopt AI Summit, Grand Palais, Paris" loading="lazy"></div>
+        <div class="ev-media is-photo"><img src="adopt-venue.jpg" alt="Adopt AI Summit, Grand Palais, Paris" loading="lazy"></div>
         <div>
           <span class="ev-date" data-i18n="ev1_d">3–4 December 2026 · Grand Palais, Paris</span>
           <h3>Adopt AI 2026</h3>
-          <p data-i18n="ev1_p">Coordination of a Ukrainian delegation with Artefact and Kharkiv IT Cluster, supporting exchanges between technology companies, European industry and investors.</p>
-          <a class="inline-cta" href="adopt-ai-2026.html" data-i18n="ev1_c">Explore Adopt AI 2026</a>
+          <p data-i18n="ev1_p">Coordination of a delegation of six Ukrainian companies at the summit organised by Artefact, with Defence Builder and Kharkiv IT Cluster. ISKRA Partners was an official sponsor of two hackathons and hosted a side event dedicated to Ukrainian tech.</p>
         </div>
       </div>
       <div class="ev-row">
@@ -1618,13 +1631,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 <div id="legal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
   <div style="max-width:700px;margin:0 auto;">
-    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
-    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
-    <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners SAS<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
+    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#021f59;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
+    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#021f59;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
+    <div style="font-size:0.9rem;color:rgba(2,31,89,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners, SAS au capital de 1 000 €<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(2,31,89,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
     </div>
   </div>
 </div>
@@ -1654,8 +1667,7 @@ const translations = {
     t5_a:"We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.",
     t5_b:"We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.",
     ev1_d:"3–4 December 2026 · Grand Palais, Paris",
-    ev1_p:"Coordination of a Ukrainian delegation with Artefact and Kharkiv IT Cluster, supporting exchanges between technology companies, European industry and investors.",
-    ev1_c:"Explore Adopt AI 2026",
+    ev1_p:"Coordination of a delegation of six Ukrainian companies at the summit organised by Artefact, with Defence Builder and Kharkiv IT Cluster. ISKRA Partners was an official sponsor of two hackathons and hosted a side event dedicated to Ukrainian tech.",
     ev2_d:"March 2026",
     ev2_p:"Support for Ukrainian participation and exchanges with French research, innovation and institutional actors, in partnership with Bpifrance.",
     ev3_d:"February–May 2026",
@@ -1687,8 +1699,7 @@ const translations = {
     t5_a:"Nous identifions les interlocuteurs industriels et évaluons l’adéquation entre leurs besoins et la technologie de l’entreprise.",
     t5_b:"Nous facilitons les mises en relation et aidons à définir les opportunités de coopération, y compris les projets pilotes et les démonstrations.",
     ev1_d:"3–4 décembre 2026 · Grand Palais, Paris",
-    ev1_p:"Coordination d’une délégation ukrainienne avec Artefact et le Kharkiv IT Cluster, pour favoriser les échanges entre entreprises technologiques, industriels européens et investisseurs.",
-    ev1_c:"Découvrir Adopt AI 2026",
+    ev1_p:"Coordination d’une délégation de six entreprises ukrainiennes au sommet organisé par Artefact, avec Defence Builder et le Kharkiv IT Cluster. ISKRA Partners a été sponsor officiel de deux hackathons et a organisé un side event dédié à la tech ukrainienne.",
     ev2_d:"Mars 2026",
     ev2_p:"Appui à la participation ukrainienne et aux échanges avec les acteurs français de la recherche, de l’innovation et des institutions, en partenariat avec Bpifrance.",
     ev3_d:"Février–mai 2026",
