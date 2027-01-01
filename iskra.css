@@ -955,8 +955,8 @@ p, li, .practice-line { text-wrap: pretty; }
 @media (max-width: 900px) { .hero.is-cover { --w: clamp(120px, calc(100svh - 530px), 190px); } }
 .page-head.is-filled:not(.is-contact)::after { width: 420px; height: 433px; right: 2vw; }
 /* ---------- Cartes : la hauteur de leur texte, sans vide ---------- */
-.svc-grid.stack { gap: 6px; }
-.stack .svc { min-height: 0 !important; padding: 2.1rem 2.4rem; }
+.svc-grid.stack { gap: 1rem; }
+.stack .svc { min-height: 0; padding: 2.5rem 2.4rem; align-content: center; }
 .stack .svc h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
 .stack .svc .svc-intro { font-size: 1.2rem; } .stack .svc p { font-size: 1.05rem; }
 /* ---------- Marches : deux blocs ---------- */
@@ -1038,4 +1038,23 @@ p, li, .practice-line { text-wrap: pretty; }
   .ev-stage.is-ready .ev-row.has-second.is-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) !important; column-gap: 3rem !important; }
   .ev-stage.is-ready .ev-row.has-second.is-open .ev-text { grid-column: 1 / -1; }
   .ev-stage.is-ready .ev-row.has-second.is-open .ev-side { grid-column: 2; }
+}
+/* ---------- Actualites : le texte et le bouton prolongent la carte ouverte ---------- */
+.ev-stage.is-ready .ev-row.is-active { background: #0a2d75; padding: 1.8rem !important; animation: ev-in 0.5s var(--ease) both; }
+@keyframes ev-in { from { opacity: 0.35; } to { opacity: 1; } }
+.ev-stage .ev-logos span { background: #021f59; }
+.ev-more { background: #fff; color: #021f59; border-color: #fff; }
+.ev-more:hover { background: #c9d2e6; color: #021f59; }
+@media (min-width: 901px) {
+  .stage-panel.is-active::before { background: linear-gradient(180deg, rgba(10,45,117,0) 42%, rgba(10,45,117,0.94) 92%, #0a2d75 100%); }
+  .ev-stage .ev-row.is-active .ev-text { display: flex; justify-content: space-between; align-items: center; gap: 3rem; }
+  .ev-stage .ev-row .ev-more { margin: 0; flex: none; }
+}
+@media (max-width: 900px) {
+  .stage { margin: 1.2rem 0 0; padding: 0; gap: 12px; align-items: flex-start; overflow-y: hidden; transition: height 0.35s var(--ease); }
+  .stage-panel, .stage-panel.is-active { flex: 0 0 100%; scale: 1; }
+  .stage-front, .stage-panel.is-active .stage-front { padding: 1.1rem 1.25rem 0.3rem; }
+  .ev-stage.is-ready .ev-row.is-active { padding: 0.7rem 1.25rem 1.4rem !important; }
+  .ev-stage .ev-row .ev-text p { font-size: 1.1rem; font-weight: 400; line-height: 1.45; }
+  .ev-more { margin-top: 1.1rem; }
 }
