@@ -642,44 +642,6 @@ footer p a:hover { color: #fff !important; }
    Version 11 : bandeau blanc a onglets de couleur, accueil en un ecran,
    logos centres, cartes calees en haut, page Partenaires
    ========================================================================== */
-/* ---------- Accueil : le titre et les deux practices dans le meme ecran ---------- */
-.hero.is-cover { padding: 5rem 0 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 100vh; min-height: 100svh; }
-.hero.is-cover .cover-inner { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: none; margin: 0; padding: 2.5rem max(4rem, calc((100% - 1240px) / 2)); }
-.hero.is-cover h1, .hero.is-cover .cover-inner p { opacity: 1; animation: rise-in 0.9s var(--ease) both; }
-.hero.is-cover .cover-inner p { animation-delay: 0.15s; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(38px); } to { opacity: 1; transform: none; } }
-.home-duo { position: relative; z-index: 2; display: flex; flex: 0 0 auto; height: clamp(250px, 37vh, 380px); }
-.duo { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem 2.4rem 2.1rem; text-decoration: none; transition: flex-grow 0.7s var(--ease); animation: rise-in 0.9s 0.3s var(--ease) both; }
-.duo + .duo { animation-delay: 0.42s; }
-.duo.is-tech { background: #0a2d75; color: #fff; padding-left: max(4rem, calc((100vw - 1240px) / 2)); }
-.duo.is-dev { background: #c9d2e6; color: #021f59; }
-.duo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; opacity: 0.3; filter: grayscale(1); mix-blend-mode: luminosity; transition: opacity 0.6s var(--ease), transform 1.4s var(--ease); }
-.duo.is-dev img { mix-blend-mode: multiply; opacity: 0.24; }
-.duo > span { position: relative; }
-.duo-name { font-size: clamp(1.6rem, 2.5vw, 2.3rem); font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
-.duo-line { margin-top: 0.6rem; font-size: 1.1rem; line-height: 1.42; max-width: 30rem; }
-.duo-cta { margin-top: 1.1rem; font-weight: 700; font-size: 1.02rem; }
-.duo-cta::after { content: ' \2192'; display: inline-block; white-space: pre; transition: transform 0.35s var(--ease); }
-.duo:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
-.duo.is-dev:focus-visible { outline-color: #021f59; }
-@media (hover: hover) {
-  .duo:hover { flex-grow: 1.45; }
-  .duo:hover img { opacity: 0.5; transform: scale(1.05); }
-  .duo:hover .duo-cta::after { transform: translateX(8px); }
-}
-@media (min-width: 901px) {
-  .hero.is-cover h1 { font-size: clamp(3rem, min(5.6vw, 9.4vh), 5.6rem); max-width: 15ch; margin-bottom: 1.3rem; }
-  .hero.is-cover .cover-star { top: 33%; width: clamp(520px, min(58vw, 108vh), 980px); right: clamp(-320px, -14vw, -120px); }
-}
-/* les logos des partenaires defilent */
-.home-partners { background: #fff; padding: clamp(2.6rem, 6vh, 4rem) 0; overflow: hidden; }
-.home-partners .home-title { padding: 0 max(4rem, calc((100% - 1240px) / 2)); max-width: none; font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -0.02em; }
-.logo-belt { display: flex; width: max-content; max-width: none; margin: 0; }
-.belt-run { display: flex; align-items: center; gap: 4.5rem; padding-right: 4.5rem; animation: belt 55s linear infinite; }
-.belt-run img { height: auto; width: auto; max-width: 160px; max-height: 58px; display: block; }
-.logo-belt:hover .belt-run, .logo-belt:focus-visible .belt-run { animation-play-state: paused; }
-@keyframes belt { to { transform: translateX(-100%); } }
-
 /* ---------- Cartes : le texte part du haut, l'etoile habille le bas ---------- */
 .page-head.is-practice.is-dev { background: #c9d2e6; }
 .page-head.is-practice.is-dev::after { opacity: 0.08; }
@@ -742,20 +704,6 @@ footer p a:hover { color: #fff !important; }
   #reconstruction .steps .svc h3 { min-height: 0; }
 }
 @media (max-width: 900px) {
-  .hero.is-cover { padding: 4.4rem 0 0; min-height: 100vh; min-height: 100svh; }
-  .hero.is-cover .cover-inner { padding: 1.6rem 1.5rem; }
-  .hero.is-cover h1 { font-size: clamp(2.2rem, 10.4vw, 3.4rem); line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 0.9rem; max-width: 15ch; }
-  .hero.is-cover p:not(.home-place) { font-size: 1.08rem; line-height: 1.42; max-width: 32rem; }
-  .hero.is-cover .cover-star { width: 440px; top: -40px; bottom: auto; right: -215px; transform: none; opacity: 0.16; animation: none; }
-  .home-duo { flex-direction: column; height: auto; flex: 0 0 auto; }
-  .duo, .duo.is-tech { flex: 1 0 auto; min-height: 9.4rem; padding: 1.2rem 1.5rem 1.25rem; }
-  .duo-name { font-size: 1.42rem; }
-  .duo-line { font-size: 1rem; line-height: 1.34; margin-top: 0.35rem; }
-  .duo-cta { margin-top: 0.55rem; font-size: 0.98rem; }
-  .home-partners { display: block; padding: 2.2rem 0 2.4rem; }
-  .home-partners .home-title { padding: 0 1.5rem; margin-bottom: 1.4rem; }
-  .belt-run { gap: 2.8rem; padding-right: 2.8rem; animation-duration: 42s; }
-  .belt-run img { max-width: 122px; max-height: 46px; }
   /* cartes */
   .stack .svc { grid-template-rows: auto auto; align-content: start; min-height: 0; gap: 1rem; }
   .stack .svc-head { gap: 0.8rem; }
@@ -787,7 +735,6 @@ footer p a:hover { color: #fff !important; }
   .rail-dots button { width: 44px; height: 24px; padding: 0; border: 0; background: linear-gradient(#c9d2e6, #c9d2e6) center / 100% 4px no-repeat; cursor: pointer; }
   .rail-dots .is-on { background-image: linear-gradient(#021f59, #021f59); }
 }
-@media (prefers-reduced-motion: reduce) { .belt-run, .duo, .hero.is-cover h1, .hero.is-cover .cover-inner p { animation: none; } .logo-belt { width: auto; overflow-x: auto; } }
 
 /* Contact : l'etoile seule, le logo est deja dans le bandeau */
 .page-head.is-contact { overflow: clip; display: flex; align-items: center; }
@@ -796,13 +743,6 @@ footer p a:hover { color: #fff !important; }
 .contact-star { position: absolute; z-index: 0; right: -14vw; top: 50%; width: min(60vw, 105vh); aspect-ratio: 374 / 385; transform: translateY(-46%); }
 .page-head.is-contact .page-title { max-width: 9ch; }
 .page-head.is-filled:not(.is-contact) { padding-top: 9.5rem; }
-
-/* Practices sur l'accueil : le texte toujours lisible devant la photo */
-.duo::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(90deg, #0a2d75 18%, rgba(10,45,117,0.35) 100%); }
-.duo.is-dev::before { background: linear-gradient(90deg, #c9d2e6 18%, rgba(201,210,230,0.3) 100%); }
-.duo img { z-index: 0; } .duo::before, .duo > span { z-index: 1; }
-.duo img { opacity: 0.75; } .duo.is-dev img { opacity: 0.6; }
-@media (hover: hover) { .duo:hover img { opacity: 0.95; } }
 
 /* Reconstruction sur fond clair, pour se detacher des actualites */
 #reconstruction { background: #edeff3; color: #021f59; }
@@ -816,8 +756,6 @@ footer p a:hover { color: #fff !important; }
   .page-head.is-filled:not(.is-contact), .page-head.is-practice { padding-top: 7.2rem; }
   .contact-star { width: 430px; right: -215px; top: auto; bottom: -120px; transform: none; }
   .page-head.is-contact { align-items: flex-start; }
-  .duo::before { background: linear-gradient(90deg, rgba(10,45,117,0.96) 30%, rgba(10,45,117,0.55) 100%); }
-  .duo.is-dev::before { background: linear-gradient(90deg, rgba(201,210,230,0.96) 30%, rgba(201,210,230,0.6) 100%); }
   .p-rep img { width: 58px; height: 58px; }
 }
 @media (min-width: 901px) {
@@ -825,14 +763,13 @@ footer p a:hover { color: #fff !important; }
   .page-head.is-practice .band { align-items: start; }
   .page-head.is-practice .page-lede { padding-top: 0.5rem; }
 }
-@media (max-width: 900px) { main section.home-partners:not(.hero):not(.page-head) { padding-left: 0; padding-right: 0; } }
 
 /* ==========================================================================
    Version 12 : tout sur la meme marge, cartes allegees
    ========================================================================== */
 :root { --edge: max(4rem, calc((100% - 1240px) / 2)); }
 nav, nav.scrolled, footer { padding-left: var(--edge); padding-right: var(--edge); }
-main > section:not(.hero):not(.home-partners) { padding-left: var(--edge); padding-right: var(--edge); }
+main > section:not(.hero) { padding-left: var(--edge); padding-right: var(--edge); }
 main > section > .band, main > section > .section-header, main > section > .team-grid { max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
 .page-head.is-practice.is-dev { background: #edeff3; }
 /* deux tons seulement, pas de motif, une seule carte visible a la fois */
@@ -857,3 +794,20 @@ main > section > .band, main > section > .section-header, main > section > .team
   #reconstruction .steps .svc { padding: 0 0 2.4rem; } #reconstruction .steps .svc:last-child { padding: 0; }
 }
 @media (max-width: 900px) { #reconstruction .steps .svc { padding: 0 0 2.4rem !important; } #reconstruction .steps .svc:last-child { padding-bottom: 0 !important; } }
+
+/* ==========================================================================
+   Accueil : l'etoile vivante (star.js). En descendant, elle grandit jusqu'a
+   remplir l'ecran, puis les deux practices arrivent.
+   ========================================================================== */
+.hero.is-cover { padding-left: var(--edge); padding-right: var(--edge); }
+.hero.is-cover h1, .hero.is-cover .cover-inner p { animation: rise-in 1s var(--ease) both; }
+.hero.is-cover .cover-inner p { animation-delay: 0.15s; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(38px); } to { opacity: 1; transform: none; } }
+.home-practices { padding-left: var(--edge); padding-right: var(--edge); }
+.star-pin { position: relative; height: calc(100vh + 85vh); height: calc(100lvh + 85vh); }
+.star-pin .hero.is-cover { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; }
+.star-pin .hero.is-cover .cover-star { display: none; }
+.after-star { position: relative; z-index: 3; margin-top: -58vh; }
+.star-pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.star-pin .cover-inner { opacity: var(--text, 1); transform: translateY(var(--lift, 0)); }
+@media (prefers-reduced-motion: reduce) { .hero.is-cover h1, .hero.is-cover .cover-inner p { animation: none; } }
