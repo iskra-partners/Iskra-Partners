@@ -1087,7 +1087,6 @@ footer > p:last-child { text-align: right; }
   .ev-stage .ev-logos span, .ev-stage .ev-logos.is-big span { height: 74px; padding: 0 0.5rem; }
   .ev-stage .ev-names > div { grid-template-columns: minmax(0, 1fr); } .ev-stage .ev-names span { height: auto; min-height: 50px; }
 }
-.ev-side > .ev-logos:only-child h4[data-i18n="l_with"] { display: none; }
 /* ---------- Marches : la carte ---------- */
 #markets { background: #edeff3; padding: clamp(3.2rem, 9vh, 5.5rem) var(--edge); max-width: none; }
 .markets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 3.5rem; align-items: center; }
