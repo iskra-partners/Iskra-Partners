@@ -1,9 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://iskra-partners.com/</loc></url>
-  <url><loc>https://iskra-partners.com/tech.html</loc></url>
-  <url><loc>https://iskra-partners.com/development-consulting.html</loc></url>
-  <url><loc>https://iskra-partners.com/about.html</loc></url>
-  <url><loc>https://iskra-partners.com/partners.html</loc></url>
-  <url><loc>https://iskra-partners.com/contact.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://iskra-partners.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/tech.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/tech.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/tech.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/tech.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/fr/tech.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/tech.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/tech.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/tech.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/development-consulting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/development-consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/development-consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/development-consulting.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/fr/development-consulting.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/development-consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/development-consulting.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/development-consulting.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/fr/about.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/partners.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/partners.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/partners.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/partners.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/fr/partners.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/partners.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/partners.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/partners.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/contact.html"/>
+  </url>
+  <url>
+    <loc>https://iskra-partners.com/fr/contact.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://iskra-partners.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/contact.html"/>
+  </url>
 </urlset>

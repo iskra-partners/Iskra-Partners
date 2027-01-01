@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#021f59">
+<title>ISKRA Partners Development Consulting | Assistance technique</title>
+<meta name="description" content="Assistance technique dans les pays en développement et mobilisation du secteur privé pour la reconstruction de l’Ukraine, dans l’énergie et l’eau.">
+<meta property="og:title" content="ISKRA Partners Development Consulting | Assistance technique">
+<meta property="og:description" content="Assistance technique dans les pays en développement et mobilisation du secteur privé pour la reconstruction de l’Ukraine, dans l’énergie et l’eau.">
+<meta property="og:image" content="https://iskra-partners.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ISKRA Partners">
+<meta property="og:url" content="https://iskra-partners.com/fr/development-consulting.html">
+<link rel="canonical" href="https://iskra-partners.com/fr/development-consulting.html">
+<link rel="alternate" hreflang="en" href="https://iskra-partners.com/development-consulting.html">
+<link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/development-consulting.html">
+<link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/development-consulting.html">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="ISKRA Partners">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../favicon.png">
+<link rel="preload" href="../fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Le site est sur fond clair. Les jetons gardent leurs noms, qui disent
+     desormais leur ROLE et non leur teinte : --cream* est l'encre bleu nuit,
+     --navy* est le papier. L'inversion reste coherente partout, y compris
+     sur les blocs pleins (boutons), qui deviennent bleu nuit sur blanc. */
+  --navy: #f6f7f9;
+  --navy-deep: #ffffff;
+  --navy-light: #eceff4;
+  --cream: #021f59;
+  --cream-dim: rgba(2,31,89,0.76);
+  --cream-soft: rgba(2,31,89,0.72);
+  --cream-faint: rgba(2,31,89,0.16);
+  --cream-whisper: rgba(2,31,89,0.07);
+  --gold: #8a6734;
+  --gold-light: #7a5a2c;
+  --gold-soft: rgba(138,103,52,0.55);
+  --gold-faint: rgba(138,103,52,0.24);
+  /* Les deux poles forment un diptyque : une moitie pleine bleu nuit,
+     une moitie gris clair. Pas de teinte supplementaire — le contraste
+     vient de la valeur, pas de la couleur. */
+  --tech: #021f59;
+  --tech-deep: #061d52;
+  --dev: #edeff2;
+  --dev-mark: #5c6679;
+  --dev-deep: #e2e6ec;
+  /* La police du deck de la maison : Source Sans Pro, servie par Google
+     sous son nom actuel Source Sans 3. Les deux jetons pointent dessus ;
+     la hierarchie se fait par la graisse et l'interlettrage, plus par
+     l'opposition serif / sans. */
+  --serif: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --sans: 'Source Sans 3', 'Source Sans Pro', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::selection { background: var(--gold); color: var(--navy-deep); }
+
+html { scroll-behavior: smooth; background: var(--navy-deep); }
+
+body {
+  font-family: var(--sans);
+  background: var(--navy-deep);
+  color: var(--cream);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+}
+
+/* Atmosphere */
+.bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  /* Fond uni. Le degre vertical vers var(--navy) etait fixe a l'ecran : le
+     bas de la fenetre restait toujours plus gris, quel que soit le
+     defilement, et chaque section qui passait par la paraissait teintee.
+     Seuls les paves et les en-tetes portent desormais une couleur. */
+  background: var(--navy-deep);
+}
+
+.grain {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.022;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+nav, footer, main, .hero, section { position: relative; z-index: 2; }
+
+/* Scroll progress */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 1.5px;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold) 60%, rgba(201,168,124,0.3));
+  z-index: 1000;
+  transition: width 0.06s linear;
+  box-shadow: 0 0 12px rgba(201,168,124,0.4);
+}
+
+/* Nav */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 4rem;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid var(--cream-whisper);
+  transition: padding 0.45s var(--ease), background 0.45s var(--ease), border-color 0.45s var(--ease);
+}
+
+nav.scrolled {
+  padding: 0.7rem 4rem;
+  background: rgba(255,255,255,0.92);
+  border-bottom-color: var(--cream-faint);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+}
+.logo img {
+  height: 60px;
+  width: auto;
+  display: block;
+}
+/* Le logo du hero voyage jusqu'au bandeau au scroll ; le logo du bandeau
+   prend le relais à l'arrivée, exactement au même endroit (piloté par JS). */
+.logo.logo-travel::after { opacity: 0; transition: opacity 0.3s var(--ease); }
+.logo.logo-travel.landed::after { opacity: 1; }
+.logo::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 18px; height: 1px;
+  background: var(--gold);
+  transition: width 0.5s var(--ease);
+}
+.logo:hover::after { width: 100%; }
+
+.nav-links { display: flex; gap: 2.4rem; list-style: none; }
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+  position: relative;
+  padding: 0.3rem 0;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s var(--ease);
+}
+.nav-links a:hover { color: var(--cream); }
+/* seule entree du menu qui mene a une autre page : signalee en dore */
+.nav-links a.nav-live { color: var(--gold); }
+.nav-links a.nav-live::after { width: 100%; background: var(--gold-faint); }
+.nav-links a.nav-live:hover::after { background: var(--gold); }
+.mobile-menu a.nav-live { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: clamp(6rem, 13vh, 9rem) 4rem clamp(3.5rem, 8vh, 6rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: clamp(1.1rem, 2.4vh, 2.5rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s var(--ease) 0.25s forwards;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--gold-soft);
+}
+
+.hero-logo-shell {
+  display: block;
+  width: fit-content;
+  margin-bottom: clamp(1.1rem, 2.2vh, 2.4rem);
+  opacity: 0;
+  animation: fadeUp 1.4s var(--ease) 0.5s forwards;
+}
+.hero-logo {
+  height: clamp(92px, 16vh, 152px);
+  width: auto;
+  display: block;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, min(4.2vw, 5.6vh), 3.4rem);
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1.18;
+  max-width: 23ch;
+  text-wrap: balance;
+  margin-bottom: clamp(1rem, 2vh, 1.8rem);
+  letter-spacing: -0.015em;
+  color: var(--cream);
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease) 0.75s forwards;
+}
+
+.hero p {
+  font-size: 1.02rem;
+  font-weight: 300;
+  color: var(--cream-dim);
+  max-width: 600px;
+  margin-bottom: clamp(1.5rem, 3.4vh, 3rem);
+  line-height: 1.85;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease) 0.95s forwards;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.05rem 2.7rem;
+  border: 1px solid var(--cream);
+  background: var(--cream);
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease) 1.15s forwards;
+}
+.hero-cta::after { content: '→'; font-size: 0.95rem; transition: transform 0.35s var(--ease); }
+.hero-cta:hover { background: transparent; color: var(--cream); }
+.hero-cta:hover::after { transform: translateX(5px); }
+
+.hero-cities {
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  color: var(--cream-soft);
+  text-transform: uppercase;
+  margin-top: clamp(1.5rem, 3.6vh, 4rem);
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease) 1.35s forwards;
+}
+.hero-cities .dot {
+  display: inline-block;
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Sections */
+section {
+  padding: clamp(3.2rem, 5.6vh, 4.4rem) 4rem;
+  border-top: 1px solid var(--cream-whisper);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1.8rem;
+  margin: 0 auto 1.9rem;
+  max-width: 1240px;
+}
+
+.section-num {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: normal;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.section-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.section-label::before {
+  content: '';
+  width: 26px;
+  height: 1px;
+  background: var(--gold-soft);
+  flex-shrink: 0;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  max-width: 538px;
+  margin: 0 auto;
+}
+.carousel.carousel-wide { max-width: 780px; }
+.carousel.carousel-mid { max-width: 720px; }
+
+.carousel-viewport {
+  overflow: hidden;
+  transition: height 0.45s var(--ease);
+}
+.carousel-track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.55s var(--ease);
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  box-sizing: border-box;
+}
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 2.2rem;
+}
+.carousel-arrow {
+  position: static;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--cream-faint);
+  background: transparent;
+  color: var(--cream);
+  font-size: 1.1rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.carousel-arrow:hover { border-color: var(--gold); color: var(--gold); }
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+}
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: var(--cream-faint);
+  cursor: pointer;
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.carousel-dot.active { background: var(--gold); transform: scale(1.35); }
+
+/* Cards */
+
+/* What we do — editorial (no card) */
+.track {
+  padding: 0.5rem 0.5rem 1rem;
+}
+.track h3 {
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-style: normal;
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.25;
+  margin-bottom: 1.1rem;
+  color: var(--gold-light);
+}
+
+.track p {
+  font-size: 0.92rem;
+  color: var(--cream-dim);
+  line-height: 1.85;
+  font-weight: 300;
+}
+.track p + p { margin-top: 1.1rem; }
+
+/* Challenges — editorial layout (no card) */
+.challenge-block {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(1.4rem, 2.6vw, 2.6rem);
+  align-items: start;
+  padding: 0.5rem 0.5rem 1rem;
+}
+.ch-aside {
+  padding-top: 0.35rem;
+}
+.ch-index {
+  display: block;
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-style: normal;
+  font-size: clamp(3rem, 5.4vw, 4.8rem);
+  line-height: 0.85;
+  color: var(--gold);
+}
+.ch-main {
+  max-width: 640px;
+}
+.ch-main h3 {
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-style: normal;
+  font-weight: 300;
+  font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+  line-height: 1.25;
+  color: var(--gold-light);
+  margin-bottom: 1.9rem;
+}
+.ch-main p {
+  font-size: 0.95rem;
+  color: var(--cream-dim);
+  line-height: 1.9;
+  font-weight: 300;
+}
+.ch-main p + p { margin-top: 1.15rem; }
+
+.ch-main .track-sectors {
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.4rem;
+}
+.ch-main .track-intro {
+  color: var(--cream);
+}
+.ch-main .track-body {
+  font-size: 0.92rem;
+  color: var(--cream-dim);
+  line-height: 1.85;
+  margin-top: 0.9rem;
+}
+
+.iskra-statement {
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  font-style: normal;
+  color: var(--gold-light);
+  margin-top: 1.5rem;
+}
+
+/* ---------- Services : l'image en arriere-plan, delavee et desaturee,
+   pour qu'elle porte l'atmosphere sans disputer la lecture. Le voile
+   blanc en haut et en bas fond la photo dans la page. ---------- */
+
+#what-we-do { position: relative; isolation: isolate; }
+#what-we-do::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: url("../hero.jpg");
+  background-size: cover;
+  background-position: center 58%;
+  opacity: 0.065;
+  filter: saturate(0.25);
+}
+#what-we-do::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,
+    #ffffff 0%, rgba(255,255,255,0) 30%,
+    rgba(255,255,255,0) 70%, #ffffff 100%);
+}
+
+/* ---------- Socle de mise en page : la bande, la mesure du texte,
+   et les lignes a deux colonnes. ---------- */
+
+.band { max-width: 1240px; margin: 0 auto; }
+
+.lede { font-size: 1rem; color: var(--cream-dim); line-height: 1.9; max-width: none; }
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+.crumb:hover { color: var(--gold); }
+
+/* Un intitule a gauche, son propos a droite : la grammaire de toutes
+   les listes du site. */
+.reasons { border-top: 1px solid var(--cream-faint); }
+.reason {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 0.5rem 4rem;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid var(--cream-whisper);
+  align-items: start;
+}
+.reason h3 {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  color: var(--cream);
+}
+.reason p { font-size: 0.95rem; color: var(--cream-dim); line-height: 1.85; }
+.reasons.is-compact .reason { padding: 1.25rem 0; }
+
+/* Sur About, chaque pole rappelle sa couleur par un filet a gauche. */
+.reason.is-tech-row, .reason.is-dev-row { padding-left: 1.6rem; position: relative; }
+.reason.is-tech-row::before, .reason.is-dev-row::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 1.6rem; bottom: 1.6rem;
+  width: 3px;
+}
+.reason.is-tech-row::before { background: var(--tech); }
+.reason.is-dev-row::before  { background: var(--dev-mark); }
+
+/* ---------- Les deux poles : deux pleins de couleur sur toute la largeur.
+   Pas de carte, pas de bordure — chaque pole occupe la moitie de l'ecran
+   et porte sa propre couleur jusque sur sa page. ---------- */
+
+.practice-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+.practice {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 1rem;
+  min-height: clamp(300px, 42vh, 460px);
+  padding: clamp(2.4rem, 4vw, 4rem);
+  text-decoration: none;
+  position: relative;
+  transition: background 0.5s var(--ease);
+}
+.practice.is-tech { background: var(--tech); }
+.practice.is-dev  { background: var(--dev); }
+.practice.is-tech:hover { background: var(--tech-deep); }
+.practice.is-dev:hover  { background: var(--dev-deep); }
+
+.practice.is-dev .practice-eyebrow { color: rgba(2,31,89,0.55); }
+.practice.is-dev .practice-name { color: var(--cream); }
+.practice.is-dev .practice-line { color: var(--cream-dim); }
+.practice.is-dev .practice-cta { color: var(--cream); border-top-color: var(--cream-faint); }
+
+.practice-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+.practice-name {
+  font-family: var(--serif);
+  font-size: clamp(1.35rem, 2.1vw, 1.9rem);
+  text-wrap: balance;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.18;
+  color: #fff;
+  margin-top: auto;
+}
+.practice-line {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.82);
+  max-width: 42ch;
+}
+.practice-cta {
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,0.3);
+}
+.practice-cta::after { content: '\2192'; transition: transform 0.35s var(--ease); }
+.practice:hover .practice-cta::after { transform: translateX(6px); }
+
+.nav-links a.nav-practice,
+.mobile-menu a.nav-practice { position: relative; padding-left: 1rem; }
+.nav-practice { position: relative; }
+.nav-practice::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  width: 5px; height: 5px;
+  transform: translateY(-50%);
+}
+.nav-practice.is-tech::before { background: var(--tech); }
+.nav-practice.is-dev::before  { background: var(--dev-mark); }
+.nav-practice.is-tech:hover { color: var(--tech); }
+.nav-practice.is-dev:hover  { color: var(--dev-mark); }
+.nav-links .nav-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--cream-faint);
+  align-self: center;
+}
+/* Dans le panneau mobile les entrees sont centrees : la pastille doit
+   suivre le texte, pas se caler au bord gauche du lien. Et le corps doit
+   laisser tenir « ISKRA Partners Tech » sur une ligne en 375px. */
+.mobile-menu .nav-practice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-left: 0;
+}
+.mobile-menu .nav-practice::before {
+  position: static;
+  transform: none;
+  width: 7px; height: 7px;
+  flex-shrink: 0;
+}
+
+/* ---------- En-tete des pages interieures : pas de hero, un titre pose
+   sur un filet, et le fil d'Ariane vers l'accueil. ---------- */
+
+.page-head { padding-top: clamp(6.5rem, 11vh, 8.5rem); padding-bottom: 0; border-top: 0; }
+.page-head .crumb { margin-bottom: 1.6rem; }
+.page-title {
+  max-width: 20ch;
+  text-wrap: balance;
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--cream);
+}
+.page-lede { font-size: 1rem; color: var(--cream-dim); line-height: 1.9; max-width: none; margin-top: 1.2rem; }
+section.no-rule { border-top: 0; padding-top: 0; }
+
+.about-p { font-size: 0.95rem; color: var(--cream-dim); line-height: 1.9; margin-top: 1.2rem; }
+
+/* ---------- Services : trois bandes reglees, titre a gauche, propos a droite.
+   Le detail reste replie : on lit trois titres, on ouvre celui qui concerne. ---------- */
+
+.services-band { max-width: 1240px; margin: 0 auto; }
+
+/* Ouvert, le detail traverse toute la bande : deux colonnes larges
+   plutot que deux colonnes etroites coincees sous le texte. */
+.track-conclusion {
+  grid-column: 1 / -1;
+  padding: 2.6rem 3rem;
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  font-style: normal;
+  font-weight: 300;
+  color: var(--cream);
+  text-align: center;
+  border-top: 1px solid var(--cream-faint);
+  border-bottom: 1px solid var(--cream-faint);
+  background: linear-gradient(180deg, transparent, rgba(201,168,124,0.04), transparent);
+  line-height: 1.5;
+  margin-top: 1rem;
+}
+
+.ch-main p strong, .track ul li strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* Team — editorial layout (no card) */
+.team-grid {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5rem);
+}
+
+.team-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+.team-card.reverse {
+  grid-template-columns: 1fr 220px;
+}
+.team-card.reverse img { order: 2; }
+.team-card.reverse .team-card-content { order: 1; }
+
+.team-card img {
+  width: 220px;
+  height: 275px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.team-card-content { padding-top: 0.4rem; }
+
+.team-card h3 {
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-style: normal;
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  font-weight: 300;
+  margin-bottom: 0.6rem;
+  color: var(--cream);
+}
+
+.team-card .role {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.8rem;
+}
+
+.team-card p {
+  font-size: 0.95rem;
+  color: var(--cream-dim);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+/* Partners */
+
+.partner-card {
+  padding: 2.6rem 2rem;
+  border: 1px solid var(--cream-faint);
+  background: linear-gradient(180deg, rgba(5,42,120,0.32) 0%, rgba(5,42,120,0.1) 100%);
+  text-align: center;
+  transition: transform 0.5s var(--ease), border-color 0.5s var(--ease);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.partner-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-faint);
+}
+
+.partner-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100px;
+  max-width: 100%;
+  margin-bottom: 1.6rem;
+  padding: 0.9rem 1.5rem;
+  background: #ffffff;
+  border: 1px solid var(--cream-faint);
+  border-radius: 6px;
+}
+.partner-logo-wrap.is-square { height: 134px; padding: 0.7rem 1rem; }
+.partner-logo-wrap img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.partner-card .partner-rep {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+}
+.partner-card .partner-rep img {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+.partner-card .partner-rep p { max-width: none; }
+
+.partner-card h3 {
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-size: 1.25rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+  color: var(--cream);
+}
+
+.partner-type {
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.partner-card p {
+  font-size: 0.875rem;
+  color: var(--cream-dim);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.partner-rep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.6rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cream-faint);
+  text-align: center;
+}
+.partner-rep img {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+.partner-rep p {
+  font-size: 0.8rem !important;
+  margin: 0;
+  max-width: 320px;
+}
+.partner-rep strong { color: var(--cream); font-weight: 500; }
+
+/* Partner groups */
+.partners-band { max-width: 1240px; margin: 0 auto; }
+
+/* Deux boîtes côte à côte : écosystème / initiatives */
+/* Deux blocs encadres empiles, memes dimensions, un peu plus larges que la
+   fiche standard. Le filet degrade reste reserve au titre de section :
+   deux filets l'un sous l'autre faisaient doublon. */
+.carousel.partner-box { max-width: 700px; }
+
+.block-caption {
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+  margin: 0 0 1.3rem;
+}
+.block-caption.is-second { margin-top: 5rem; }
+
+/* Carrousels à hauteur synchronisée : les deux boîtes font exactement la même taille */
+/* la piste remplit la fenêtre pour que les cartes — donc les cadres visibles —
+   fassent exactement la hauteur synchronisée, pas seulement la fenêtre */
+.carousel.is-sync .carousel-track { height: 100%; }
+.carousel.is-sync .carousel-slide { align-self: stretch; }
+.carousel.is-sync.measuring .carousel-slide { align-self: flex-start; }
+.carousel.is-sync .partner-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.carousel.is-sync .partner-card .partner-logo-wrap { align-self: center; }
+.carousel.is-sync .partner-card .partner-rep { align-self: stretch; }
+.carousel.is-sync .initiative-card { display: flex; flex-direction: column; }
+.carousel.is-sync .initiative-body { flex: 1 1 auto; }
+
+/* Initiatives — bandeau large, mise en page horizontale, sans cadre */
+.carousel.carousel-band { max-width: 1240px; }
+.carousel.is-sync.carousel-band .initiative-card {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  gap: 3.6rem;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  overflow: visible;
+}
+.carousel-band .initiative-card:hover { transform: none; }
+.carousel-band .initiative-media { height: 330px; }
+/* Capture tres large (ratio 2,43) : on la montre entiere plutot que rognee */
+.carousel-band .initiative-media.is-contain {
+  object-fit: contain;
+  background: rgba(5,42,120,0.4);
+  border: 1px solid var(--cream-whisper);
+  padding: 0.7rem;
+}
+.carousel-band .initiative-body { padding: 0 1rem 0 0; }
+.carousel-band .initiative-date { margin-bottom: 0.9rem; }
+.carousel-band .initiative-card h3 {
+  font-size: 2rem;
+  margin-bottom: 1.3rem;
+  padding-bottom: 1.3rem;
+  border-bottom: 1px solid var(--cream-whisper);
+}
+.carousel-band .initiative-card p { font-size: 0.92rem; line-height: 1.95; }
+
+.initiative-card {
+  padding: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(5,42,120,0.32) 0%, rgba(5,42,120,0.1) 100%);
+  border: 1px solid var(--cream-faint);
+  transition: transform 0.5s var(--ease), border-color 0.5s var(--ease);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.initiative-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-faint);
+}
+
+.initiative-media {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.initiative-body {
+  padding: 2.2rem 2.4rem 2.6rem;
+}
+
+.initiative-date {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.initiative-card h3 {
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-size: 1.3rem;
+  font-weight: 300;
+  font-style: normal;
+  margin-bottom: 0.6rem;
+  color: var(--cream);
+  line-height: 1.35;
+}
+
+.initiative-card p {
+  font-size: 0.875rem;
+  color: var(--cream-dim);
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+/* Contact */
+.contact-section {
+  text-align: center;
+  padding: 10rem 4rem;
+  position: relative;
+  border-top: 1px solid var(--cream-whisper);
+}
+.contact-section::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 50%;
+  transform: translateX(-50%);
+  width: 220px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
+}
+
+.contact-section h2 {
+  font-family: var(--serif);
+  letter-spacing: -0.012em;
+  font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+  font-weight: 300;
+  font-style: normal;
+  max-width: 720px;
+  margin: 0 auto 1.8rem;
+  line-height: 1.3;
+  color: var(--cream);
+}
+
+.contact-section p {
+  color: var(--cream-dim);
+  max-width: 540px;
+  margin: 0 auto 3rem;
+  font-size: 0.95rem;
+  line-height: 1.85;
+  font-weight: 300;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.15rem 3.2rem;
+  border: 1px solid var(--cream);
+  background: var(--cream);
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+}
+.contact-link::after { content: '→'; transition: transform 0.35s var(--ease); }
+.contact-link:hover { background: transparent; color: var(--cream); }
+.contact-link:hover::after { transform: translateX(6px); }
+
+/* Footer */
+footer {
+  padding: 2.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--cream-faint);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+footer p { font-size: 0.72rem; color: var(--cream-soft); letter-spacing: 0.1em; }
+footer a { color: var(--cream-soft); text-decoration: none; transition: color 0.3s var(--ease); }
+footer a:hover { color: var(--gold); }
+
+.lang-switcher { display: flex; gap: 0.3rem; }
+.lang-btn {
+  background: none;
+  border: 1px solid var(--cream-faint);
+  color: var(--cream-soft);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  padding: 0.38rem 0.72rem;
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: all 0.3s var(--ease);
+}
+.lang-btn:hover { border-color: var(--gold-soft); color: var(--cream); }
+.lang-btn.active { border-color: var(--gold); color: var(--gold); }
+
+/* Animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.95s var(--ease), transform 0.95s var(--ease);
+}
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+.stagger-1 { transition-delay: 0.08s; }
+.stagger-2 { transition-delay: 0.22s; }
+.stagger-3 { transition-delay: 0.36s; }
+.stagger-4 { transition-delay: 0.5s; }
+
+/* Hamburger / mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+.hamburger span { display: block; width: 22px; height: 1.5px; background: var(--cream); transition: all 0.3s; }
+.hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  /* Le site est sur fond clair : le panneau doit l'etre aussi. Il etait
+     reste en bleu nuit depuis la version sombre, avec un texte lui aussi
+     en bleu nuit (--cream) — donc illisible. */
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+}
+
+/* Mobile */
+@media (max-width: 1150px) and (min-width: 901px) {
+  nav, nav.scrolled { padding: 1rem 2rem; }
+  .nav-links { gap: 1.5rem; }
+  .nav-links a { font-size: 0.64rem; letter-spacing: 0.12em; }
+  .logo img { height: 52px; }
+  nav.scrolled .logo img { height: 52px; }
+}
+
+@media (max-width: 900px) {
+  nav, nav.scrolled { padding: 1rem 1.1rem; }
+  .logo img { height: 44px; }
+  .nav-links { display: none; }
+  .nav-actions { gap: 0.4rem !important; }
+  .nav-actions .lang-switcher { gap: 0.2rem; }
+  .nav-actions .lang-btn { font-size: 0.56rem; letter-spacing: 0.08em; padding: 0.3rem 0.5rem; }
+  .hamburger { display: flex; }
+
+  .hero { padding: 7rem 1.5rem 5rem; }
+  .hero h1 { font-size: 2rem; margin-bottom: 1.3rem; padding: 0 0.5rem; max-width: 14ch; }
+  .hero p { font-size: 0.92rem; margin-bottom: 2rem; }
+  .hero-cta { padding: 0.9rem 2.2rem; font-size: 0.7rem; }
+  .hero-cities { font-size: 0.6rem; gap: 0.7rem; margin-top: 3rem; letter-spacing: 0.22em; }
+  .hero-eyebrow { font-size: 0.6rem; letter-spacing: 0.32em; margin-bottom: 1.8rem; }
+  .hero-eyebrow::before, .hero-eyebrow::after { width: 18px; }
+
+  section { padding: 4.5rem 1.4rem; }
+
+  .section-header { flex-direction: column; gap: 0.6rem; align-items: stretch; margin-bottom: 2.5rem; }
+  .section-num { font-size: 0.85rem; }
+  .section-label { font-size: 0.6rem; letter-spacing: 0.24em; }
+  .section-label::after { display: none; }
+
+  .carousel-controls { margin-top: 1.6rem; gap: 1rem; }
+  .carousel-arrow { width: 32px; height: 32px; font-size: 1rem; }
+  .carousel.carousel-wide { max-width: 538px; }
+  .track { padding: 0.5rem 0.2rem; }
+  .track h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+  .track p, .track ul li { font-size: 0.85rem; line-height: 1.75; }
+
+  .challenge-block { grid-template-columns: 1fr; gap: 1.4rem; padding: 0.5rem 0.2rem; }
+    .reason { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; padding: 1.2rem 0; }
+  .practice-split { grid-template-columns: minmax(0, 1fr); }
+  .practice { min-height: 0; padding: 2rem 1.4rem 1.8rem; gap: 0.8rem; }
+  .ch-aside { border-right: none; padding-right: 0; display: flex; align-items: baseline; gap: 1.1rem; }
+  .ch-index { margin-bottom: 0; font-size: 3rem; }
+  .ch-main h3 { font-size: 1.4rem; margin-bottom: 1.2rem; }
+  .ch-main p { font-size: 0.9rem; line-height: 1.8; }
+  .track-conclusion { padding: 1.8rem 1.4rem; font-size: 1rem; }
+
+  .team-card, .team-card.reverse { grid-template-columns: 1fr; gap: 1.6rem; }
+  .team-card.reverse img { order: 0; }
+  .team-card.reverse .team-card-content { order: 0; }
+  .team-card img { width: 180px; height: 225px; }
+  .team-card h3 { font-size: 1.5rem; }
+  .team-card .role { font-size: 0.65rem; margin-bottom: 1.3rem; }
+  .team-card p { font-size: 0.85rem; }
+
+  .partner-card { padding: 1.8rem 1.4rem; }
+  .partner-card h3 { font-size: 1.05rem; }
+  .partner-card p { font-size: 0.85rem; }
+  .partner-logo-wrap { height: 84px; }
+  .partner-logo-wrap.is-square { height: 104px; }
+  .carousel.partner-box { max-width: 538px; }
+  .block-caption { font-size: 0.58rem; letter-spacing: 0.2em; }
+  .block-caption.is-second { margin-top: 3.4rem; }
+
+  .carousel.is-sync.carousel-band .initiative-card { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .carousel-band .initiative-media { height: 190px; }
+  .carousel-band .initiative-body { padding: 0; }
+  .carousel-band .initiative-card h3 { font-size: 1.25rem; margin-bottom: 1rem; padding-bottom: 1rem; }
+  .carousel-band .initiative-card p { font-size: 0.85rem; }
+  .initiative-media { height: 160px; }
+  .initiative-body { padding: 1.8rem 1.4rem 2rem; }
+  .initiative-card h3 { font-size: 1.1rem; }
+  .initiative-card p { font-size: 0.85rem; }
+
+  .contact-section { padding: 5rem 1.5rem; }
+  .contact-section h2 { font-size: 1.7rem; }
+  .contact-section p { font-size: 0.9rem; }
+  .contact-link { padding: 0.95rem 2rem; font-size: 0.7rem; }
+
+  footer { padding: 1.8rem 1.5rem; flex-direction: column; gap: 0.8rem; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Pages de pole ----------
+   Chaque pole garde la marque de couleur qu'il porte sur l'accueil :
+   un carre plein navy pour Tech, gris ardoise pour Development Consulting.
+   La marque est petite et toujours au meme endroit : l'oeil retrouve le pole
+   sans avoir a lire le titre. */
+
+.practice-tag {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+  margin-bottom: 1.15rem;
+}
+/* Sur une page de pole, le fil d'Ariane et la marque du pole se suivent
+   de pres : ils forment un seul bloc d'entete au-dessus du titre. */
+.page-head.is-practice .crumb { margin-bottom: 1.25rem; }
+/* Le nom d'un pole se lit d'un trait : pas de coupure au milieu du nom. */
+.page-head.is-practice .page-title { max-width: none; }
+@media (max-width: 1100px) { .page-head.is-practice .page-title { max-width: 22ch; } }
+
+.practice-tag::before { content: ''; width: 9px; height: 9px; flex-shrink: 0; }
+.practice-tag.is-tech::before { background: var(--tech); }
+.practice-tag.is-dev::before  { background: var(--dev-mark); }
+
+/* Les listes a puces des domaines d'expertise : meme mesure et meme rythme
+   que les paragraphes voisins, un filet court en guise de puce. */
+.dot-list { margin-top: 1rem; display: flex; flex-direction: column; gap: 0.6rem; }
+.dot-list li {
+  list-style: none;
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--cream-dim);
+}
+.dot-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0.78em;
+  width: 10px; height: 1px;
+  background: var(--cream-faint);
+}
+
+/* Une date d'evenement se lit avant son intitule : elle est posee au-dessus
+   du titre, dans la colonne de gauche. */
+.ev-date {
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.55rem;
+}
+.ev-note {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream);
+  text-decoration: none;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--cream-faint);
+  transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+.inline-cta::after { content: '\2192'; transition: transform 0.35s var(--ease); }
+.inline-cta:hover { color: var(--gold); border-bottom-color: var(--gold); }
+.inline-cta:hover::after { transform: translateX(5px); }
+
+@media (max-width: 860px) {
+  .dot-list li { font-size: 0.88rem; }
+  }
+
+/* ---------- Evenements : la photo d'abord, puis la date, le titre, le propos.
+   Toutes les images passent dans le meme cadre 16/10 quelle que soit leur
+   proportion d'origine, pour que la colonne reste droite. ---------- */
+.ev-row {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+  gap: 1.5rem 2.8rem;
+  align-items: start;
+  padding: 1.9rem 0;
+  border-bottom: 1px solid var(--cream-whisper);
+}
+.ev-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  /* Pas de fond : un cadre teinte se lisait comme un encadre, alors que les
+     evenements doivent rester a plat, sans pave, contrairement au metier. */
+  background: none;
+}
+.ev-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s var(--ease);
+}
+.ev-row:hover .ev-media img { transform: scale(1.04); }
+/* Une affiche ou une banniere ne se recadre pas : on la montre entiere dans
+   le meme cadre que les photos, posee sur le fond clair du site. Seules les
+   vraies photos sont recadrees en remplissage. */
+.ev-media.is-fit { background: none; }
+.ev-media.is-fit img { object-fit: contain; }
+.ev-row:hover .ev-media.is-fit img { transform: none; }
+.ev-row h3 {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+  color: var(--cream);
+}
+.ev-row p {
+  font-size: 0.95rem;
+  color: var(--cream-dim);
+  line-height: 1.85;
+  margin-top: 0.55rem;
+}
+@media (max-width: 860px) {
+  .ev-row { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.5rem 0; }
+  .ev-media { aspect-ratio: 16 / 9; }
+}
+
+/* Respiration entre un chapeau de section et la liste qui le suit : une
+   seule valeur, partout. */
+.after-lede { margin-top: 1.7rem; }
+
+/* ---------- Les prestations : une grille a deux colonnes plutot qu'une
+   liste intitule-a-gauche / propos-a-droite. La liste laissait une gouttiere
+   vide au milieu de la page ; la grille occupe toute la mesure et rapproche
+   l'intitule de son contenu. Pas de cadre : un filet en tete de chaque
+   cellule suffit a poser la trame. ---------- */
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 4.5rem;
+  row-gap: 2.9rem;
+  /* Un seul filet, continu, en tete de la grille. Un filet par cellule
+     coupait la ligne en deux avec un trou au milieu de la page. */
+  border-top: 1px solid var(--cream-faint);
+  padding-top: 2.3rem;
+}
+.svc { padding: 0; }
+.svc-num {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.26em;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+}
+.svc h3 {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin-bottom: 0.8rem;
+}
+.svc p {
+  font-size: 0.93rem;
+  color: var(--cream-dim);
+  line-height: 1.8;
+}
+.svc p + p { margin-top: 0.7rem; }
+.svc .dot-list { margin-top: 0; }
+.svc .dot-list li { font-size: 0.93rem; }
+
+@media (max-width: 860px) {
+  .svc-grid { grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 2.2rem; padding-top: 1.8rem; }
+  .svc h3 { font-size: 1.1rem; }
+}
+
+/* ---------- L'entete d'une page de pole devient un bloc plein, de la
+   couleur que le pole porte deja sur l'accueil. Le filet qui courait sous
+   le chapeau disparait : le bord du bloc separe mieux qu'un trait. ---------- */
+.page-head.is-practice {
+  padding-bottom: clamp(2.8rem, 5.5vh, 4rem);
+}
+.page-head.is-practice + section { border-top: 0; }
+
+.page-head.is-practice.is-tech { background: var(--tech); }
+.page-head.is-practice.is-tech .crumb,
+.page-head.is-practice.is-tech .practice-tag { color: rgba(255,255,255,0.62); }
+.page-head.is-practice.is-tech .crumb:hover { color: #fff; }
+.page-head.is-practice.is-tech .practice-tag::before { background: rgba(255,255,255,0.9); }
+.page-head.is-practice.is-tech .page-title { color: #fff; }
+.page-head.is-practice.is-tech .page-lede,
+.page-head.is-practice.is-tech .about-p { color: rgba(255,255,255,0.82); }
+
+.page-head.is-practice.is-dev { background: var(--dev); }
+
+/* Un corps qui laisse tenir le plus long libelle — « Development
+   Consulting » — sur une seule ligne en 375px : sinon le lien occupe toute
+   la largeur et sa pastille se detache au bord gauche. Placee en fin de
+   feuille : une regle .mobile-menu a de meme specificite, declaree plus bas,
+   l'emportait sinon. */
+.mobile-menu a { font-size: 1.2rem; text-align: center; line-height: 1.3; max-width: 100%; }
+
+/* ---------- Les deux volets du pole Development Consulting — assistance
+   technique et reconstruction — sont deux sous-ensembles d'un meme metier :
+   un seul intitule de section les coiffe, et chacun porte son titre, plus
+   gros que l'intitule mais plus petit que le titre de page. ---------- */
+.sub-title {
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-weight: 300;
+  letter-spacing: -0.012em;
+  line-height: 1.2;
+  color: var(--cream);
+  margin-bottom: 0.9rem;
+}
+/* La seconde n'ouvre pas une nouvelle section : pas d'intitule, donc le
+   titre doit retrouver la hauteur qu'occupait l'en-tete. */
+section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
+@media (max-width: 860px) {
+  .sub-title { font-size: 1.35rem; }
+}
+
+/* ---------- Les deux volets du pole sont deux ensembles distincts, pas une
+   suite de paragraphes : chacun occupe son propre pave, sur un fond legerement
+   plus soutenu que la page. Sans cela toutes les informations se lisaient sur
+   un seul plan. ---------- */
+.fields { display: flex; flex-direction: column; gap: 1.2rem; }
+.field {
+  /* Un gris nettement plus soutenu que la page : --navy-light (#eceff4) ne
+     se detachait pas assez du blanc pour que le pave se lise comme tel. */
+  background: #e3e8f0;
+  padding: clamp(1.9rem, 3vw, 2.9rem);
+}
+.field .sub-title { margin-bottom: 0.7rem; }
+.field .svc-grid { border-top-color: var(--cream-faint); }
+@media (max-width: 860px) {
+  .fields { gap: 0.9rem; }
+  .field { padding: 1.5rem 1.3rem; }
+}
+
+/* Accessibilite : focus clavier visible, mouvement reduit respecte */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
+</style>
+<link rel="stylesheet" href="../iskra.css?v=20">
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="grain"></div>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<nav id="mainNav">
+  <a href="./" class="logo" aria-label="ISKRA Partners"><img src="../logo_lockup.svg" alt="ISKRA Partners"></a>
+  <ul class="nav-links">
+    <li><a class="nav-practice is-tech" href="tech.html">Tech</a></li>
+    <li><a class="nav-practice is-dev" href="development-consulting.html" aria-current="page">Development Consulting</a></li>
+    <li class="nav-sep" aria-hidden="true"></li>
+    <li><a href="about.html" data-i18n="nav_about">À propos</a></li>
+    <li><a href="partners.html" data-i18n="nav_partners">Partenaires</a></li>
+    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions" style="display:flex;align-items:center;gap:0.7rem;">
+    <div class="lang-switcher">
+      <a class="lang-btn" href="../development-consulting.html" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
+      <a class="lang-btn active" href="development-consulting.html" hreflang="fr" lang="fr" aria-current="true">FR</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a class="nav-practice is-tech" href="tech.html">ISKRA Partners Tech</a>
+  <a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a>
+  <a href="about.html" data-i18n="nav_about">À propos</a>
+  <a href="partners.html" data-i18n="nav_partners">Partenaires</a>
+  <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  <p class="menu-mail"><a href="mailto:contact@iskra-partners.com">contact@iskra-partners.com</a></p>
+</div>
+
+<main>
+
+<section class="page-head is-practice is-dev">
+  <div class="band">
+    <span class="practice-tag is-dev" data-i18n="pr_tag">Pôle</span>
+    <h1 class="page-title">ISKRA Partners Development Consulting</h1>
+    <p class="page-lede" data-i18n="dev_lede">ISKRA Partners Development Consulting apporte une expertise sectorielle et réalise des missions d’assistance technique dans les pays en développement, auprès d’institutions publiques, de bailleurs et d’opérateurs de projets. Nous intervenons sur la réforme du secteur de l’énergie, le cadre juridique et réglementaire, le renforcement des capacités institutionnelles et la décarbonation de l’industrie.</p>
+    <p class="about-p" data-i18n="dev_p2">Le pôle appuie aussi la mobilisation du secteur privé pour la reconstruction de l’Ukraine, dans l’énergie et l’eau.</p>
+  </div>
+</section>
+
+<section id="what-we-do">
+  <div class="section-header fade-in">
+    <h2 class="section-label" data-i18n="lbl_what">Nos expertises</h2>
+  </div>
+  <div class="band">
+    <div class="fields">
+      <div class="field" id="technical-assistance">
+      <h2 class="sub-title fade-in" data-i18n="lbl_ta">Assistance technique</h2>
+      <p class="lede fade-in" data-i18n="ta_lede">Notre expertise dans les programmes de développement des pays émergents, dans quatre domaines.</p>
+      <div class="after-lede svc-grid stack" data-stack>
+        <div class="svc">
+          <div class="svc-head"><span class="svc-num">1.</span>
+          <h3 data-i18n="d1_h">Politiques publiques, réglementation et réforme du secteur de l’énergie</h3></div>
+          <div class="svc-text">
+          <ul class="dot-list">
+              <li data-i18n="d1_1">Diagnostics sectoriels, analyse du cadre réglementaire et alignement sur les normes de l’UE</li>
+              <li data-i18n="d1_2">Réforme du marché de l’électricité, autorisations des projets renouvelables et communautés d’énergie</li>
+              <li data-i18n="d1_3">Répartition des compétences entre institutions, freins à la mise en œuvre et recommandations réglementaires</li>
+          </ul>
+          </div>
+        </div>
+        <div class="svc">
+          <div class="svc-head"><span class="svc-num">2.</span>
+          <h3 data-i18n="d2_h">Mobilisation du secteur privé et financement de projets</h3></div>
+          <div class="svc-text">
+          <ul class="dot-list">
+              <li data-i18n="d2_1">Stratégies de mobilisation du secteur privé, approche des investisseurs et recherche de partenaires</li>
+              <li data-i18n="d2_2">Repérage des opportunités d’investissement, présélection de projets et notes de présentation aux investisseurs</li>
+              <li data-i18n="d2_3">Analyse des freins à l’investissement, des mécanismes de financement et des instruments d’atténuation des risques</li>
+          </ul>
+          </div>
+        </div>
+        <div class="svc">
+          <div class="svc-head"><span class="svc-num">3.</span>
+          <h3 data-i18n="d3_h">Renforcement des capacités et transfert de connaissances</h3></div>
+          <div class="svc-text">
+          <ul class="dot-list">
+              <li data-i18n="d3_1">Évaluation des besoins de formation et conception de supports pédagogiques sur mesure</li>
+              <li data-i18n="d3_2">Formations pratiques sur la réforme de l’énergie, la décarbonation de l’industrie et la préparation de projets</li>
+          </ul>
+          </div>
+        </div>
+        <div class="svc">
+          <div class="svc-head"><span class="svc-num">4.</span>
+          <h3 data-i18n="d4_h">Planification énergétique et décarbonation de l’industrie</h3></div>
+          <div class="svc-text">
+          <ul class="dot-list">
+              <li data-i18n="d4_1">Planification énergétique, scénarios et priorités d’investissement</li>
+              <li data-i18n="d4_2">Étude des solutions en matière d’énergies renouvelables, de stockage et de flexibilité du système électrique</li>
+              <li data-i18n="d4_3">Feuilles de route de décarbonation de l’industrie, bilan des émissions et impact du MACF</li>
+          </ul>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="field" id="reconstruction">
+      <h2 class="sub-title fade-in" data-i18n="lbl_recon">Reconstruction de l’Ukraine</h2>
+      <p class="lede fade-in" data-i18n="recon_lede">Nous préparons des projets dans l’énergie et l’eau avec des bénéficiaires ukrainiens, des entreprises internationales et des partenaires spécialisés. Chaque projet passe par quatre étapes.</p>
+      <div class="after-lede svc-grid steps" data-steps>
+        <div class="svc">
+          <div class="svc-head"><span class="svc-num">1.</span>
+          <h3 data-i18n="r1_h">Identifier les besoins et évaluer la maturité du projet</h3></div>
+          <div class="svc-text">
+            <p class="svc-intro" data-i18n="r1_a">Identification des besoins prioritaires de relèvement et de reconstruction avec les autorités locales et régionales.</p>
+            <p class="svc-body" data-i18n="r1_b">Première évaluation de la maturité du projet, de l’implication du bénéficiaire et du rôle de chaque institution.</p>
+          </div>
+        </div>
+        <div class="svc">
+          <div class="svc-head"><span class="svc-num">2.</span>
+          <h3 data-i18n="r2_h">Définir le projet et coordonner les expertises</h3></div>
+          <div class="svc-text">
+            <p class="svc-intro" data-i18n="r2_a">Identification et mobilisation d’entreprises et de partenaires spécialisés dont les technologies répondent aux besoins.</p>
+            <p class="svc-body" data-i18n="r2_b">Définition du périmètre, des résultats attendus et du rôle de chacun, avec la coordination des volets technique, réglementaire et juridique.</p>
+          </div>
+        </div>
+        <div class="svc">
+          <div class="svc-head"><span class="svc-num">3.</span>
+          <h3 data-i18n="r3_h">Étudier les financements et préparer les dossiers</h3></div>
+          <div class="svc-text">
+            <p class="svc-intro" data-i18n="r3_a">Vérification de l’éligibilité et étude des options : subventions, prêts concessionnels, garanties et autres instruments d’atténuation des risques.</p>
+            <p class="svc-body" data-i18n="r3_b">Rédaction des notes de projet et des demandes de financement, selon les priorités du bénéficiaire et les critères des bailleurs.</p>
+          </div>
+        </div>
+        <div class="svc">
+          <div class="svc-head"><span class="svc-num">4.</span>
+          <h3 data-i18n="r4_h">Accompagner la mise en œuvre et le suivi du projet</h3></div>
+          <div class="svc-text">
+            <p class="svc-intro" data-i18n="r4_a">Coordination entre les bénéficiaires, les autorités, les entreprises et les partenaires techniques.</p>
+            <p class="svc-body" data-i18n="r4_b">Suivi du calendrier et des étapes convenues, rédaction des rapports d’avancement et de résultats.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="section-header fade-in">
+    <h2 class="section-label" data-i18n="lbl_events">Actualités</h2>
+  </div>
+  <div class="band">
+    <div class="ev-stage" data-stage>
+      <div class="ev-row" id="rebuild-ukraine">
+        <div class="ev-photos"><div class="ev-media"><img src="../photos/rebuild-ukraine.jpg" alt="ReBuild Ukraine 2026, Varsovie" loading="lazy"></div></div>
+        <div class="ev-text">
+          <span class="ev-date" data-i18n="rb_d">12 et 13 novembre 2026 · Varsovie, Pologne</span>
+          <h3>ReBuild Ukraine</h3>
+          <p data-i18n="rb_p">Participation à la conférence de référence sur la reconstruction de l’Ukraine, à Varsovie, et échanges avec des partenaires français, européens et ukrainiens sur des coopérations dans la reconstruction, l’énergie, l’eau et les infrastructures.</p>
+        </div>
+      </div>
+      <div class="ev-row" id="national-assembly">
+        <div class="ev-photos"><div class="ev-media"><img src="../parliament.jpg" alt="Conférence à l’Assemblée nationale, Paris" loading="lazy"></div></div>
+        <div class="ev-text">
+          <span class="ev-date" data-i18n="dv2_d">Juin 2026</span>
+          <h3 data-i18n="dv2_h">Conférence à l’Assemblée nationale</h3>
+          <p data-i18n="dv2_p">Présentation de la stratégie de reconstruction de l’Ukraine, de ses besoins, de ses priorités et des financements possibles, lors de la conférence « Ukraine: Rebuilding with Sustainable Carbon-Free Energy » à l’Assemblée nationale.</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos n4"><h4 data-i18n="l_with">Avec</h4><div><span><img src="../logos/calidris.png" style="width:71px" alt="Calidris" loading="lazy"></span><span><img src="../logos/eastern.png" style="width:63px" alt="Eastern Circles" loading="lazy"></span><span><img src="../logos/uwea.png" style="width:92px" alt="Ukrainian Wind Energy Association" loading="lazy"></span><span><img src="../logos/genome.png" style="width:111px" alt="Genome Green" loading="lazy"></span></div></div>
+        </div>
+      </div>
+      <div class="ev-row" id="financing-webinar">
+        <div class="ev-photos"><div class="ev-media" data-panel="wide"><img src="../photos/webinar.jpg" alt="Intervenants et support du webinaire de mars 2026 sur les besoins de reconstruction en Ukraine" loading="lazy"></div></div>
+        <div class="ev-text">
+          <span class="ev-date" data-i18n="ev2_d">Mars 2026</span>
+          <h3 data-i18n="dv1_h">Webinaire franco-ukrainien sur les projets de reconstruction en Ukraine</h3>
+          <p data-i18n="dv1_p">Organisation d’un webinaire pour les entreprises françaises sur les priorités de la reconstruction, les instruments de financement, la réglementation et l’accès aux projets en Ukraine.</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos n3"><h4 data-i18n="l_spk">Intervenants</h4><div><span><img src="../logos/bpifrance.png" style="width:102px" alt="Bpifrance" loading="lazy"></span><span><img src="../logos/teleos.png" style="width:112px" alt="Teleos" loading="lazy"></span><span><img src="../logos/appleton-luff.png" style="width:118px" alt="Appleton Luff" loading="lazy"></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p data-i18n="footer">© ISKRA Partners 2027. Tous droits réservés.</p>
+  <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Mentions légales</a></p>
+</footer>
+
+<div id="legal-modal" role="dialog" aria-modal="true" aria-label="Mentions légales" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
+  <div style="max-width:700px;margin:0 auto;">
+    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#021f59;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Fermer</button>
+    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#021f59;margin-bottom:2rem;" data-i18n="legal_title">Mentions légales</h2>
+    <div style="font-size:0.9rem;color:rgba(2,31,89,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Éditeur</p><p>ISKRA Partners, SAS au capital de 1 000 €<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(2,31,89,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hébergement</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Propriété intellectuelle</p><p data-i18n="legal_ip_p">L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Données personnelles</p><p data-i18n="legal_data_p">Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleMenu() {
+  const open = document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Scroll progress + nav shrink
+const nav = document.getElementById('mainNav');
+const progress = document.getElementById('scrollProgress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  progress.style.width = scrolled + '%';
+  if (h.scrollTop > 40) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+}, { passive: true });
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Fallback safety net
+setTimeout(() => {
+  document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+}, 1500);
+
+// Recompute carousel heights once web fonts have loaded and after full load
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => window.dispatchEvent(new Event('resize')));
+}
+window.addEventListener('load', () => window.dispatchEvent(new Event('resize')));
+
+// Le logo du hero remonte et se pose dans le bandeau pendant le scroll.
+// Un seul logo est visible à la fois : celui du hero parcourt le trajet, puis
+// celui du bandeau prend le relais exactement au même endroit, à l'arrivée.
+(function () {
+  const heroLogo = document.querySelector('.hero-logo');
+  const logoLink = document.querySelector('.logo');
+  if (!heroLogo || !logoLink) return;
+  const navImg = logoLink.querySelector('img');
+  if (!navImg) return;
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { logoLink.classList.add('landed'); return; }
+
+  logoLink.classList.add('logo-travel');
+
+  let navTop = 0, navLeft = 0, navH = 1;
+  let span = 1, ready = false;
+
+  function measure() {
+    heroLogo.style.transform = 'none';
+    const nav = navImg.getBoundingClientRect();
+    const hero = heroLogo.getBoundingClientRect();
+    if (!nav.height || !hero.height) { ready = false; return; }
+    navTop = nav.top; navLeft = nav.left; navH = nav.height;
+    heroTopDoc = hero.top + window.scrollY;
+    heroLeft = hero.left; heroH = hero.height;
+    // Le trajet s'achève pile quand le logo du hero atteint la hauteur du bandeau.
+    span = Math.max(60, heroTopDoc - navTop);
+    ready = true;
+  }
+
+  function apply() {
+    if (!ready) return;
+    const p = Math.min(1, Math.max(0, window.scrollY / span));
+    // La remontée verticale est celle du scroll lui-même : à p = 1 le logo du
+    // hero est déjà exactement à la hauteur du bandeau, sans translation.
+    const tx = (navLeft - heroLeft) * p;
+    const scale = 1 + (navH / heroH - 1) * p;
+    heroLogo.style.transform = 'translateX(' + tx.toFixed(2) + 'px) scale(' + scale.toFixed(4) + ')';
+    const landed = p >= 1;
+    heroLogo.style.opacity = landed ? '0' : '1';
+    logoLink.style.opacity = landed ? '1' : '0';
+    logoLink.style.pointerEvents = landed ? '' : 'none';
+    logoLink.classList.toggle('landed', landed);
+  }
+
+  let queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; apply(); });
+  }
+  function remeasure() { measure(); apply(); }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', remeasure);
+  document.addEventListener('visibilitychange', () => { queued = false; remeasure(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  window.addEventListener('load', remeasure);
+  remeasure();
+})();
+// Echap ferme les mentions legales et le menu mobile
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.getElementById('legal-modal').style.display = 'none';
+  if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
+});
+</script>
+<script src="../iskra.js?v=20"></script>
+</body>
+</html>

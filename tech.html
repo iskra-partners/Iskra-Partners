@@ -2,25 +2,30 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>if(/[?&]lang=fr\b/.test(location.search))location.replace("fr/tech.html"+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#021f59">
-<title>ISKRA Partners Tech | Technology market entry and international development</title>
-<meta name="description" content="ISKRA Partners Tech supports startups and technology companies entering international markets: market intelligence, market-entry strategy, business development and local establishment.">
-<meta property="og:title" content="ISKRA Partners Tech">
-<meta property="og:description" content="ISKRA Partners Tech supports startups and technology companies entering international markets: market intelligence, market-entry strategy, business development and local establishment.">
+<title>ISKRA Partners Tech | Market entry for technology companies</title>
+<meta name="description" content="Market intelligence, market entry strategy, business development and local establishment for startups and technology companies in Europe, Ukraine and North America.">
+<meta property="og:title" content="ISKRA Partners Tech | Market entry for technology companies">
+<meta property="og:description" content="Market intelligence, market entry strategy, business development and local establishment for startups and technology companies in Europe, Ukraine and North America.">
 <meta property="og:image" content="https://iskra-partners.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ISKRA Partners">
 <meta property="og:url" content="https://iskra-partners.com/tech.html">
 <link rel="canonical" href="https://iskra-partners.com/tech.html">
+<link rel="alternate" hreflang="en" href="https://iskra-partners.com/tech.html">
+<link rel="alternate" hreflang="fr" href="https://iskra-partners.com/fr/tech.html">
+<link rel="alternate" hreflang="x-default" href="https://iskra-partners.com/tech.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="ISKRA Partners">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,300..600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -1476,7 +1481,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=19">
+<link rel="stylesheet" href="iskra.css?v=20">
 </head>
 <body>
 
@@ -1485,7 +1490,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <nav id="mainNav">
-  <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup.svg" alt="ISKRA Partners"></a>
+  <a href="./" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup.svg" alt="ISKRA Partners"></a>
   <ul class="nav-links">
     <li><a class="nav-practice is-tech" href="tech.html" aria-current="page">Tech</a></li>
     <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
@@ -1496,8 +1501,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   </ul>
   <div class="nav-actions" style="display:flex;align-items:center;gap:0.7rem;">
     <div class="lang-switcher">
-      <button class="lang-btn active" onclick="setLang('en')">EN</button>
-      <button class="lang-btn" onclick="setLang('fr')">FR</button>
+      <a class="lang-btn active" href="tech.html" hreflang="en" lang="en" aria-current="true">EN</a>
+      <a class="lang-btn" href="fr/tech.html" hreflang="fr" lang="fr" aria-label="FR, version française">FR</a>
     </div>
     <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -1526,7 +1531,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 <section id="services">
   <div class="section-header fade-in">
-    <span class="section-label" data-i18n="lbl_what">What we do</span>
+    <h2 class="section-label" data-i18n="lbl_what">What we do</h2>
   </div>
   <div class="band">
     <div class="fields">
@@ -1537,7 +1542,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
           <h3 data-i18n="t1_h">Market intelligence</h3></div>
           <div class="svc-text">
             <p class="svc-intro" data-i18n="t1_a">We assess market demand, customer needs and competition to identify priority markets and segments.</p>
-            <p class="svc-body" data-i18n="t1_b">We examine relevant use cases, purchasing practices and regulatory conditions to determine where the company’s offer has the strongest fit.</p>
+            <p class="svc-body" data-i18n="t1_b">Through market mapping, we examine relevant use cases, purchasing practices and regulatory conditions to determine where the company’s offer has the strongest fit.</p>
           </div>
         </div>
         <div class="svc">
@@ -1545,7 +1550,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
           <h3 data-i18n="t2_h">Market entry strategy</h3></div>
           <div class="svc-text">
             <p class="svc-intro" data-i18n="t2_a">We define suitable entry routes and refine the offer for target customers.</p>
-            <p class="svc-body" data-i18n="t2_b">This includes adapting the value proposition and commercial materials to local expectations, and setting out the actions required to develop a market presence.</p>
+            <p class="svc-body" data-i18n="t2_b">We adapt the value proposition and commercial materials to local expectations, then prepare a commercial action plan to develop a market presence.</p>
           </div>
         </div>
         <div class="svc">
@@ -1568,8 +1573,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
           <div class="svc-head"><span class="svc-num">5.</span>
           <h3 data-i18n="t5_h">Corporate cooperation</h3></div>
           <div class="svc-text">
-            <p class="svc-intro" data-i18n="t5_a">We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.</p>
-            <p class="svc-body" data-i18n="t5_b">We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.</p>
+            <p class="svc-intro" data-i18n="t5_a">We identify and qualify industrial partners, assessing the potential fit between their needs and the company’s technology.</p>
+            <p class="svc-body" data-i18n="t5_b">We facilitate introductions, help define cooperation opportunities and support pilot projects and demonstrations.</p>
           </div>
         </div>
       </div>
@@ -1578,13 +1583,36 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   </div>
 </section>
 
+<section id="markets">
+  <div class="band">
+    <div class="markets-head">
+      <h2 class="section-label" data-i18n="mk_t">Our markets</h2>
+      <p data-i18n="mk_l">From Paris, we support companies across three main markets. We define our involvement case by case, with local partners where needed.</p>
+    </div>
+    <div class="markets">
+      <div class="market">
+        <h3 data-i18n="mk1_h">France and Europe</h3>
+        <p data-i18n="mk1_p">We help technology companies enter the French and wider European markets, and approach industrial groups, investors and public institutions.</p>
+      </div>
+      <div class="market">
+        <h3 data-i18n="mk2_h">Ukraine</h3>
+        <p data-i18n="mk2_p">We work with Ukrainian technology companies expanding abroad, and with international companies looking to operate in Ukraine.</p>
+      </div>
+      <div class="market">
+        <h3 data-i18n="mk3_h">United States and North America</h3>
+        <p data-i18n="mk3_p">We help companies prepare their entry into the United States and, more widely, North America: priority segments, commercial approach and potential partners.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="news">
   <div class="section-header fade-in">
-    <span class="section-label" data-i18n="lbl_events">News</span>
+    <h2 class="section-label" data-i18n="lbl_events">News</h2>
   </div>
   <div class="band">
     <div class="ev-stage" data-stage>
-      <div class="ev-row" id="adopt-ai">
+      <div class="ev-row is-brief" id="adopt-ai">
         <div class="ev-photos"><div class="ev-media"><img src="photos/adopt-ai-delegation.jpg" alt="The Ukrainian delegation at the Adopt AI Summit, Grand Palais, Paris" loading="lazy"></div></div>
         <div class="ev-text">
           <span class="ev-date" data-i18n="ev1_d">3 and 4 December 2026 · Grand Palais, Paris</span>
@@ -1655,7 +1683,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
-<div id="legal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
+<div id="legal-modal" role="dialog" aria-modal="true" aria-label="Legal notice" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
   <div style="max-width:700px;margin:0 auto;">
     <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#021f59;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
     <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#021f59;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
@@ -1669,111 +1697,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 </div>
 
 <script>
-const translations = {
-  en: {
-    gd_d:"3 December 2026 · Gide, Paris",
-    gd_p:"Official side event of the Adopt AI Summit.",
-    l_del:"The delegation",
-    l_with:"With",
-    l_co:"Co-organised with",
-    l_host:"Hosted and sponsored by",
-    l_sup:"With the support and participation of",
-    l_part:"In partnership with",
-    l_ptc:"With the participation of",
-    ev4_d:"2 to 6 November 2026 · Bpifrance, Paris",
-    ev4_p:"Moderating three panels at European Defence Week: “Women in Defence”, “War of the Drones: from Strike Systems to Evacuation” and “Ukraine Investment Framework”.",
-    pr_tag:"Practice",
-    lbl_events:"News",
-    tech_lede:"ISKRA Partners Tech supports startups and technology companies in entering and developing international markets. We provide market intelligence, market-entry strategies, business development and support for local establishment. The practice covers civilian technologies, defence and dual-use applications.",
-    lbl_what:"What we do",
-    t1_h:"Market intelligence",
-    t1_a:"We assess market demand, customer needs and competition to identify priority markets and segments.",
-    t1_b:"We examine relevant use cases, purchasing practices and regulatory conditions to determine where the company’s offer has the strongest fit.",
-    t2_h:"Market entry strategy",
-    t2_a:"We define suitable entry routes and refine the offer for target customers.",
-    t2_b:"This includes adapting the value proposition and commercial materials to local expectations, and setting out the actions required to develop a market presence.",
-    t3_h:"Business development",
-    t3_a:"We identify prospective customers, distributors, buyers and partners, then conduct targeted outreach.",
-    t3_b:"We support business meetings and participation in trade shows and conferences, followed by lead qualification, preparation for negotiations and commercial follow-up.",
-    t4_h:"Local establishment and cross-border structuring",
-    t4_a:"We compare distribution agreements, partnerships, subsidiaries and joint ventures from a strategic and operating perspective.",
-    t4_b:"With specialist legal counsel, we clarify establishment requirements and coordinate the necessary contractual arrangements. Where relevant, we also map public funding and private investment options supporting the company’s development.",
-    t5_h:"Corporate cooperation",
-    t5_a:"We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.",
-    t5_b:"We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.",
-    ev1_d:"3 and 4 December 2026 · Grand Palais, Paris",
-    ev1_p:"Bringing a Ukrainian delegation to the Adopt AI Summit.",
-    a3_p:"Official partner of two student hackathons",
-    ev2_d:"March 2026",
-    ev2_p:"Connecting Ukrainian research and innovation institutions with their French and European counterparts during European Deep Tech Week.",
-    ev3_d:"February to May 2026",
-    ev3_p:"As international partner, we brought in foreign companies, investors and experts to help Ukrainian agritech teams reach the market.",
-    nav_about:"About",
-    nav_partners:"Partners",nav_contact:"Contact",
-    footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
-  },
-  fr: {
-    gd_d:"3 décembre 2026 · Gide, Paris",
-    gd_p:"Événement officiel en marge du sommet Adopt AI.",
-    l_del:"La délégation",
-    l_with:"Avec",
-    l_co:"Co-organisé avec",
-    l_host:"Hôte et sponsor",
-    l_sup:"Avec le soutien et la participation de",
-    l_part:"En partenariat avec",
-    l_ptc:"Avec la participation de",
-    ev4_d:"Du 2 au 6 novembre 2026 · Bpifrance, Paris",
-    ev4_p:"Animation de trois tables rondes à l’European Defence Week : « Women in Defence », « War of the Drones: from Strike Systems to Evacuation » et « Ukraine Investment Framework ».",
-    pr_tag:"Pôle",
-    lbl_events:"Actualités",
-    tech_lede:"ISKRA Partners Tech accompagne les start-up et les entreprises technologiques qui abordent de nouveaux marchés à l’international : étude de marché, stratégie d’accès au marché, développement commercial et aide à l’implantation. Nous intervenons dans le civil, la défense et les technologies duales.",
-    lbl_what:"Nos expertises",
-    t1_h:"Étude de marché",
-    t1_a:"Nous analysons la demande, les besoins des clients et la concurrence pour identifier les marchés et les segments prioritaires.",
-    t1_b:"Nous étudions les cas d’usage, les pratiques d’achat et le cadre réglementaire pour repérer les marchés où l’offre de l’entreprise a le plus de potentiel.",
-    t2_h:"Stratégie d’accès au marché",
-    t2_a:"Nous définissons le mode d’entrée le plus adapté et ajustons l’offre à la clientèle visée.",
-    t2_b:"Nous adaptons la proposition de valeur et les supports commerciaux aux attentes locales, puis nous établissons le plan d’action pour s’installer sur le marché.",
-    t3_h:"Développement commercial",
-    t3_a:"Nous identifions des clients, des distributeurs, des acheteurs et des partenaires, puis nous menons une prospection ciblée.",
-    t3_b:"Nous accompagnons l’entreprise lors des rendez-vous d’affaires, des salons et des conférences, puis dans la qualification des prospects, la préparation des négociations et le suivi commercial.",
-    t4_h:"Implantation et structuration à l’étranger",
-    t4_a:"Nous comparons les options sur les plans stratégique et opérationnel : contrat de distribution, partenariat, filiale ou joint-venture.",
-    t4_b:"Avec des avocats spécialisés, nous précisons les conditions d’implantation et coordonnons les aspects contractuels. Si besoin, nous identifions aussi les financements publics et privés mobilisables pour le développement de l’entreprise.",
-    t5_h:"Partenariats industriels",
-    t5_a:"Nous recherchons des partenaires industriels et vérifions que la technologie de l’entreprise répond à leurs besoins.",
-    t5_b:"Nous organisons la mise en relation et aidons à définir les axes de coopération, dont des projets pilotes et des démonstrations.",
-    ev1_d:"3 et 4 décembre 2026 · Grand Palais, Paris",
-    ev1_p:"Une délégation ukrainienne au sommet Adopt AI.",
-    a3_p:"Partenaire officiel de deux hackathons étudiants",
-    ev2_d:"Mars 2026",
-    ev2_p:"Mise en relation d’institutions ukrainiennes de recherche et d’innovation avec leurs homologues françaises et européennes lors de l’European Deep Tech Week.",
-    ev3_d:"De février à mai 2026",
-    ev3_p:"En tant que partenaire international, nous avons fait intervenir des entreprises, des investisseurs et des experts étrangers pour aider les équipes agritech ukrainiennes à accéder au marché.",
-    nav_about:"À propos",
-    nav_partners:"Partenaires",nav_contact:"Contact",
-    footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
-  },
-};
-
-const htmlKeys = ['valentin_bio','app_p','app_rep','ras_p','ras_rep','hero_p','contact_p'];
-
-function setLang(lang) {
-  const t = translations[lang];
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (t[key] !== undefined) {
-      if (htmlKeys.includes(key)) { el.innerHTML = t[key]; }
-      else { el.textContent = t[key]; }
-    }
-  });
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.lang-btn[onclick="setLang(\'' + lang + '\')"]').forEach(b => b.classList.add('active'));
-  document.documentElement.lang = lang;
-  try { localStorage.setItem('iskra-lang', lang); } catch (e) {}
-  requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
-}
-
 function toggleMenu() {
   const open = document.getElementById('hamburger').classList.toggle('open');
   document.getElementById('hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1807,114 +1730,6 @@ document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 setTimeout(() => {
   document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
 }, 1500);
-
-// Carousels
-// Les carrousels qui partagent un data-sync-group gardent exactement la meme
-// hauteur, calculee sur la diapositive la plus haute de tout le groupe.
-function syncGroupHeights(group) {
-  const roots = Array.from(document.querySelectorAll('[data-sync-group="' + group + '"]'));
-  if (!roots.length) return;
-  roots.forEach(r => {
-    r.classList.add('measuring');
-    r.querySelector('.carousel-viewport').style.height = 'auto';
-  });
-  let h = 0;
-  roots.forEach(r => {
-    r.querySelectorAll('.carousel-slide').forEach(sl => {
-      if (sl.offsetHeight > h) h = sl.offsetHeight;
-    });
-  });
-  roots.forEach(r => {
-    r.classList.remove('measuring');
-    r.querySelector('.carousel-viewport').style.height = h + 'px';
-  });
-}
-
-function initCarousel(root) {
-  const viewport = root.querySelector('.carousel-viewport');
-  const track = root.querySelector('.carousel-track');
-  const slides = Array.from(root.querySelectorAll('.carousel-slide'));
-  const prevBtn = root.querySelector('.carousel-arrow.prev');
-  const nextBtn = root.querySelector('.carousel-arrow.next');
-  const dotsWrap = root.querySelector('.carousel-dots');
-  let index = 0;
-  let perView = 1;
-  let pages = slides.length;
-
-  // How many slides actually fit in the viewport (driven by CSS, so it adapts on resize).
-  function measurePerView() {
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const slideW = slides[0].getBoundingClientRect().width;
-    if (!slideW) return 1;
-    return Math.max(1, Math.round((viewport.clientWidth + gap) / (slideW + gap)));
-  }
-
-  function buildDots() {
-    dotsWrap.innerHTML = '';
-    for (let i = 0; i < pages; i++) {
-      const dot = document.createElement('button');
-      dot.className = 'carousel-dot' + (i === index ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-      dot.addEventListener('click', () => goTo(i));
-      dotsWrap.appendChild(dot);
-    }
-    const hide = pages <= 1;
-    if (prevBtn) prevBtn.style.display = hide ? 'none' : '';
-    if (nextBtn) nextBtn.style.display = hide ? 'none' : '';
-  }
-
-  function setHeight() {
-    const group = root.getAttribute('data-sync-group');
-    if (group) { syncGroupHeights(group); return; }
-    const start = index * perView;
-    const visible = slides.slice(start, start + perView);
-    const h = Math.max.apply(null, visible.map(s => s.offsetHeight));
-    viewport.style.height = h + 'px';
-  }
-
-  function update() {
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    // one page shifts by the full viewport width plus one gap
-    track.style.transform = 'translateX(calc(' + (-index * 100) + '% - ' + (index * gap) + 'px))';
-    Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle('active', i === index));
-    setHeight();
-  }
-
-  function goTo(i) {
-    index = (i + pages) % pages;
-    update();
-  }
-
-  function relayout() {
-    const pv = measurePerView();
-    if (pv !== perView) {
-      perView = pv;
-      pages = Math.ceil(slides.length / perView);
-      if (index > pages - 1) index = pages - 1;
-      buildDots();
-    }
-    update();
-  }
-
-  if (prevBtn) prevBtn.addEventListener('click', () => goTo(index - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => goTo(index + 1));
-
-  let startX = 0;
-  track.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
-  track.addEventListener('touchend', e => {
-    const diff = e.changedTouches[0].clientX - startX;
-    if (Math.abs(diff) > 40) { goTo(diff > 0 ? index - 1 : index + 1); }
-  }, { passive: true });
-
-  window.addEventListener('resize', relayout);
-  setTimeout(relayout, 50);
-  perView = measurePerView();
-  pages = Math.ceil(slides.length / perView);
-  buildDots();
-  update();
-}
-
-document.querySelectorAll('[data-carousel]').forEach(initCarousel);
 
 // Recompute carousel heights once web fonts have loaded and after full load
 if (document.fonts && document.fonts.ready) {
@@ -1983,16 +1798,6 @@ window.addEventListener('load', () => window.dispatchEvent(new Event('resize')))
   window.addEventListener('load', remeasure);
   remeasure();
 })();
-// La langue choisie suit le visiteur d'une page a l'autre ; ?lang=fr permet
-// aussi de partager directement la version francaise.
-(function () {
-  let lang = new URLSearchParams(location.search).get('lang');
-  if (lang !== 'en' && lang !== 'fr') {
-    try { lang = localStorage.getItem('iskra-lang'); } catch (e) { lang = null; }
-  }
-  if (lang === 'fr') setLang('fr');
-  else if (lang === 'en') setLang('en');
-})();
 // Echap ferme les mentions legales et le menu mobile
 document.addEventListener('keydown', function (e) {
   if (e.key !== 'Escape') return;
@@ -2000,6 +1805,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=19"></script>
+<script src="iskra.js?v=20"></script>
 </body>
 </html>

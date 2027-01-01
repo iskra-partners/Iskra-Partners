@@ -1,3 +1,5 @@
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/source-sans-3-latin-ext-wght-normal.woff2") format('woff2'); unicode-range: U+20, U+A0, U+100-130, U+132-151, U+154-181, U+186, U+18A, U+18D-190, U+192-194, U+196-197, U+19A-19B, U+19E, U+1A0-1A1, U+1AF-1B1, U+1B7, U+1BF-1C3, U+1CD-1DD, U+1E2-1E7, U+1EA-1EB, U+1EE-1F0, U+1F4-1F5, U+1F7-201, U+204-205, U+208-209, U+20C-20D, U+218-220, U+222-223, U+226-227, U+237, U+23A-23E, U+241-245, U+248-249, U+250-27B, U+27D-285, U+287-292, U+294-295, U+298-299, U+29B-29F, U+2A1-2A8, U+2B0-2B4, U+2B7-2B9, U+2BC-2C1, U+2C7-2CC, U+2D0-2D7, U+2DD-2DE, U+2E0-2E4, U+2ED, U+300-301, U+303-304, U+306-309, U+30B-30C, U+30F, U+31B, U+323-324, U+326-329, U+32E, U+331, U+1D25, U+1D2C, U+1D2E, U+1D30-1D31, U+1D33-1D3A, U+1D3C, U+1D3E-1D43, U+1D47-1D4B, U+1D4D, U+1D4F-1D52, U+1D56-1D58, U+1D5B, U+1D6F-1D70, U+1D79, U+1D7B, U+1D7F, U+1D9C, U+1DA0, U+1DAC, U+1DAE, U+1DB0, U+1DBB, U+1DBF, U+1E02-1E03, U+1E06-1E07, U+1E0A-1E11, U+1E16-1E17, U+1E1E-1E2B, U+1E32-1E3B, U+1E3E-1E49, U+1E52-1E53, U+1E56-1E63, U+1E66-1E67, U+1E6A-1E6F, U+1E72-1E73, U+1E7E-1E85, U+1E8E-1E97, U+1E9E-1E9F, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+2113, U+2C60-2C62, U+2C65-2C66, U+2C71, U+2C7D, U+A722-A725, U+A74E-A74F, U+A75A-A75B, U+A764-A765, U+A779-A787, U+A789, U+A7AD-A7AE, U+A7B3, U+A7B5, U+A7F2-A7F4; }
+@font-face { font-family: 'Source Sans 3'; font-style: normal; font-weight: 200 900; font-display: swap; src: url("fonts/source-sans-3-latin-wght-normal.woff2") format('woff2'); unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1FA-1FB, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF; }
 /* ==========================================================================
    ISKRA Partners : couche graphique commune, alignee sur le deck (12/2026).
    Bleu 021F59, gris-bleus 7F91B0 / C9D2E6, pave clair EDEFF3 / F1F3F8.
@@ -865,3 +867,62 @@ p, li, .practice-line { text-wrap: pretty; }
 /* Noms (hackathons) dans les memes cases que les logos */
 .ev-names span { flex-basis: 46%; height: auto; min-height: 76px; padding: 0.9rem 1rem; text-align: center; font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: #fff; text-wrap: balance; }
 .ev-logos.ev-names > div { align-items: stretch; }
+
+/* ==========================================================================
+   Version 20 : audit de janvier 2027 (accueil, marches, contact, lisibilite)
+   ========================================================================== */
+/* rien ne disparait en attendant le defilement : seulement un leger glissement */
+.fade-in, .stage.is-waiting .stage-panel { opacity: 1; }
+/* ---------- Accueil ---------- */
+.hero.is-cover h1 { text-wrap: balance; }
+.hero.is-cover p:not(.home-place) { max-width: 40rem; color: #edeff3; }
+.cover-more { display: inline-flex; align-items: center; gap: 0.7rem; margin-top: 2.2rem; padding: 0.8rem 1.3rem; border: 1px solid #7f91b0; color: #fff; font-size: 1.05rem; font-weight: 600; text-decoration: none; transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+.cover-more::after { content: '\2193'; }
+.cover-more:hover { background: #fff; color: #021f59; }
+#expertise { scroll-margin-top: 4.5rem; }
+@media (min-width: 901px) { .hero.is-cover h1 { font-size: clamp(3rem, 5.4vw, 5.2rem); } .hero.is-cover p:not(.home-place) { font-size: 1.25rem; } }
+/* ---------- Marches ---------- */
+#markets { background: #edeff3; padding: clamp(3.4rem, 9vh, 5.5rem) var(--edge); max-width: none; }
+.markets-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.2rem 4rem; align-items: end; margin-bottom: 2.6rem; }
+#markets .section-label { font-size: clamp(2.3rem, 4.6vw, 4rem); letter-spacing: -0.03em; line-height: 1.02; }
+.markets-head p { font-size: 1.15rem; line-height: 1.5; color: #021f59; }
+.markets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.market { background: #fff; border-top: 4px solid #021f59; padding: 1.7rem 1.6rem 1.9rem; }
+.market h3 { font-family: var(--sans); font-size: 1.45rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; color: #021f59; }
+.market p { margin-top: 0.8rem; font-size: 1.05rem; line-height: 1.5; color: #021f59; }
+/* ---------- Actualites ---------- */
+.stage-date { color: #fff; font-size: 1.08rem; } .stage-date i { font-style: normal; }
+.lang-btn { text-decoration: none; }
+#markets, #news { scroll-margin-top: 4.5rem; }
+.ev-logos h4 { color: #fff; }
+/* ---------- Contrastes ---------- */
+.stack .svc:nth-child(even) .svc-num, #reconstruction .steps .svc:not(:nth-child(1)) .svc-num { color: #0a2d75; }
+/* ---------- Contact ---------- */
+.contact-invite { margin: 1.6rem 0 0; color: #fff; font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
+.contact-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.page-head.is-contact .contact-btn.is-line { background: none; color: #fff; border: 1px solid #c9d2e6; }
+.page-head.is-contact .contact-btn.is-line:hover { background: #fff; color: #021f59; }
+.contact-place { line-height: 1.5; }
+@media (min-width: 901px) {
+  /* texte court : il passe au-dessus et les logos prennent toute la largeur */
+  .ev-stage.is-ready .ev-row.is-brief.is-active { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .ev-row.is-brief .ev-side { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.4rem 3rem; align-content: start; }
+  .ev-row.is-brief .ev-side > :first-child { grid-row: 1 / span 2; }
+}
+@media (max-width: 900px) {
+  .hero.is-cover p:not(.home-place) { font-size: 1.08rem; }
+  .cover-more { margin-top: 1.7rem; }
+  .markets-head { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.8rem; }
+  .markets-head p { font-size: 1.1rem; }
+  .markets { grid-template-columns: minmax(0, 1fr); gap: 0.7rem; }
+  .market { padding: 1.3rem 1.3rem 1.4rem; }
+  .stage-date { font-size: 1rem; }
+  .contact-actions { width: 100%; } .contact-actions .contact-btn { flex: 1 1 100%; justify-content: space-between; }
+  .stage-date i { display: none; } .stage-date span { display: block; } .stage-date span + span { font-weight: 400; }
+  /* l'etoile ne passe jamais sur le texte */
+  .hero.is-cover .cover-star { width: clamp(180px, calc(100svh - 470px), 420px); right: -70px; bottom: -70px; }
+  .page-head.is-contact { padding-bottom: 15rem; }
+  .contact-star { width: 300px; right: -110px; bottom: -120px; }
+}
+@media (min-width: 901px) and (max-width: 1200px) { .page-head.is-contact .contact-star { right: -26vw; } .page-head.is-contact .band > div:not(.contact-star) { max-width: 32rem; } }
+.ev-stage.is-ready .ev-row.is-active .ev-text h3 { display: block; position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
