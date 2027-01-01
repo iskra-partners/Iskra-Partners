@@ -803,21 +803,30 @@ main > section > .band, main > section > .section-header, main > section > .team
 .cover-star-shape { background: #fff; animation: none; }
 .hero.is-cover .cover-star { animation: none; }
 
-/* ---------- Cartes : intitule en haut, points en colonnes sous un filet, sans puce ---------- */
-.stack .svc:has(.dot-list) { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 2.4rem; }
-.stack .svc:has(.dot-list) h3 { max-width: 24ch; }
-.stack .svc .dot-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.2rem; margin: 0; }
-.stack .svc .dot-list li, .stack .svc .dot-list li:first-child, .stack .svc .dot-list li:last-child { padding: 1.1rem 0 0; border-top: 2px solid var(--soft); font-size: 1.14rem; font-weight: 500; line-height: 1.42; }
-.stack .svc .dot-list li::before { display: none; }
-
 /* ---------- Partenaires juridiques : memes lignes dans les deux fiches ---------- */
 .p-grid.is-two { grid-template-rows: auto auto auto 1fr auto; row-gap: 0; }
 .p-grid.is-two .p-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-content: stretch; }
 .p-grid.is-two .p-card .p-rep { margin: 0 !important; align-items: flex-start; align-self: stretch !important; }
 @media (max-width: 900px) {
-  .stack .svc .dot-list { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
-  .stack .svc:has(.dot-list) { gap: 1.4rem; align-content: start; }
-  .stack .svc .dot-list li, .stack .svc .dot-list li:first-child, .stack .svc .dot-list li:last-child { padding-top: 0.75rem; border-top-width: 1px; font-size: 1.07rem; }
   .p-grid.is-two { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 88%; grid-template-rows: auto auto auto 1fr auto; row-gap: 0; }
   .p-grid.is-two .p-card { display: grid; grid-row: span 5; }
 }
+
+/* ---------- Puces : le chevron du deck, net, dans un petit carre ---------- */
+.stack .svc .dot-list { gap: 1.15rem; }
+.stack .svc .dot-list li, .stack .svc .dot-list li:last-child { padding: 0 0 0 2.7rem; border: 0; font-size: clamp(1.1rem, 1.45vw, 1.22rem); font-weight: 500; line-height: 1.4; }
+.stack .svc .dot-list li::before, .stack .svc .dot-list li:first-child::before { content: ''; display: block; position: absolute; left: 0; top: 0.02em; width: 1.6rem; height: 1.6rem; background: #c9d2e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23021f59' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M9.7 7l5 5-5 5'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.stack .svc:nth-child(even) .dot-list li::before { background: #021f59 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.6' stroke-linecap='square'%3E%3Cpath d='M9.7 7l5 5-5 5'/%3E%3C/svg%3E") center / 100% no-repeat; }
+/* ---------- Accueil : la phrase qui annonce les deux practices ---------- */
+.home-practices > .home-title { margin: 0 0 1.8rem; font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -0.02em; }
+@media (max-width: 900px) {
+  .stack .svc .dot-list { gap: 0.9rem; }
+  .stack .svc .dot-list li, .stack .svc .dot-list li:last-child { padding-left: 2.3rem; font-size: 1.07rem; }
+  .stack .svc .dot-list li::before, .stack .svc .dot-list li:first-child::before { width: 1.4rem; height: 1.4rem; }
+  .home-practices { padding-top: 2.4rem; }
+  .home-practices > .home-title { margin-bottom: 1.3rem; }
+}
+
+/* pas de mot seul en fin de paragraphe */
+p, li, .practice-line { text-wrap: pretty; }
+.section-label, .home-title { text-wrap: balance; }
