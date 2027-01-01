@@ -830,3 +830,24 @@ main > section > .band, main > section > .section-header, main > section > .team
 /* pas de mot seul en fin de paragraphe */
 p, li, .practice-line { text-wrap: pretty; }
 .section-label, .home-title { text-wrap: balance; }
+
+/* ---------- Accueil : les deux cartes sur les memes lignes, contenu equilibre ---------- */
+.home-practices { padding-top: clamp(3.2rem, 8vh, 4.6rem); padding-bottom: clamp(3.2rem, 8vh, 4.6rem); }
+.home-practices .practice::after { display: none; }
+.home-practices .practice-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto auto; column-gap: 2rem; row-gap: 0; }
+.home-practices .practice { display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; align-content: start; min-height: 0; padding: 2.8rem; }
+.home-practices .practice-eyebrow { margin: 0 0 1.6rem; }
+.home-practices .practice-name { margin: 0 0 1rem; max-width: none; }
+.home-practices .practice.is-tech .practice-name { max-width: 7.6em; }
+.home-practices .practice-line { margin: 0 0 2.2rem; max-width: none; }
+.home-practices .practice-cta { margin: 0; align-self: end; }
+@media (max-width: 900px) {
+  .home-practices { padding-top: 2.6rem; padding-bottom: 2.6rem; }
+  .home-practices .practice-split { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 1rem; }
+  .home-practices .practice { grid-template-rows: auto; grid-row: auto; padding: 1.7rem 1.5rem 1.6rem; }
+  .home-practices .practice-eyebrow { margin-bottom: 0.9rem; }
+  .home-practices .practice-name { margin-bottom: 0.7rem; }
+  .home-practices .practice.is-tech .practice-name { max-width: none; }
+  .home-practices .practice-line { margin-bottom: 1.5rem; }
+}
+@media (min-width: 901px) { .home-practices .practice-name { text-wrap: wrap; } }
