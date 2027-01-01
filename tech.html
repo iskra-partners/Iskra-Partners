@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#021f59">
 <title>ISKRA Partners Tech | Technology market entry and international development</title>
 <meta name="description" content="ISKRA Partners Tech supports startups and technology companies entering international markets: market intelligence, market-entry strategy, business development and local establishment.">
 <meta property="og:title" content="ISKRA Partners Tech">
@@ -1475,7 +1476,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=9">
+<link rel="stylesheet" href="iskra.css?v=10">
 </head>
 <body>
 
@@ -1484,7 +1485,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <nav id="mainNav">
-  <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup_navy.svg" alt="ISKRA Partners"></a>
+  <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup.svg" alt="ISKRA Partners"></a>
   <ul class="nav-links">
     <li><a class="nav-practice is-tech" href="tech.html" aria-current="page">Tech</a></li>
     <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
@@ -1510,11 +1511,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <a href="about.html" data-i18n="nav_about">About</a>
   <a href="partners.html" data-i18n="nav_partners">Partners</a>
   <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  <p class="menu-mail"><a href="mailto:contact@iskra-partners.com">contact@iskra-partners.com</a></p>
 </div>
 
 <main>
 
-<div class="deck-split">
 <section class="page-head is-practice is-tech">
   <div class="band">
     <a class="crumb" href="index.html">&larr; ISKRA Partners</a>
@@ -1531,7 +1532,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <div class="band">
     <div class="fields">
       <div class="field">
-      <div class="svc-grid">
+      <div class="svc-grid stack" data-stack>
         <div class="svc">
           <div class="svc-head"><span class="svc-num">1.</span>
           <h3 data-i18n="t1_h">Market intelligence</h3></div>
@@ -1578,55 +1579,70 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   </div>
 </section>
 
-</div>
-
-<section id="events">
+<section id="news">
   <div class="section-header fade-in">
-    <span class="section-label" data-i18n="lbl_events">Events</span>
+    <span class="section-label" data-i18n="lbl_events">News</span>
   </div>
   <div class="band">
     <div class="ev-stage" data-stage>
       <div class="ev-row" id="adopt-ai">
-        <div class="ev-photos">
-          <div class="ev-media"><img src="photos/adopt-ai-delegation.jpg" alt="The Ukrainian delegation at Adopt AI, Grand Palais, Paris" loading="lazy"></div>
-          <div class="ev-media"><img src="photos/adopt-ai-gide.jpg" alt="Side event at Gide, Paris" loading="lazy"></div>
-        </div>
-        <div>
+        <div class="ev-photos"><div class="ev-media"><img src="photos/adopt-ai-delegation.jpg" alt="The Ukrainian delegation at the Adopt AI Summit, Grand Palais, Paris" loading="lazy"></div></div>
+        <div class="ev-text">
           <span class="ev-date" data-i18n="ev1_d">3–4 December 2026 · Grand Palais, Paris</span>
-          <h3>Adopt AI 2026</h3>
-          <p data-i18n="ev1_p">ISKRA Partners brought Ukrainian defence tech to Adopt AI, the AI summit organised by Artefact at the Grand Palais.</p>
-          <div class="ev-points">
-            <div><h4 data-i18n="a1_h">The delegation</h4><p data-i18n="a1_p">Six Ukrainian companies over two days at the summit, to meet institutions, industrial players and investors: General Cherry, Farsight Vision, Synteza AI, UKRMT, Sloboda Studio and Beezi. Organised with Defence Builder and Kharkiv IT Cluster.</p></div>
-            <div><h4 data-i18n="a2_h">The side event at Gide</h4><p data-i18n="a2_p">“Defence Tech &amp; AI: The Ukrainian Perspective”, an official side event of the summit, co-organised with Defence Builder and Kharkiv IT Cluster and hosted by the law firm Gide. Bpifrance, the French public investment bank, presented its support for French-Ukrainian projects, followed by a panel on defence industrial cooperation and pitches by Ukrainian companies.</p></div>
-            <div><h4 data-i18n="a3_h">Two hackathons</h4><p data-i18n="a3_p">ISKRA Partners was an official partner of two of the summit’s hackathons: Humanoid Defense Robot, and Disinformation &amp; Democratic Sovereignty.</p></div>
-          </div>
+          <h3>Adopt AI Summit</h3>
+          <p data-i18n="ev1_p">Bringing a Ukrainian delegation to the Adopt AI Summit: General Cherry, Farsight Vision, Synteza AI, UKRMT, Beezi and Sloboda Studio</p>
+          <p data-i18n="a3_p">Official partner of two student hackathons</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos is-big"><h4 data-i18n="l_del">The delegation</h4><div><img src="logos/cherry.png" alt="General Cherry" loading="lazy"><img src="logos/farsight.png" alt="Farsight Vision" loading="lazy"><img src="logos/synteza.png" alt="Synteza AI" loading="lazy"><img src="logos/ukrmt.png" alt="UKRMT" loading="lazy"><img src="logos/beezi.png" alt="Beezi" loading="lazy"><img src="logos/sloboda.png" alt="Sloboda Studio" loading="lazy"></div></div>
+          <div class="ev-logos"><h4 data-i18n="l_with">With</h4><div><img src="logos/artefact.png" alt="Artefact" loading="lazy"><img src="logos/kharkiv.png" alt="Kharkiv IT Cluster" loading="lazy"><img src="logos/defence-builder.png" alt="Defence Builder" loading="lazy"></div></div>
+        </div>
+      </div>
+      <div class="ev-row" id="side-event">
+        <div class="ev-photos"><div class="ev-media"><img src="photos/adopt-ai-gide.jpg" alt="Panel at the side event hosted by Gide, Paris" loading="lazy"></div><div class="ev-media"><img src="photos/gide-evening.jpg" alt="Guests at the side event hosted by Gide, Paris" loading="lazy"></div></div>
+        <div class="ev-text">
+          <span class="ev-date" data-i18n="gd_d">3 December 2026 · Gide, Paris</span>
+          <h3>Defence Tech &amp; AI: The Ukrainian Perspective</h3>
+          <p data-i18n="gd_p">Official side event of the Adopt AI Summit</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos"><h4 data-i18n="l_co">Co-organised with</h4><div><img src="logos/defence-builder.png" alt="Defence Builder" loading="lazy"><img src="logos/kharkiv.png" alt="Kharkiv IT Cluster" loading="lazy"></div></div>
+          <div class="ev-logos"><h4 data-i18n="l_host">Hosted and sponsored by</h4><div><img src="logos/gide.png" alt="Gide" loading="lazy"></div></div>
+          <div class="ev-logos"><h4 data-i18n="l_sup">With the support and participation of</h4><div><img src="logos/bpifrance.png" alt="Bpifrance" loading="lazy"><img src="logos/euroquity.png" alt="EuroQuity" loading="lazy"><img src="logos/eda.png" alt="European Defence Alliance" loading="lazy"><img src="logos/artefact.png" alt="Artefact" loading="lazy"><img src="logos/defense-angels.png" alt="Défense Angels" loading="lazy"><img src="logos/daen.png" alt="Defence Angels European Network" loading="lazy"><img src="logos/eastern.png" alt="Eastern Circles" loading="lazy"><img src="logos/stronghold.png" alt="Stronghold AI" loading="lazy"></div></div>
         </div>
       </div>
       <div class="ev-row" id="european-defence-week">
-        <div class="ev-photos">
-          <div class="ev-media"><img src="edw.jpg" alt="Panel at European Defence Week 2026, Paris" loading="lazy"></div>
-          <div class="ev-media"><img src="photos/edw-women.jpg" alt="Women in Defence panel, European Defence Week 2026" loading="lazy"></div>
-        </div>
-        <div>
+        <div class="ev-photos"><div class="ev-media"><img src="edw.jpg" alt="Panel at European Defence Week 2026, Paris" loading="lazy"></div><div class="ev-media"><img src="photos/edw-women.jpg" alt="Women in Defence panel, European Defence Week 2026" loading="lazy"></div></div>
+        <div class="ev-text">
           <span class="ev-date" data-i18n="ev4_d">2–6 November 2026 · Bpifrance, Paris</span>
-          <h3>European Defence Week 2026</h3>
-          <p data-i18n="ev4_p">Second edition of the annual event of the European Defence Alliance, organised by Bpifrance. ISKRA Partners supported the identification of Ukrainian military and industry speakers, and moderated three panels: “Women in Defence”, “War of the Drones: from Strike Systems to Evacuation” and “Ukraine Investment Framework”.</p>
+          <h3>European Defence Week</h3>
+          <p data-i18n="ev4_p">Moderating panels at European Defence Week</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos"><h4 data-i18n="l_with">With</h4><div><img src="logos/bpifrance.png" alt="Bpifrance" loading="lazy"><img src="logos/eda.png" alt="European Defence Alliance" loading="lazy"></div></div>
         </div>
       </div>
       <div class="ev-row" id="deep-tech-week">
-        <div class="ev-media"><img src="deeptech.JPG" alt="European Deep Tech Week" loading="lazy"></div>
-        <div>
+        <div class="ev-photos"><div class="ev-media"><img src="deeptech.JPG" alt="European Deep Tech Week, Paris" loading="lazy"></div></div>
+        <div class="ev-text">
           <span class="ev-date" data-i18n="ev2_d">March 2026</span>
           <h3>European Deep Tech Week</h3>
-          <p data-i18n="ev2_p">Support for Ukrainian participation and exchanges with French research, innovation and institutional actors, in partnership with Bpifrance.</p>
+          <p data-i18n="ev2_p">Connecting Ukrainian research and innovation institutions with their French and European counterparts during European Deep Tech Week</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos"><h4 data-i18n="l_with">With</h4><div><img src="logos/euroquity.png" alt="EuroQuity" loading="lazy"><img src="logos/bpifrance.png" alt="Bpifrance" loading="lazy"><img src="logos/expertise-france.png" alt="Expertise France" loading="lazy"></div></div>
         </div>
       </div>
       <div class="ev-row" id="lab2market">
-        <div class="ev-media"><img src="lab2market.JPG" alt="Lab2Market AgroTech" loading="lazy"></div>
-        <div>
+        <div class="ev-photos"><div class="ev-media"><img src="photos/lab2market.jpg" alt="ISKRA Partners on screen at the Lab2Market AgroTech final, Kyiv" loading="lazy"></div></div>
+        <div class="ev-text">
           <span class="ev-date" data-i18n="ev3_d">February–May 2026</span>
           <h3>Lab2Market AgroTech</h3>
-          <p data-i18n="ev3_p">International partner contribution to the programme led by UANIPIO, supporting research commercialisation and connections with international industry and investment networks.</p>
+          <p data-i18n="ev3_p">As international partner, we brought in foreign companies, investors and experts to help Ukrainian agritech teams reach the market</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos"><h4 data-i18n="l_part">In partnership with</h4><div><img src="logos/ip-office.png" alt="IP Office of Ukraine" loading="lazy"><img src="logos/mon.png" alt="Ministry of Education and Science of Ukraine" loading="lazy"><img src="logos/usf.png" alt="Ukrainian Startup Fund" loading="lazy"><img src="logos/win2edih.png" alt="WIN2EDIH" loading="lazy"><img src="logos/unit.png" alt="UNIT.City" loading="lazy"></div></div>
+          <div class="ev-logos"><h4 data-i18n="l_ptc">With the participation of</h4><div><img src="logos/satagro.png" alt="SatAgro" loading="lazy"><img src="logos/myeasyfarm.png" alt="MyEasyFarm" loading="lazy"><img src="logos/uptf.png" alt="Ukraine Phoenix Tech Fund" loading="lazy"><img src="logos/inpi.png" alt="INPI" loading="lazy"><img src="logos/appleton-luff.png" alt="Appleton Luff" loading="lazy"></div></div>
         </div>
       </div>
     </div>
@@ -1656,10 +1672,19 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <script>
 const translations = {
   en: {
+    gd_d:"3 December 2026 · Gide, Paris",
+    gd_p:"Official side event of the Adopt AI Summit",
+    l_del:"The delegation",
+    l_with:"With",
+    l_co:"Co-organised with",
+    l_host:"Hosted and sponsored by",
+    l_sup:"With the support and participation of",
+    l_part:"In partnership with",
+    l_ptc:"With the participation of",
     ev4_d:"2–6 November 2026 · Bpifrance, Paris",
-    ev4_p:"Second edition of the annual event of the European Defence Alliance, organised by Bpifrance. ISKRA Partners supported the identification of Ukrainian military and industry speakers, and moderated three panels: “Women in Defence”, “War of the Drones: from Strike Systems to Evacuation” and “Ukraine Investment Framework”.",
+    ev4_p:"Moderating panels at European Defence Week",
     pr_tag:"Practice",
-    lbl_events:"Events",
+    lbl_events:"News",
     tech_lede:"ISKRA Partners Tech supports startups and technology companies in entering and developing international markets. We provide market intelligence, market-entry strategies, business development and support for local establishment. The practice covers civilian technologies, defence and dual-use applications.",
     lbl_what:"What we do",
     t1_h:"Market intelligence",
@@ -1678,26 +1703,30 @@ const translations = {
     t5_a:"We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.",
     t5_b:"We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.",
     ev1_d:"3–4 December 2026 · Grand Palais, Paris",
-    ev1_p:"ISKRA Partners brought Ukrainian defence tech to Adopt AI, the AI summit organised by Artefact at the Grand Palais.",
-    a1_h:"The delegation",
-    a1_p:"Six Ukrainian companies over two days at the summit, to meet institutions, industrial players and investors: General Cherry, Farsight Vision, Synteza AI, UKRMT, Sloboda Studio and Beezi. Organised with Defence Builder and Kharkiv IT Cluster.",
-    a2_h:"The side event at Gide",
-    a2_p:"“Defence Tech & AI: The Ukrainian Perspective”, an official side event of the summit, co-organised with Defence Builder and Kharkiv IT Cluster and hosted by the law firm Gide. Bpifrance, the French public investment bank, presented its support for French-Ukrainian projects, followed by a panel on defence industrial cooperation and pitches by Ukrainian companies.",
-    a3_h:"Two hackathons",
-    a3_p:"ISKRA Partners was an official partner of two of the summit’s hackathons: Humanoid Defense Robot, and Disinformation & Democratic Sovereignty.",
+    ev1_p:"Bringing a Ukrainian delegation to the Adopt AI Summit: General Cherry, Farsight Vision, Synteza AI, UKRMT, Beezi and Sloboda Studio",
+    a3_p:"Official partner of two student hackathons",
     ev2_d:"March 2026",
-    ev2_p:"Support for Ukrainian participation and exchanges with French research, innovation and institutional actors, in partnership with Bpifrance.",
+    ev2_p:"Connecting Ukrainian research and innovation institutions with their French and European counterparts during European Deep Tech Week",
     ev3_d:"February–May 2026",
-    ev3_p:"International partner contribution to the programme led by UANIPIO, supporting research commercialisation and connections with international industry and investment networks.",
+    ev3_p:"As international partner, we brought in foreign companies, investors and experts to help Ukrainian agritech teams reach the market",
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
     footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
   },
   fr: {
+    gd_d:"3 décembre 2026 · Gide, Paris",
+    gd_p:"Side event officiel du sommet Adopt AI",
+    l_del:"La délégation",
+    l_with:"Avec",
+    l_co:"Co-organisé avec",
+    l_host:"Accueilli et sponsorisé par",
+    l_sup:"Avec le soutien et la participation de",
+    l_part:"En partenariat avec",
+    l_ptc:"Avec la participation de",
     ev4_d:"2–6 novembre 2026 · Bpifrance, Paris",
-    ev4_p:"Deuxième édition de l’événement annuel de l’European Defence Alliance, organisé par Bpifrance. ISKRA Partners a contribué à l’identification des intervenants militaires et industriels ukrainiens, et a animé trois panels : « Women in Defence », « War of the Drones: from Strike Systems to Evacuation » et « Ukraine Investment Framework ».",
+    ev4_p:"Modération de panels à l’European Defence Week",
     pr_tag:"Pôle",
-    lbl_events:"Événements",
+    lbl_events:"Actualités",
     tech_lede:"ISKRA Partners Tech accompagne les startups et les entreprises technologiques dans leur entrée et leur développement sur les marchés internationaux : intelligence de marché, stratégie d’entrée, développement commercial et implantation locale. Le pôle couvre les technologies civiles, de défense et à double usage.",
     lbl_what:"Notre métier",
     t1_h:"Intelligence de marché",
@@ -1716,17 +1745,12 @@ const translations = {
     t5_a:"Nous identifions les interlocuteurs industriels et évaluons l’adéquation entre leurs besoins et la technologie de l’entreprise.",
     t5_b:"Nous facilitons les mises en relation et aidons à définir les opportunités de coopération, y compris les projets pilotes et les démonstrations.",
     ev1_d:"3–4 décembre 2026 · Grand Palais, Paris",
-    ev1_p:"ISKRA Partners a amené la defence tech ukrainienne à Adopt AI, le sommet sur l’IA organisé par Artefact au Grand Palais.",
-    a1_h:"La délégation",
-    a1_p:"Six entreprises ukrainiennes pendant deux jours au sommet, à la rencontre d’institutions, d’industriels et d’investisseurs : General Cherry, Farsight Vision, Synteza AI, UKRMT, Sloboda Studio et Beezi. Organisée avec Defence Builder et le Kharkiv IT Cluster.",
-    a2_h:"Le side event chez Gide",
-    a2_p:"« Defence Tech & AI: The Ukrainian Perspective », side event officiel du sommet, co-organisé avec Defence Builder et le Kharkiv IT Cluster et accueilli par le cabinet d’avocats Gide. Bpifrance, la banque publique d’investissement, y a présenté son soutien aux projets franco-ukrainiens, avant une table ronde sur la coopération industrielle de défense et des pitchs d’entreprises ukrainiennes.",
-    a3_h:"Deux hackathons",
-    a3_p:"ISKRA Partners était partenaire officiel de deux hackathons du sommet : Humanoid Defense Robot, et Disinformation & Democratic Sovereignty.",
+    ev1_p:"Une délégation ukrainienne au sommet Adopt AI : General Cherry, Farsight Vision, Synteza AI, UKRMT, Beezi et Sloboda Studio",
+    a3_p:"Partenaire officiel de deux hackathons étudiants",
     ev2_d:"Mars 2026",
-    ev2_p:"Appui à la participation ukrainienne et aux échanges avec les acteurs français de la recherche, de l’innovation et des institutions, en partenariat avec Bpifrance.",
+    ev2_p:"Mise en relation d’institutions ukrainiennes de recherche et d’innovation avec leurs homologues français et européens pendant l’European Deep Tech Week",
     ev3_d:"Février–mai 2026",
-    ev3_p:"Contribution en tant que partenaire international au programme porté par l’UANIPIO, pour la valorisation de la recherche et la mise en relation avec les réseaux industriels et d’investissement internationaux.",
+    ev3_p:"En tant que partenaire international, nous avons fait venir des entreprises, des investisseurs et des experts étrangers pour aider les équipes agritech ukrainiennes à accéder au marché",
     nav_about:"À propos",
     nav_partners:"Partenaires",nav_contact:"Contact",
     footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
@@ -1977,6 +2001,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=9"></script>
+<script src="iskra.js?v=10"></script>
 </body>
 </html>
