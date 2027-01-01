@@ -1,7 +1,7 @@
 {
  "index": {
   "_title": "ISKRA Partners | Conseil stratégique et coopération internationale",
-  "_desc": "Cabinet de conseil basé à Paris, spécialisé dans les secteurs stratégiques : développement international, assistance technique et mobilisation du secteur privé en Ukraine.",
+  "_desc": "Cabinet de conseil basé à Paris : développement international, assistance technique dans les pays en développement et mobilisation du secteur privé en Ukraine.",
   "two_p": "ISKRA Partners s’organise autour de deux pôles.",
   "nav_about": "À propos",
   "gate_eyebrow": "Pôle",
@@ -18,7 +18,7 @@
   "legal_ip_p": "L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",
   "legal_data_title": "Données personnelles",
   "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
-  "hero_p": "ISKRA Partners est un cabinet de conseil basé à Paris, spécialisé dans les secteurs stratégiques, qui accompagne le développement international des entreprises, les programmes d’assistance technique et la mobilisation du secteur privé en Ukraine.",
+  "hero_p": "ISKRA Partners est un cabinet de conseil basé à Paris, spécialisé dans les secteurs stratégiques. Il accompagne le développement international des entreprises, des projets d’assistance technique dans les pays en développement et la mobilisation du secteur privé en Ukraine.",
   "gate_tech": "Accompagnement des start-up et des entreprises technologiques à l’international.",
   "partners_label": "Nos partenaires",
   "gate_dev": "Assistance technique dans les pays en développement et mobilisation du secteur privé en Ukraine.",
@@ -79,13 +79,13 @@
   "legal_data_title": "Données personnelles",
   "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
   "mk1_h": "France et Europe",
-  "mk1_p": "Nous aidons les entreprises technologiques à accéder aux marchés français et européens, et à approcher industriels, investisseurs et institutions publiques.",
+  "mk1_p": "Accès aux marchés français et européens, dont la Pologne : industriels, investisseurs et institutions publiques.",
   "mk2_h": "Ukraine",
-  "mk2_p": "Nous accompagnons les entreprises technologiques ukrainiennes à l’international, et les entreprises étrangères qui souhaitent intervenir en Ukraine.",
+  "mk2_p": "Développement international des entreprises technologiques ukrainiennes et entrée sur le marché des entreprises étrangères.",
   "mk3_h": "États-Unis et Amérique du Nord",
-  "mk3_p": "Nous aidons les entreprises à préparer leur entrée aux États-Unis et, plus largement, en Amérique du Nord : segments prioritaires, approche commerciale et partenaires potentiels.",
+  "mk3_p": "Préparation de l’entrée sur le marché : segments prioritaires, approche commerciale et partenaires potentiels.",
   "mk_t": "Nos marchés",
-  "mk_l": "Depuis Paris, nous accompagnons les entreprises sur trois grands marchés. Notre intervention est définie au cas par cas, avec des partenaires locaux si nécessaire."
+  "mk_l": "Depuis Paris, avec des partenaires locaux si nécessaire."
  },
  "development-consulting": {
   "_title": "ISKRA Partners Development Consulting | Assistance technique",
@@ -180,7 +180,7 @@
   "how5_h3": "Des moyens adaptés à chaque mission",
   "how5_p": "Nous définissons avec vous le périmètre, les livrables et les moyens de chaque mission. Les associés y participent directement : ils restent vos interlocuteurs et suivent les travaux.",
   "valentin_role": "Fondateur et Président | Stratégie et partenariats",
-  "valentin_bio": "Valentin est spécialisé dans le développement international des entreprises et la mobilisation de financements publics et privés. Il a dirigé à New York les activités de Bpifrance, la banque publique d’investissement française, en Amérique du Nord, où il accompagnait les entreprises françaises dans leur accès au marché, leurs partenariats et le financement de leurs exportations. Auparavant, il a passé près de quatre ans au ministère de l’Économie, où il a piloté un programme national destiné aux PME à forte croissance. Il est diplômé de Sciences Po Paris.",
+  "valentin_bio": "Valentin est spécialisé dans le développement international des entreprises et la recherche d’investisseurs. Après avoir travaillé au ministère de l’Économie, il a représenté Bpifrance, la banque publique d’investissement française, en Amérique du Nord, où il conseillait les entreprises sur leur développement et le financement de leurs exportations.",
   "lyubov_role": "Associée | Affaires juridiques et réglementaires",
   "lyubov_bio": "Lyubov est spécialisée en analyse réglementaire et en conformité internationale, après des expériences de conseil aux entreprises chez LOXAM et Deloitte. Elle dirige aussi le département d’analyse de la Media Initiative for Human Rights (MIHR), où elle pilote des recherches pluridisciplinaires et des contributions juridiques destinées aux institutions internationales."
  },
