@@ -269,7 +269,7 @@ footer p a { font-size: 0.88rem !important; letter-spacing: 0 !important; }
 }
 @media (prefers-reduced-motion: reduce) { .hero.is-cover .cover-star, .cover-star-shape { animation: none !important; } }
 /* cadrages */
-.ev-photos img[src*="adopt-ai-panel"] { object-position: 100% 50%; }
+.ev-photos img[src*="adopt-ai-gide"] { object-position: 52% 50%; }
 .ev-photos img[src*="edw-women"] { object-position: 0 50%; }
 @media (max-width: 900px) {
   .ev-grid .ev-row.is-feature { display: block; }
@@ -277,3 +277,12 @@ footer p a { font-size: 0.88rem !important; letter-spacing: 0 !important; }
   .hero.is-cover { min-height: 660px; }
   .hero.is-cover .cover-star { width: 340px; right: -110px; top: 190px; }
 }
+
+/* Adopt AI : ce qui a ete organise, en trois volets */
+.ev-row.is-feature > div:last-child:has(.ev-points) { grid-column: 1 / -1; }
+.ev-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2rem; margin-top: 1.5rem; }
+.ev-points > div { border-top: 2px solid var(--cream); padding-top: 0.9rem; }
+.ev-points h4 { font-size: 1.1rem; font-weight: 800; line-height: 1.3; color: var(--cream); }
+.ev-row .ev-points p { margin-top: 0.4rem; }
+@media (max-width: 900px) { .ev-points { grid-template-columns: minmax(0, 1fr); } }
+.ev-photos img[src*="adopt-ai-delegation"] { object-position: 50% 0; }
