@@ -1,6 +1,9 @@
 // Carrousels : defilement natif au doigt, plus des fleches et des points.
 document.querySelectorAll('[data-slider]').forEach(function (root) {
-  const track = root.querySelector('.slider-track');
+  // Accueil : la barre est sous les cartes. Pages des practices : un evenement
+  // a la fois, la barre se place a cote du titre et la hauteur suit le contenu.
+  const solo = root.classList.contains('slider-track');
+  const track = solo ? root : root.querySelector('.slider-track');
   const bar = document.createElement('div');
   bar.className = 'slider-bar';
   const dots = document.createElement('div');
@@ -15,7 +18,8 @@ document.querySelectorAll('[data-slider]').forEach(function (root) {
   }
   const prev = button('Previous', '\u2190', -1), next = button('Next', '\u2192', 1);
   bar.append(dots, prev, next);
-  root.append(bar);
+  if (solo) root.closest('section').querySelector('.section-header').append(bar);
+  else root.append(bar);
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   let pages = 0;
   function step() {
@@ -31,6 +35,7 @@ document.querySelectorAll('[data-slider]').forEach(function (root) {
   function paint() {
     const p = page();
     Array.from(dots.children).forEach(function (d, i) { d.classList.toggle('active', i === p); });
+    if (solo) track.style.height = track.children[Math.max(0, p)].offsetHeight + 'px';
     prev.disabled = p <= 0; next.disabled = p >= pages - 1;
   }
   function layout() {
@@ -44,5 +49,9 @@ document.querySelectorAll('[data-slider]').forEach(function (root) {
   track.addEventListener('scroll', function () { requestAnimationFrame(paint); }, { passive: true });
   window.addEventListener('resize', layout);
   window.addEventListener('load', layout);
+  if (solo && window.ResizeObserver) {
+    const ro = new ResizeObserver(paint);
+    Array.from(track.children).forEach(function (c) { ro.observe(c); });
+  }
   layout();
 });
