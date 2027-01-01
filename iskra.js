@@ -63,8 +63,8 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   });
 
   // Les logos et la seconde photo ne s'affichent qu'a la demande.
-  const MORE = FR ? 'Voir plus' : 'See more';
-  const LESS = FR ? 'Voir moins' : 'See less';
+  const MORE = FR ? 'Plus d\u2019infos' : 'More information';
+  const LESS = FR ? 'R\u00e9duire' : 'Show less';
   rows.forEach(function (row) {
     const side = row.querySelector('.ev-side');
     if (!side) return;
