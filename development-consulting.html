@@ -1502,7 +1502,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=20">
+<link rel="stylesheet" href="iskra.css?v=21">
 </head>
 <body>
 
@@ -1548,6 +1548,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
     <h1 class="page-title">ISKRA Partners Development Consulting</h1>
     <p class="page-lede" data-i18n="dev_lede">ISKRA Partners Development Consulting provides sector advisory and delivers technical assistance projects in developing countries, working with public institutions, development partners and programme implementers. Our expertise includes energy-sector reform, legal and regulatory frameworks, institutional capacity building and industrial decarbonisation.</p>
     <p class="about-p" data-i18n="dev_p2">The practice also supports private-sector engagement for the reconstruction of Ukraine’s energy and water sectors.</p>
+    <div class="clients">
+      <h2 data-i18n="cl_t">Our clients</h2>
+      <ul>
+        <li><span class="picto is-companies" aria-hidden="true"></span><span data-i18n="cl_companies">Industrial companies</span></li>
+        <li><span class="picto is-institutions" aria-hidden="true"></span><span data-i18n="cl_institutions">Development institutions</span></li>
+        <li><span class="picto is-implementers" aria-hidden="true"></span><span data-i18n="cl_implementers">Programme implementers</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1557,9 +1565,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   </div>
   <div class="band">
     <div class="fields">
-      <div class="field" id="technical-assistance">
+      <div class="field" id="technical-assistance" data-parts>
+      <div class="part-head" data-head>
+      <span class="part-eyebrow" data-i18n="lbl_what">What we do</span>
       <h2 class="sub-title fade-in" data-i18n="lbl_ta">Technical assistance</h2>
       <p class="lede fade-in" data-i18n="ta_lede">Expertise for development programmes in emerging countries, across four domains.</p>
+      </div>
       <div class="after-lede svc-grid stack" data-stack>
         <div class="svc">
           <div class="svc-head"><span class="svc-num">1.</span>
@@ -1606,9 +1617,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
         </div>
       </div>
       </div>
-      <div class="field" id="reconstruction">
+      <div class="field" id="reconstruction" data-parts>
+      <div class="part-head" data-head>
+      <span class="part-eyebrow" data-i18n="lbl_what">What we do</span>
       <h2 class="sub-title fade-in" data-i18n="lbl_recon">Ukraine reconstruction</h2>
       <p class="lede fade-in" data-i18n="recon_lede">We prepare projects in the energy and water sectors with Ukrainian beneficiaries, international companies and specialist partners. Each project moves through four stages.</p>
+      </div>
       <div class="after-lede svc-grid steps" data-steps>
         <div class="svc">
           <div class="svc-head"><span class="svc-num">1.</span>
@@ -1691,7 +1705,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 </main>
 
 <footer>
+  <a class="foot-mail" href="mailto:contact@iskra-partners.com">contact@iskra-partners.com</a>
   <p data-i18n="footer">© ISKRA Partners 2027. All rights reserved.</p>
+  <div class="socials"><a href="https://www.linkedin.com/company/iskra-partners/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.8h3.7V21H3.6zM5.45 3a2.15 2.15 0 1 1 0 4.3 2.15 2.15 0 0 1 0-4.3zM9.7 8.8h3.5v1.7h.05c.5-.9 1.7-2 3.55-2 3.8 0 4.5 2.4 4.5 5.6V21h-3.7v-6.1c0-1.45-.03-3.3-2.05-3.3s-2.35 1.55-2.35 3.2V21H9.7z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/iskra_partners/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.25" fill="currentColor" stroke="none"/></svg></a></div>
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
@@ -1817,6 +1833,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=20"></script>
+<script src="iskra.js?v=21"></script>
 </body>
 </html>
