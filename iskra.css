@@ -861,3 +861,7 @@ p, li, .practice-line { text-wrap: pretty; }
 }
 @keyframes fiche { from { opacity: 0; transform: translateX(var(--from, 40px)); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .has-board > .is-picked { animation: none; } }
+
+/* Noms (hackathons) dans les memes cases que les logos */
+.ev-names span { flex-basis: 46%; height: auto; min-height: 76px; padding: 0.9rem 1rem; text-align: center; font-size: 1.05rem; font-weight: 700; line-height: 1.25; color: #fff; text-wrap: balance; }
+.ev-logos.ev-names > div { align-items: stretch; }
