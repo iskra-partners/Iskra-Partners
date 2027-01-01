@@ -62,6 +62,28 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
     return b;
   });
 
+  // Les logos et la seconde photo ne s'affichent qu'a la demande.
+  const MORE = {
+    'adopt-ai': FR ? 'Voir la d\u00e9l\u00e9gation et les partenaires' : 'See the delegation and partners',
+    'financing-webinar': FR ? 'Voir les intervenants' : 'See the speakers'
+  };
+  const LESS = FR ? 'R\u00e9duire' : 'Show less';
+  rows.forEach(function (row) {
+    const side = row.querySelector('.ev-side');
+    if (!side) return;
+    const label = MORE[row.id] || (FR ? 'Voir les partenaires' : 'See the partners');
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ev-more'; b.textContent = label;
+    side.id = row.id + '-details';
+    b.setAttribute('aria-controls', side.id);
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function () {
+      const open = row.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', open); b.textContent = open ? LESS : label;
+    });
+    row.querySelector('.ev-text').append(b);
+  });
+
   const nav = document.createElement('div');
   nav.className = 'stage-nav';
   const count = document.createElement('span');
@@ -136,16 +158,29 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   if (!stacks.length && !steps.length) return;
   const bar = document.getElementById('mainNav');
 
-  // les cartes gardent leur hauteur naturelle : plus d'empilement
-  function measure() { paint(); }
+  // Les cartes glissent l'une sur l'autre en gardant la hauteur de leur texte.
+  let stick = 0;
+  function measure() {
+    stick = bar.offsetHeight + 14;
+    stacks.forEach(function (st) {
+      const cards = Array.from(st.children);
+      const fits = !calm && cards.every(function (c) { return c.offsetHeight + stick < window.innerHeight; });
+      st.classList.toggle('is-stacked', fits);
+      cards.forEach(function (c) { c.style.top = stick + 'px'; if (!fits) { c.style.clipPath = ''; c.style.visibility = ''; } });
+    });
+    paint();
+  }
   function paint() {
     stacks.forEach(function (st) {
       const cards = Array.from(st.children), on = st.classList.contains('is-stacked');
+      if (!on) return;
+      // la carte du dessous s'arrete la ou commence la suivante, meme si elle est plus haute
       cards.forEach(function (c, i) {
         const next = cards[i + 1];
-        let p = 0;
-        if (on && next) p = Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight));
-        c.style.setProperty('--under', p.toFixed(3));
+        if (!next) return;
+        const show = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
+        c.style.clipPath = show < c.offsetHeight ? 'inset(0 0 ' + Math.max(0, c.offsetHeight - show) + 'px 0)' : '';
+        c.style.visibility = next.getBoundingClientRect().top <= stick + 1 ? 'hidden' : '';
       });
     });
     const line = window.innerHeight * 0.62;
