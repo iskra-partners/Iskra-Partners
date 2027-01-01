@@ -15,15 +15,16 @@
   "legal_pub_title": "Éditeur",
   "legal_host_title": "Hébergement",
   "legal_ip_title": "Propriété intellectuelle",
-  "legal_ip_p": "L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",
+  "legal_ip_p": "Les textes, la charte graphique et le logo d’ISKRA Partners sont protégés et ne peuvent être reproduits sans autorisation préalable. Les marques, logos et photographies de tiers restent la propriété de leurs titulaires respectifs et sont présentés à titre d’information.",
   "legal_data_title": "Données personnelles",
-  "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+  "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
   "hero_p": "ISKRA Partners est un cabinet de conseil basé à Paris, spécialisé dans les secteurs stratégiques. Il accompagne le développement international des entreprises, des projets d’assistance technique dans les pays en développement et la mobilisation du secteur privé en Ukraine.",
   "gate_tech": "Accompagnement des start-up et des entreprises technologiques à l’international.",
   "partners_label": "Nos partenaires",
   "gate_dev": "Assistance technique dans les pays en développement et mobilisation du secteur privé en Ukraine.",
   "gate_cta": "Découvrir notre expertise",
-  "hero_cta": "Nos expertises"
+  "hero_cta": "Nos expertises",
+  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
  },
  "tech": {
   "_title": "ISKRA Partners Tech | Développement international des entreprises tech",
@@ -75,12 +76,13 @@
   "legal_pub_title": "Éditeur",
   "legal_host_title": "Hébergement",
   "legal_ip_title": "Propriété intellectuelle",
-  "legal_ip_p": "L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",
+  "legal_ip_p": "Les textes, la charte graphique et le logo d’ISKRA Partners sont protégés et ne peuvent être reproduits sans autorisation préalable. Les marques, logos et photographies de tiers restent la propriété de leurs titulaires respectifs et sont présentés à titre d’information.",
   "legal_data_title": "Données personnelles",
-  "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+  "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
   "mk_t": "Nos marchés",
   "mk_a": "L’Ukraine est notre marché de spécialité : nous y accompagnons des entreprises internationales, et nous aidons les entreprises ukrainiennes à se développer à l’étranger.",
-  "mk_b": "Nous intervenons aussi plus largement en Europe, notamment en France et en Pologne, ainsi qu’aux États-Unis et au Canada."
+  "mk_b": "Nous intervenons aussi plus largement en Europe, notamment en France et en Pologne, ainsi qu’aux États-Unis et au Canada.",
+  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
  },
  "development-consulting": {
   "_title": "ISKRA Partners Development Consulting | Assistance technique",
@@ -141,9 +143,10 @@
   "legal_pub_title": "Éditeur",
   "legal_host_title": "Hébergement",
   "legal_ip_title": "Propriété intellectuelle",
-  "legal_ip_p": "L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",
+  "legal_ip_p": "Les textes, la charte graphique et le logo d’ISKRA Partners sont protégés et ne peuvent être reproduits sans autorisation préalable. Les marques, logos et photographies de tiers restent la propriété de leurs titulaires respectifs et sont présentés à titre d’information.",
   "legal_data_title": "Données personnelles",
-  "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers."
+  "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
+  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
  },
  "about": {
   "_title": "À propos d’ISKRA Partners | Équipe et approche",
@@ -159,9 +162,9 @@
   "legal_pub_title": "Éditeur",
   "legal_host_title": "Hébergement",
   "legal_ip_title": "Propriété intellectuelle",
-  "legal_ip_p": "L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",
+  "legal_ip_p": "Les textes, la charte graphique et le logo d’ISKRA Partners sont protégés et ne peuvent être reproduits sans autorisation préalable. Les marques, logos et photographies de tiers restent la propriété de leurs titulaires respectifs et sont présentés à titre d’information.",
   "legal_data_title": "Données personnelles",
-  "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+  "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
   "about_p2": "Nous travaillons dans des secteurs où les politiques publiques, les priorités industrielles et la réglementation déterminent l’accès aux marchés et la conduite des projets. Nous réunissons la connaissance des institutions publiques, la compréhension des enjeux commerciaux, l’expertise réglementaire et la capacité de mise en œuvre opérationnelle.",
   "how_label": "Comment nous accompagnons nos clients",
   "how1_h3": "Un conseil adapté à votre activité",
@@ -177,7 +180,8 @@
   "valentin_role": "Fondateur et Président | Stratégie et partenariats",
   "valentin_bio": "Valentin est spécialisé dans le développement international des entreprises et la recherche d’investisseurs. Après avoir travaillé au ministère de l’Économie, il a représenté Bpifrance, la banque publique d’investissement française, en Amérique du Nord, où il conseillait les entreprises sur leur développement et le financement de leurs exportations.",
   "lyubov_role": "Associée | Affaires juridiques et réglementaires",
-  "lyubov_bio": "Lyubov est spécialisée en analyse réglementaire et en conformité internationale, après des expériences de conseil aux entreprises chez LOXAM et Deloitte. Elle dirige aussi le département d’analyse de la Media Initiative for Human Rights (MIHR), où elle pilote des recherches pluridisciplinaires et des contributions juridiques destinées aux institutions internationales."
+  "lyubov_bio": "Lyubov est spécialisée en analyse réglementaire et en conformité internationale, après des expériences de conseil aux entreprises chez LOXAM et Deloitte. Elle dirige aussi le département d’analyse de la Media Initiative for Human Rights (MIHR), où elle pilote des recherches pluridisciplinaires et des contributions juridiques destinées aux institutions internationales.",
+  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
  },
  "partners": {
   "_title": "Partenaires | ISKRA Partners",
@@ -224,11 +228,12 @@
   "legal_pub_title": "Éditeur",
   "legal_host_title": "Hébergement",
   "legal_ip_title": "Propriété intellectuelle",
-  "legal_ip_p": "L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",
+  "legal_ip_p": "Les textes, la charte graphique et le logo d’ISKRA Partners sont protégés et ne peuvent être reproduits sans autorisation préalable. Les marques, logos et photographies de tiers restent la propriété de leurs titulaires respectifs et sont présentés à titre d’information.",
   "legal_data_title": "Données personnelles",
-  "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+  "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
   "partners_label": "Nos partenaires",
-  "legal_intro": "Nous coordonnons l’expertise juridique de nos partenaires avec les enjeux commerciaux et sectoriels de chaque mission."
+  "legal_intro": "Nous coordonnons l’expertise juridique de nos partenaires avec les enjeux commerciaux et sectoriels de chaque mission.",
+  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
  },
  "contact": {
   "_title": "Contacter ISKRA Partners | Cabinet de conseil à Paris",
@@ -246,10 +251,11 @@
   "legal_pub_title": "Éditeur",
   "legal_host_title": "Hébergement",
   "legal_ip_title": "Propriété intellectuelle",
-  "legal_ip_p": "L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",
+  "legal_ip_p": "Les textes, la charte graphique et le logo d’ISKRA Partners sont protégés et ne peuvent être reproduits sans autorisation préalable. Les marques, logos et photographies de tiers restent la propriété de leurs titulaires respectifs et sont présentés à titre d’information.",
   "legal_data_title": "Données personnelles",
-  "legal_data_p": "Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi. Les échanges par e-mail sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+  "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
   "contact_inv": "Entreprises technologiques, groupes internationaux, institutions publiques et partenaires de consortium : parlez-nous de votre projet et convenons d’un premier échange.",
-  "contact_rdv": "Demander un rendez-vous"
+  "contact_rdv": "Demander un rendez-vous",
+  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
  }
 }
