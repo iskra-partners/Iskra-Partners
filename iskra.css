@@ -697,7 +697,7 @@ footer p a:hover { color: #fff !important; }
 .p-card .p-rep { margin: auto 0 0 !important; padding: 1.3rem 1.7rem; background: #021f59; border: 0; gap: 1.1rem; align-self: stretch !important; }
 .p-rep p, .p-rep p strong { color: #fff; font-size: 0.97rem; line-height: 1.4; }
 .p-rep img { width: 76px; height: 76px; }
-.rail-index, .rail-dots { display: none; }
+.rail-index { display: none; }
 
 @media (max-width: 1150px) and (min-width: 901px) {
   .p-grid.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -719,9 +719,6 @@ footer p a:hover { color: #fff !important; }
   .ev-logos img, .ev-logos.is-big img { max-height: 56px; }
   /* partenaires : tous les logos d'un coup d'oeil, les fiches se glissent dessous */
   #partners .block-caption.is-second { margin-top: 3.2rem; }
-  .p-grid.is-two, .p-grid.is-three { display: flex; grid-template-rows: none; gap: 10px; margin: 0 -1.5rem; padding: 0 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 1.5rem; scrollbar-width: none; }
-  .p-grid::-webkit-scrollbar { display: none; }
-  .p-grid.is-two .p-card, .p-tile { display: flex; flex: 0 0 88%; scroll-snap-align: start; }
   .p-card > :not(.p-logo), .p-tile > :not(.p-logo) { margin-left: 1.3rem; margin-right: 1.3rem; }
   .p-logo { height: 120px; margin-bottom: 1.3rem; }
   .p-tile .p-logo.is-small { height: 110px; margin-bottom: 1.3rem; }
@@ -731,9 +728,6 @@ footer p a:hover { color: #fff !important; }
   .rail-index button { height: 62px; padding: 0 7px; border: 1px solid #e1e6f0; background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: box-shadow 0.25s var(--ease); }
   .rail-index img { max-width: 100%; max-height: 38px; display: block; }
   .rail-index .is-on { box-shadow: inset 0 0 0 2px #021f59; }
-  .rail-dots { display: flex; gap: 8px; margin-top: 16px; }
-  .rail-dots button { width: 44px; height: 24px; padding: 0; border: 0; background: linear-gradient(#c9d2e6, #c9d2e6) center / 100% 4px no-repeat; cursor: pointer; }
-  .rail-dots .is-on { background-image: linear-gradient(#021f59, #021f59); }
 }
 
 /* Contact : l'etoile seule, le logo est deja dans le bandeau */
@@ -808,7 +802,6 @@ main > section > .band, main > section > .section-header, main > section > .team
 .p-grid.is-two .p-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-content: stretch; }
 .p-grid.is-two .p-card .p-rep { margin: 0 !important; align-items: flex-start; align-self: stretch !important; }
 @media (max-width: 900px) {
-  .p-grid.is-two { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 88%; grid-template-rows: auto auto auto 1fr auto; row-gap: 0; }
   .p-grid.is-two .p-card { display: grid; grid-row: span 5; }
 }
 
@@ -851,3 +844,20 @@ p, li, .practice-line { text-wrap: pretty; }
   .home-practices .practice-line { margin-bottom: 1.5rem; }
 }
 @media (min-width: 901px) { .home-practices .practice-name { text-wrap: wrap; } }
+
+/* ---------- Partenaires sur telephone : un carrousel, une fiche entiere a la fois ---------- */
+.picker-head .stage-nav { display: none; }
+@media (max-width: 900px) {
+  .picker-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }
+  .picker-head + .picker-head, .p-grid + .picker-head { margin-top: 3.2rem; }
+  #partners .picker-head .block-caption, #partners .picker-head .block-caption.is-second { margin: 0; font-size: clamp(1.7rem, 7.4vw, 2.2rem); }
+  .picker-head .stage-nav { display: flex; flex: none; gap: 0.45rem; }
+  .picker-head .stage-count { color: #566788; margin-right: 0.3rem; white-space: nowrap; }
+  .picker-head .stage-nav button { color: #021f59; border-color: #7f91b0; }
+  .picker-head .stage-nav button:active { background: #021f59; color: #fff; }
+  .p-grid.is-two, .p-grid.is-three { display: block; overflow: clip; touch-action: pan-y; }
+  .has-board > * { display: none !important; }
+  .has-board > .is-picked { display: flex !important; flex-direction: column; animation: fiche 0.4s var(--ease) both; }
+}
+@keyframes fiche { from { opacity: 0; transform: translateX(var(--from, 40px)); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .has-board > .is-picked { animation: none; } }
