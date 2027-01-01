@@ -1115,3 +1115,24 @@ footer > p:last-child { text-align: right; }
 @media (max-width: 900px) { .foot-contact { align-items: center; } }
 /* Lab2Market : photo entiere, pour voir aussi les deux presentatrices */
 @media (max-width: 900px) { .stage-panel.is-wide img[src*="lab2market"], .stage-panel.is-wide.is-active img[src*="lab2market"] { aspect-ratio: 1500 / 701; } }
+/* Pied de page : ISKRA Partners 2027 d'abord, puis adresse et mail */
+footer > p[data-i18n="footer"] { order: 0; }
+footer .foot-contact { order: 1; }
+footer .socials { order: 2; }
+footer > p:last-child { order: 3; }
+@media (min-width: 901px) { footer > p:last-child { align-self: end; } }
+/* Evenements : un bandeau, la date d'un cote, le lieu de l'autre */
+.stage-date { display: flex; width: fit-content; max-width: 100%; margin: 0 0 0.9rem; font-size: 0.95rem; line-height: 1.25; }
+.stage-date i { display: none; }
+.stage-date, .stage-date span { font-weight: 600; }
+.stage-date span, .stage-date.is-solo { padding: 0.5rem 0.85rem; }
+.stage-date span:first-child, .stage-date.is-solo { background: #edeff3; color: #021f59; font-weight: 700; }
+.stage-date span + span { background: #021f59; color: #fff; }
+@media (max-width: 900px) {
+  .stage-date { width: auto; max-width: none; margin: -1.1rem -1.25rem 1rem; font-size: 0.86rem; background: #021f59; }
+  .stage-date span, .stage-date.is-solo { padding: 0.6rem 0.8rem; }
+  .stage-date span:first-child { padding-left: 1.25rem; flex: none; } .stage-date span + span { flex: 1; }
+  .stage-date.is-solo { width: fit-content; padding-left: 1.25rem; background: #edeff3; }
+}
+@media (max-width: 359px) { .stage-date { font-size: 0.78rem; } .stage-date span, .stage-date span:first-child { padding-left: 0.7rem; padding-right: 0.6rem; } }
+.stage-count { white-space: nowrap; }
