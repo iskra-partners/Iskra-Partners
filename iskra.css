@@ -286,3 +286,59 @@ footer p a { font-size: 0.88rem !important; letter-spacing: 0 !important; }
 .ev-row .ev-points p { margin-top: 0.4rem; }
 @media (max-width: 900px) { .ev-points { grid-template-columns: minmax(0, 1fr); } }
 .ev-photos img[src*="adopt-ai-delegation"] { object-position: 50% 0; }
+
+/* ==========================================================================
+   Separations entre evenements, et version mobile revue
+   ========================================================================== */
+.ev-grid .ev-row { border-top: 1px solid var(--cream-faint); padding-top: 2rem; }
+.ev-grid .ev-row:first-child { border-top: 0; padding-top: 0; }
+@media (min-width: 901px) { .ev-grid.is-three .ev-row { border-top: 0; padding-top: 0; } }
+
+@media (max-width: 900px) {
+  nav, nav.scrolled { padding: 0.7rem 1.5rem; }
+  .logo img { height: 46px; }
+  /* couverture : le titre d'abord, l'etoile en bas a droite */
+  .hero.is-cover { min-height: 0; justify-content: flex-start; padding: 7.6rem 1.5rem 6.4rem; }
+  .hero.is-cover h1 { font-size: clamp(2.3rem, 10.6vw, 3rem); margin-bottom: 1.1rem; }
+  .hero.is-cover p:not(.home-place) { font-size: 1.08rem; }
+  .hero.is-cover .home-place { margin-top: 1.9rem; }
+  .hero.is-cover .cover-star { width: 290px; top: auto; bottom: -95px; right: -105px; transform: none; animation-name: star-in-m; }
+  /* en-tetes des pages : meme depart partout */
+  .page-head, .page-head.is-practice, .page-head.is-filled:not(.is-contact) { padding-top: 6.6rem; padding-bottom: 2.4rem; }
+  .page-head .crumb { margin-bottom: 1rem; }
+  .page-head.is-contact { padding-top: 7.5rem; }
+  main section:not(.hero):not(.page-head) { padding-left: 1.5rem; padding-right: 1.5rem; }
+  #about { padding-top: 1.5rem; }
+  #team, #how, #events, #services, #what-we-do, #partners { padding-top: 2.6rem; padding-bottom: 2.6rem; }
+  /* evenements : un filet net entre chacun, les photos d'un meme evenement se glissent */
+  .ev-grid, .ev-grid.is-three { gap: 2.4rem; }
+  .ev-grid .ev-row, .ev-grid .ev-row:not(:first-child) { padding-top: 0; }
+  .ev-grid .ev-row:not(:first-child) { border-top: 2px solid var(--cream); padding-top: 2.4rem; }
+  .ev-row.is-feature .ev-photos, .ev-row.is-feature.is-flipped .ev-photos {
+    display: flex; gap: 0.6rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin-right: -1.5rem; padding-right: 1.5rem; scrollbar-width: none;
+  }
+  .ev-photos::-webkit-scrollbar { display: none; }
+  .ev-row.is-feature .ev-photos .ev-media { flex: 0 0 89%; scroll-snap-align: start; }
+  .ev-points > div { border-top: 1px solid var(--cream-faint); }
+  .news-grid { gap: 2rem; }
+  .news-card + .news-card { border-top: 2px solid var(--cream); padding-top: 2rem; }
+  /* equipe : photo et nom cote a cote, bio sur toute la largeur */
+  #team .team-grid { gap: 2.2rem; }
+  #team .team-card, #team .team-card.reverse { grid-template-columns: 104px minmax(0, 1fr); gap: 0 1.1rem; align-items: start; }
+  #team .team-card-content { display: contents; }
+  #team .team-card img { width: 104px; height: 130px; grid-column: 1; grid-row: 1 / span 2; }
+  #team .team-card h3 { grid-column: 2; grid-row: 1; align-self: end; font-size: 1.4rem; margin-bottom: 0.25rem; }
+  #team .team-card .role { grid-column: 2; grid-row: 2; margin: 0; }
+  #team .team-card p:not(.role) { grid-column: 1 / -1; grid-row: 3; margin-top: 1.1rem; font-size: 1rem; }
+  #team .team-card + .team-card { border-top: 1px solid rgba(201,210,230,0.35); padding-top: 2.2rem; }
+  .practice-split.is-about { gap: 0.9rem; }
+  .practice { min-height: 0; padding: 1.6rem 1.5rem; }
+  .practice-name { margin-top: 0.3rem; }
+  .svc h3 { hyphens: manual; }
+  footer { padding: 1.8rem 1.5rem 2.2rem; }
+}
+@keyframes star-in-m { from { opacity: 0; transform: scale(0.82) rotate(-14deg); } to { opacity: 1; transform: none; } }
+.practice-split.is-about { background: none; }
+.ev-grid .ev-row { border-top-color: #7f91b0; }
+@media (max-width: 900px) { .ev-grid .ev-row:not(:first-child) { border-top-color: var(--cream); } }
