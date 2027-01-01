@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ukrainian AI for Defence Delegation — Adopt AI 2026 | ISKRA Partners</title>
-<meta name="description" content="A delegation of selected Ukrainian companies developing AI-enabled defence and dual-use systems, at Adopt AI 2026 — Grand Palais, Paris, 3–4 December. Access to European industrial groups, investors and the summit's AI for Defense track. Coordinated by ISKRA Partners with Kharkiv IT Cluster.">
-<meta property="og:title" content="Ukrainian AI for Defence Delegation — Adopt AI 2026">
-<meta property="og:description" content="Apply to join the Ukrainian delegation at Adopt AI 2026. AI-enabled defence and dual-use systems, two days at the Grand Palais with European industrial groups, investors and decision-makers. Applications reviewed individually.">
+<title>Ukrainian AI for Defence Delegation, Adopt AI 2026 | ISKRA Partners</title>
+<meta name="description" content="Ukrainian companies developing AI-enabled defence and dual-use systems at Adopt AI 2026, Grand Palais, Paris, 3 and 4 December 2026. Delegation coordinated by ISKRA Partners with Kharkiv IT Cluster.">
+<meta property="og:title" content="Ukrainian AI for Defence Delegation, Adopt AI 2026">
+<meta property="og:description" content="Ukrainian companies developing AI-enabled defence and dual-use systems, two days at the Grand Palais with European industrial groups, investors and decision-makers.">
 <meta property="og:image" content="https://iskra-partners.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://iskra-partners.com/adopt-ai-2026.html">
+<link rel="canonical" href="https://iskra-partners.com/adopt-ai-2026.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -36,7 +37,7 @@
   --navy-light: #eceff4;
   --cream: #01133a;
   --cream-dim: rgba(1,19,58,0.76);
-  --cream-soft: rgba(1,19,58,0.62);
+  --cream-soft: rgba(1,19,58,0.72);
   --cream-faint: rgba(1,19,58,0.16);
   --cream-whisper: rgba(1,19,58,0.07);
   --gold: #8a6734;
@@ -750,6 +751,13 @@ footer a:hover { color: var(--cream); }
    feuille : une regle .mobile-menu a de meme specificite, declaree plus bas,
    l'emportait sinon. */
 .mobile-menu a { font-size: 1.2rem; text-align: center; line-height: 1.3; max-width: 100%; }
+
+/* Accessibilite : focus clavier visible, mouvement reduit respecte */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
@@ -769,7 +777,7 @@ footer a:hover { color: var(--cream); }
     <li><a href="contact.html">Contact</a></li>
   </ul>
   <div class="nav-actions">
-    <a class="nav-cta" href="#register"><span class="cta-long">Apply to join</span><span class="cta-short">Apply</span></a>
+    <a class="nav-cta" href="contact.html"><span class="cta-long">Get in touch</span><span class="cta-short">Contact</span></a>
     <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
@@ -778,16 +786,13 @@ footer a:hover { color: var(--cream); }
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#summit" onclick="toggleMenu()">The summit</a>
-  <a href="#pass" onclick="toggleMenu()">What's included</a>
-  <a href="#beyond" onclick="toggleMenu()">Beyond the summit</a>
-  <a href="#register" onclick="toggleMenu()">Apply</a>
+  <a href="#next" onclick="toggleMenu()">What comes next</a>
   <a class="nav-practice is-tech" href="tech.html">ISKRA Partners Tech</a>
   <a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a>
   <a href="about.html">About</a>
   <a href="partners.html">Partners</a>
   <a href="contact.html">Contact</a>
   <a class="mm-back" href="index.html">&larr; ISKRA Partners</a>
-  <a class="nav-cta" href="#register" onclick="toggleMenu()">Apply to join the delegation</a>
 </div>
 
 <main>
@@ -803,18 +808,15 @@ footer a:hover { color: var(--cream); }
         <span class="sep" aria-hidden="true"></span>
         <span>Paris</span>
       </p>
-      <div class="hero-grid">
+      <div class="hero-grid" style="grid-template-columns:minmax(0,1fr)">
         <div class="hero-main">
           <h1>Ukrainian AI for Defence Delegation</h1>
-          <p class="lede">A delegation of selected Ukrainian companies developing AI-enabled defence and dual-use systems. Two days at the Grand Palais, inside Adopt AI, Europe's largest AI summit, organised by Artefact and running its own AI for Defense track, to meet the French and European ecosystem: industrial groups, investors and public decision-makers.</p>
+          <p class="lede">A delegation of selected Ukrainian companies developing AI-enabled defence and dual-use systems. They spent two days at the Grand Palais, inside Adopt AI, the AI summit organised by Artefact with its own AI for Defense track, to meet the French and European ecosystem: industrial groups, investors and public decision-makers.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#register">Apply to join the delegation</a>
-            <a class="btn btn-outline" href="#pass">What's included</a>
+            <a class="btn btn-primary" href="#next">Discuss a future delegation</a>
+            <a class="btn btn-outline" href="tech.html#events">See our other events</a>
           </div>
         </div>
-        <figure class="hero-poster fade-in">
-          <img src="adopt-poster.jpg" alt="Join the Ukrainian Delegation — Adopt AI International Summit, Grand Palais, Paris, 3 and 4 December 2026" width="900" height="1125">
-        </figure>
       </div>
       <div class="hero-credit">
         <span class="credit-logos">
@@ -838,7 +840,7 @@ footer a:hover { color: var(--cream); }
       <div class="summit-grid fade-in">
         <div>
           <h2>Adopt AI 2026</h2>
-          <p class="lede">Adopt AI is the official business continuation of the AI Action Summit, organised by Artefact at the Grand Palais. President Emmanuel Macron took the CEO Stage at the 2025 edition. Its AI for Defense track runs across both days, on autonomy and robotics, procurement and industrial scale-up, moving from prototype to deployment, and cognitive warfare.</p>
+          <p class="lede">Adopt AI is the official business continuation of the AI Action Summit, organised by Artefact at the Grand Palais. President Emmanuel Macron took the CEO Stage at the 2025 edition. Its AI for Defense track ran across both days, on autonomy and robotics, procurement and industrial scale-up, moving from prototype to deployment, and cognitive warfare.</p>
           <p style="margin-top:1.6rem"><a class="quiet-link" href="https://adoptai.artefact.com/" target="_blank" rel="noopener">adoptai.artefact.com &rarr;</a></p>
         </div>
         <dl class="facts">
@@ -860,121 +862,31 @@ footer a:hover { color: var(--cream); }
           </div>
         </dl>
       </div>
-      <p class="offer-note" style="margin-top:1.4rem">Figures for the 2026 edition, published by the organiser.</p>
-
-      <p class="block-caption fade-in">Why join</p>
-      <div class="reasons is-compact fade-in" style="margin-top:0">
-        <div class="reason">
-          <h3>Value for Ukrainian companies</h3>
-          <p>European industrial groups are actively investing in and partnering with companies developing defence technologies, dual-use solutions and applied AI. The summit brings potential customers, investors and strategic partners together in one place over two days.</p>
-        </div>
-        <div class="reason">
-          <h3>Who you meet</h3>
-          <p>European defence and aerospace groups and large industrials, French and European investors, and the startups exhibiting across both days.</p>
-        </div>
-        <div class="reason">
-          <h3>Who should attend</h3>
-          <p>Ukrainian startups and scale-ups developing defence, dual-use and applied AI technologies and seeking access to European customers, industrial partners, investors or strategic financing.</p>
-        </div>
-      </div>
+      <p class="offer-note" style="margin-top:1.4rem">Figures announced by the organiser for the 2026 edition.</p>
 
     </div>
   </section>
 
-  <!-- 5. Ce que couvre le pass, et ce qu'il ne couvre pas -->
-  <section id="pass">
+  <!-- L'evenement est passe : la page garde la trace et ouvre sur la suite -->
+  <section id="next">
     <div class="section-header fade-in">
-      <span class="section-label">What's included</span>
-    </div>
-    <div class="band">
-      <div class="pass fade-in">
-        <p class="pass-label">Delegation pass</p>
-        <div class="pass-grid">
-          <div>
-            <div class="plate">
-              <span class="amount-figure">Two days</span>
-              <span class="unit">3 &amp; 4 December 2026</span>
-            </div>
-          </div>
-          <div>
-            <h2>Full access to the summit</h2>
-            <p class="pass-dates">Grand Palais, Paris</p>
-            <ul class="includes">
-              <li>All conference stages, including AI for Defense</li>
-              <li>Exhibition zone</li>
-              <li>Demonstration areas</li>
-              <li>Networking spaces</li>
-              <li>An evening around the delegation in Paris (in preparation)</li>
-            </ul>
-            <a class="btn btn-navy" href="#register">Apply to join the delegation</a>
-            <p class="pass-note">Places are limited and applications are reviewed individually. The price per place is confirmed by email.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Au-dela du sommet : deux services, plus un side event en preparation -->
-  <section id="beyond">
-    <div class="section-header fade-in">
-      <span class="section-label">Beyond the summit &mdash; priced on request</span>
-    </div>
-    <div class="band">
-      <p class="lede fade-in" style="margin-bottom:2rem">The three below are not part of the pass. They are arranged separately, scoped per company and priced on request.</p>
-      <div class="aside-note fade-in">
-        <div>
-          <h3>Business Meetings &amp; Market Access</h3>
-          <span class="tag">Optional service</span>
-        </div>
-        <div>
-          <p>Tailored support to develop commercial opportunities in France and Europe: identification of the relevant European companies, clients and industrial partners, preparation and coordination of targeted B2B meetings, introductions to investors and institutions, and follow-up after the event. Commercial outcomes are not guaranteed.</p>
-        </div>
-      </div>
-
-      <div class="aside-note fade-in">
-        <div>
-          <h3>Learning Expedition</h3>
-          <span class="tag">With Artefact</span>
-        </div>
-        <div>
-          <p>A tailor-made half-day inside the summit, built around the delegation's priorities and delivered with Artefact: private presentations and pre-arranged meetings with exhibitors and experts, a guided exhibition tour, a dedicated masterclass and reserved seats at selected sessions. Corporate Lab workshops are a separate Artefact format, subject to their own terms.</p>
-        </div>
-      </div>
-
-      <div class="aside-note fade-in">
-        <div>
-          <h3>Ukrainian Roundtable</h3>
-          <span class="tag">Sponsors &amp; institutions</span>
-        </div>
-        <div>
-          <p>A 25-minute branded roundtable on an Adopt AI stage, recorded for the replays, with a lead sponsor and two to three co-sponsors. A sponsorship format for institutions and corporates, separate from the delegation pass.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Candidature + FAQ -->
-  <section id="register">
-    <div class="section-header fade-in">
-      <span class="section-label">Apply</span>
+      <span class="section-label">What comes next</span>
     </div>
     <div class="form-wrap">
-      <h2 class="fade-in">Apply to join the delegation</h2>
-      <p class="lede fade-in">About two minutes, no payment at this stage. We reply by email with availability, pricing and the practical information.</p>
-
+      <h2 class="fade-in">Plan your next step in Europe</h2>
+      <p class="lede fade-in">Applications for the 2026 delegation are closed. We continue to support technology companies with targeted B2B meetings, introductions to investors and institutions, and participation in trade shows and conferences.</p>
       <div class="apply-panel fade-in">
-        <a class="btn btn-primary" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=Tjotwvh6K0mwYm1nqbSSCk2fhoPH5i1LlR_rhHCehWJUMTJCWDlKTFBaRDI3SzU3RDhEWlQyUk0xUS4u" target="_blank" rel="noopener">Open the application form</a>
-        <p class="apply-ask">A question before you apply? Write to <a class="quiet-link" href="mailto:valentin@iskra-partners.com?subject=Ukrainian%20AI%20for%20Defence%20Delegation%20%E2%80%94%20Adopt%20AI%202026">valentin@iskra-partners.com</a></p>
+        <a class="btn btn-primary" href="mailto:valentin@iskra-partners.com?subject=Future%20delegations">Write to us</a>
+        <p class="apply-ask">Or see <a class="quiet-link" href="tech.html">what ISKRA Partners Tech does</a></p>
       </div>
     </div>
   </section>
 
 </main>
 
-<a class="sticky-cta" id="stickyCta" href="#register">Apply to join the delegation</a>
 
 <footer>
-  <p>&copy; ISKRA Partners 2026. All rights reserved.</p>
+  <p>&copy; ISKRA Partners 2027. All rights reserved.</p>
   <p>
     <a href="mailto:valentin@iskra-partners.com" style="font-size:0.72rem;letter-spacing:0.1em;">valentin@iskra-partners.com</a>
     &nbsp;·&nbsp;
@@ -987,10 +899,10 @@ footer a:hover { color: var(--cream); }
     <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);">Close</button>
     <h2 style="font-size:2.2rem;margin-bottom:2rem;">Legal notice</h2>
     <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;">Publisher</p><p>Valentin Jedraszyk — ISKRA Partners<br>25 rue de Ponthieu, 75008 Paris, France<br>SIREN 109542746<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a><br>+33 (0) 7 77 80 93 92</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;">Hosting</p><p>GitHub Pages — GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;">Intellectual property</p><p>Content on this site is the property of ISKRA Partners, with the exception of third-party material reproduced with permission — including the Adopt AI visual identity, which belongs to Artefact, and the photographs on this page. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;">Personal data</p><p>Applications are made through a form hosted on Microsoft Forms, which acts as our processor. The data you enter — company, contact name, professional email, company website, number of places and your primary AI application for defence — is collected by ISKRA Partners as controller, for the sole purpose of assessing your application to the Ukrainian AI for Defence Delegation at Adopt AI 2026 and contacting you about it. If you request business meetings or the Learning Expedition, the information needed to arrange them is shared with Artefact. The data is kept no longer than necessary for the 2026 edition. No tracking cookies are used. To access, correct or delete your data, or to object to its processing, write to <a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a>.</p></div>
+      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;">Publisher</p><p>ISKRA Partners SAS<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a><br>+33 (0) 7 77 80 93 92</p></div>
+      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;">Intellectual property</p><p>Content on this site is the property of ISKRA Partners, with the exception of third-party material reproduced with permission, including the Adopt AI visual identity, which belongs to Artefact, and the photographs on this page. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
+      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;">Personal data</p><p>Applications were made through a form hosted on Microsoft Forms, which acts as our processor. The data entered (company, contact name, professional email, company website, number of places and primary AI application for defence) was collected by ISKRA Partners as controller, for the sole purpose of assessing your application to the Ukrainian AI for Defence Delegation at Adopt AI 2026 and contacting you about it. If you request business meetings or the Learning Expedition, the information needed to arrange them is shared with Artefact. The data is kept no longer than necessary for the 2026 edition. No tracking cookies are used. To access, correct or delete your data, or to object to its processing, write to <a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a>.</p></div>
     </div>
   </div>
 </div>
@@ -1003,19 +915,6 @@ function toggleMenu() {
   h.classList.toggle('open');
   m.classList.toggle('open');
   h.setAttribute('aria-expanded', h.classList.contains('open') ? 'true' : 'false');
-}
-
-/* --- Mobile : le bouton de candidature suit le defilement des que le hero
-       est passe, et s'efface quand le formulaire arrive a l'ecran : deux
-       fois le meme bouton au meme endroit, ca fait doublon. --- */
-const sticky = document.getElementById('stickyCta');
-const heroSection = document.querySelector('.hero');
-const registerSection = document.getElementById('register');
-function updateSticky() {
-  if (!sticky || !heroSection || !registerSection) return;
-  const pastHero = heroSection.getBoundingClientRect().bottom <= 0;
-  const atForm = registerSection.getBoundingClientRect().top < window.innerHeight * 0.75;
-  sticky.classList.toggle('show', pastHero && !atForm);
 }
 
 /* --- Bandeau compact + jauge de defilement, comme sur le site principal --- */
@@ -1031,7 +930,6 @@ function onScroll() {
     nav.classList.toggle('scrolled', y > 60);
     const max = document.documentElement.scrollHeight - window.innerHeight;
     prog.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
-    updateSticky();
   });
 }
 window.addEventListener('scroll', onScroll, { passive: true });
@@ -1053,6 +951,12 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.fade-in').forEach(function (el) { el.classList.add('visible'); });
 }
 
+// Echap ferme les mentions legales et le menu mobile
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.getElementById('legal-modal').style.display = 'none';
+  if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
+});
 </script>
 </body>
 </html>

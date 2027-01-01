@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ISKRA Partners Tech | Technology market entry and international development</title>
 <meta name="description" content="ISKRA Partners Tech supports startups and technology companies entering international markets: market intelligence, market-entry strategy, business development and local establishment.">
-<meta property="og:title" content="ISKRA Partners Tech — ISKRA Partners">
+<meta property="og:title" content="ISKRA Partners Tech">
 <meta property="og:description" content="ISKRA Partners Tech supports startups and technology companies entering international markets: market intelligence, market-entry strategy, business development and local establishment.">
 <meta property="og:image" content="https://iskra-partners.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ISKRA Partners">
-<meta property="og:url" content="https://iskra-partners.com">
+<meta property="og:url" content="https://iskra-partners.com/tech.html">
+<link rel="canonical" href="https://iskra-partners.com/tech.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -32,7 +33,7 @@
   --navy-light: #eceff4;
   --cream: #01133a;
   --cream-dim: rgba(1,19,58,0.76);
-  --cream-soft: rgba(1,19,58,0.62);
+  --cream-soft: rgba(1,19,58,0.72);
   --cream-faint: rgba(1,19,58,0.16);
   --cream-whisper: rgba(1,19,58,0.07);
   --gold: #8a6734;
@@ -1466,6 +1467,13 @@ footer a:hover { color: var(--gold); }
   .fields { gap: 0.9rem; }
   .field { padding: 1.5rem 1.3rem; }
 }
+
+/* Accessibilite : focus clavier visible, mouvement reduit respecte */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
@@ -1489,7 +1497,7 @@ footer a:hover { color: var(--gold); }
       <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('fr')">FR</button>
     </div>
-    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu">
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1501,7 +1509,6 @@ footer a:hover { color: var(--gold); }
   <a href="about.html" data-i18n="nav_about">About</a>
   <a href="partners.html" data-i18n="nav_partners">Partners</a>
   <a href="contact.html" data-i18n="nav_contact">Contact</a>
-  <a href="adopt-ai-2026.html" class="nav-live">Adopt AI</a>
 </div>
 
 <main>
@@ -1570,8 +1577,7 @@ footer a:hover { color: var(--gold); }
         <div>
           <span class="ev-date" data-i18n="ev1_d">3–4 December 2026 · Grand Palais, Paris</span>
           <h3>Adopt AI 2026</h3>
-          <p data-i18n="ev1_p">Preparation of Ukrainian participation with Artefact and Kharkiv IT Cluster, supporting exchanges between technology companies, European industry and investors.</p>
-          <span class="ev-note" data-i18n="ev1_n">In preparation</span>
+          <p data-i18n="ev1_p">Coordination of a Ukrainian delegation with Artefact and Kharkiv IT Cluster, supporting exchanges between technology companies, European industry and investors.</p>
           <a class="inline-cta" href="adopt-ai-2026.html" data-i18n="ev1_c">Explore Adopt AI 2026</a>
         </div>
       </div>
@@ -1606,7 +1612,7 @@ footer a:hover { color: var(--gold); }
 </main>
 
 <footer>
-  <p data-i18n="footer">© ISKRA Partners 2026. All rights reserved.</p>
+  <p data-i18n="footer">© ISKRA Partners 2027. All rights reserved.</p>
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
@@ -1615,8 +1621,8 @@ footer a:hover { color: var(--gold); }
     <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
     <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
     <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>Valentin Jedraszyk — ISKRA Partners<br>25 rue de Ponthieu, 75008 Paris, France<br>SIREN 109542746<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages — GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners SAS<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
       <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
       <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
     </div>
@@ -1648,8 +1654,7 @@ const translations = {
     t5_a:"We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.",
     t5_b:"We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.",
     ev1_d:"3–4 December 2026 · Grand Palais, Paris",
-    ev1_p:"Preparation of Ukrainian participation with Artefact and Kharkiv IT Cluster, supporting exchanges between technology companies, European industry and investors.",
-    ev1_n:"In preparation",
+    ev1_p:"Coordination of a Ukrainian delegation with Artefact and Kharkiv IT Cluster, supporting exchanges between technology companies, European industry and investors.",
     ev1_c:"Explore Adopt AI 2026",
     ev2_d:"March 2026",
     ev2_p:"Support for Ukrainian participation and exchanges with French research, innovation and institutional actors, in partnership with Bpifrance.",
@@ -1657,7 +1662,7 @@ const translations = {
     ev3_p:"International partner contribution to the programme led by UANIPIO, supporting research commercialisation and connections with international industry and investment networks.",
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
-    footer:"© ISKRA Partners 2026. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
+    footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
   },
   fr: {
     ev4_d:"2–6 novembre 2026 · Bpifrance, Paris",
@@ -1682,8 +1687,7 @@ const translations = {
     t5_a:"Nous identifions les interlocuteurs industriels et évaluons l’adéquation entre leurs besoins et la technologie de l’entreprise.",
     t5_b:"Nous facilitons les mises en relation et aidons à définir les opportunités de coopération, y compris les projets pilotes et les démonstrations.",
     ev1_d:"3–4 décembre 2026 · Grand Palais, Paris",
-    ev1_p:"Préparation de la participation ukrainienne avec Artefact et le Kharkiv IT Cluster, pour favoriser les échanges entre entreprises technologiques, industriels européens et investisseurs.",
-    ev1_n:"En préparation",
+    ev1_p:"Coordination d’une délégation ukrainienne avec Artefact et le Kharkiv IT Cluster, pour favoriser les échanges entre entreprises technologiques, industriels européens et investisseurs.",
     ev1_c:"Découvrir Adopt AI 2026",
     ev2_d:"Mars 2026",
     ev2_p:"Appui à la participation ukrainienne et aux échanges avec les acteurs français de la recherche, de l’innovation et des institutions, en partenariat avec Bpifrance.",
@@ -1691,7 +1695,7 @@ const translations = {
     ev3_p:"Contribution en tant que partenaire international au programme porté par l’UANIPIO, pour la valorisation de la recherche et la mise en relation avec les réseaux industriels et d’investissement internationaux.",
     nav_about:"À propos",
     nav_partners:"Partenaires",nav_contact:"Contact",
-    footer:"© ISKRA Partners 2026. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+    footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
   },
 };
 
@@ -1709,11 +1713,13 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.lang-btn[onclick="setLang(\'' + lang + '\')"]').forEach(b => b.classList.add('active'));
   document.documentElement.lang = lang;
+  try { localStorage.setItem('iskra-lang', lang); } catch (e) {}
   requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 }
 
 function toggleMenu() {
-  document.getElementById('hamburger').classList.toggle('open');
+  const open = document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
   document.getElementById('mobileMenu').classList.toggle('open');
 }
 
@@ -1916,11 +1922,26 @@ window.addEventListener('load', () => window.dispatchEvent(new Event('resize')))
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', remeasure);
   document.addEventListener('visibilitychange', () => { queued = false; remeasure(); });
-  window.addEventListener('pagehide', () => { dust = []; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
   window.addEventListener('load', remeasure);
   remeasure();
 })();
+// La langue choisie suit le visiteur d'une page a l'autre ; ?lang=fr permet
+// aussi de partager directement la version francaise.
+(function () {
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'en' && lang !== 'fr') {
+    try { lang = localStorage.getItem('iskra-lang'); } catch (e) { lang = null; }
+  }
+  if (lang === 'fr') setLang('fr');
+  else if (lang === 'en') setLang('en');
+})();
+// Echap ferme les mentions legales et le menu mobile
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.getElementById('legal-modal').style.display = 'none';
+  if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
+});
 </script>
 </body>
 </html>

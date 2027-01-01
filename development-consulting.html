@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ISKRA Partners Development Consulting | Technical assistance and reconstruction</title>
 <meta name="description" content="ISKRA Partners Development Consulting delivers technical assistance in developing countries and supports private-sector engagement for Ukraine's reconstruction.">
-<meta property="og:title" content="ISKRA Partners Development Consulting — ISKRA Partners">
+<meta property="og:title" content="ISKRA Partners Development Consulting">
 <meta property="og:description" content="ISKRA Partners Development Consulting delivers technical assistance in developing countries and supports private-sector engagement for Ukraine's reconstruction.">
 <meta property="og:image" content="https://iskra-partners.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ISKRA Partners">
-<meta property="og:url" content="https://iskra-partners.com">
+<meta property="og:url" content="https://iskra-partners.com/development-consulting.html">
+<link rel="canonical" href="https://iskra-partners.com/development-consulting.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -32,7 +33,7 @@
   --navy-light: #eceff4;
   --cream: #01133a;
   --cream-dim: rgba(1,19,58,0.76);
-  --cream-soft: rgba(1,19,58,0.62);
+  --cream-soft: rgba(1,19,58,0.72);
   --cream-faint: rgba(1,19,58,0.16);
   --cream-whisper: rgba(1,19,58,0.07);
   --gold: #8a6734;
@@ -1487,6 +1488,13 @@ section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
   .fields { gap: 0.9rem; }
   .field { padding: 1.5rem 1.3rem; }
 }
+
+/* Accessibilite : focus clavier visible, mouvement reduit respecte */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
 </style>
 </head>
 <body>
@@ -1510,7 +1518,7 @@ section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
       <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('fr')">FR</button>
     </div>
-    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu">
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1522,7 +1530,6 @@ section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
   <a href="about.html" data-i18n="nav_about">About</a>
   <a href="partners.html" data-i18n="nav_partners">Partners</a>
   <a href="contact.html" data-i18n="nav_contact">Contact</a>
-  <a href="adopt-ai-2026.html" class="nav-live">Adopt AI</a>
 </div>
 
 <main>
@@ -1630,7 +1637,7 @@ section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
         <div>
           <span class="ev-date" data-i18n="rb_d">12–13 November 2026 · Warsaw, Poland</span>
           <h3>Rebuild Ukraine 2026</h3>
-          <p data-i18n="rb_p">Sixth edition of the international exhibition and conference dedicated to Ukraine’s reconstruction, covering construction and energy. ISKRA Partners takes part in the business programme, with meetings between Ukrainian beneficiaries, international companies and financing institutions.</p>
+          <p data-i18n="rb_p">Sixth edition of the international exhibition and conference dedicated to Ukraine’s reconstruction, covering construction and energy. ISKRA Partners took part in the business programme, with meetings between Ukrainian beneficiaries, international companies and financing institutions.</p>
         </div>
       </div>
       <div class="ev-row">
@@ -1656,7 +1663,7 @@ section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
 </main>
 
 <footer>
-  <p data-i18n="footer">© ISKRA Partners 2026. All rights reserved.</p>
+  <p data-i18n="footer">© ISKRA Partners 2027. All rights reserved.</p>
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
@@ -1665,8 +1672,8 @@ section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
     <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
     <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
     <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>Valentin Jedraszyk — ISKRA Partners<br>25 rue de Ponthieu, 75008 Paris, France<br>SIREN 109542746<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages — GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners SAS<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
       <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
       <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
     </div>
@@ -1677,7 +1684,7 @@ section.is-sibling { padding-top: clamp(2.6rem, 4.5vh, 3.6rem); }
 const translations = {
   en: {
     rb_d:"12–13 November 2026 · Warsaw, Poland",
-    rb_p:"Sixth edition of the international exhibition and conference dedicated to Ukraine’s reconstruction, covering construction and energy. ISKRA Partners takes part in the business programme, with meetings between Ukrainian beneficiaries, international companies and financing institutions.",
+    rb_p:"Sixth edition of the international exhibition and conference dedicated to Ukraine’s reconstruction, covering construction and energy. ISKRA Partners took part in the business programme, with meetings between Ukrainian beneficiaries, international companies and financing institutions.",
     lbl_what:"What we do",
     pr_tag:"Practice",
     lbl_events:"Events",
@@ -1723,11 +1730,11 @@ const translations = {
     dv2_p:"Contribution to a conference on Ukraine’s energy reconstruction, addressing energy resilience, reconstruction priorities and international financing mechanisms.",
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
-    footer:"© ISKRA Partners 2026. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
+    footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
   },
   fr: {
     rb_d:"12–13 novembre 2026 · Varsovie, Pologne",
-    rb_p:"Sixième édition du salon et de la conférence internationale consacrés à la reconstruction de l’Ukraine, sur la construction et l’énergie. ISKRA Partners participe au programme d’affaires, avec des rendez-vous entre bénéficiaires ukrainiens, entreprises internationales et institutions de financement.",
+    rb_p:"Sixième édition du salon et de la conférence internationale consacrés à la reconstruction de l’Ukraine, sur la construction et l’énergie. ISKRA Partners a participé au programme d’affaires, avec des rendez-vous entre bénéficiaires ukrainiens, entreprises internationales et institutions de financement.",
     lbl_what:"Notre métier",
     pr_tag:"Pôle",
     lbl_events:"Événements",
@@ -1773,7 +1780,7 @@ const translations = {
     dv2_p:"Contribution à une conférence sur la reconstruction énergétique de l’Ukraine : résilience énergétique, priorités de reconstruction et mécanismes de financement internationaux.",
     nav_about:"À propos",
     nav_partners:"Partenaires",nav_contact:"Contact",
-    footer:"© ISKRA Partners 2026. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+    footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
   },
 };
 
@@ -1791,11 +1798,13 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.lang-btn[onclick="setLang(\'' + lang + '\')"]').forEach(b => b.classList.add('active'));
   document.documentElement.lang = lang;
+  try { localStorage.setItem('iskra-lang', lang); } catch (e) {}
   requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 }
 
 function toggleMenu() {
-  document.getElementById('hamburger').classList.toggle('open');
+  const open = document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
   document.getElementById('mobileMenu').classList.toggle('open');
 }
 
@@ -1998,11 +2007,26 @@ window.addEventListener('load', () => window.dispatchEvent(new Event('resize')))
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', remeasure);
   document.addEventListener('visibilitychange', () => { queued = false; remeasure(); });
-  window.addEventListener('pagehide', () => { dust = []; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
   window.addEventListener('load', remeasure);
   remeasure();
 })();
+// La langue choisie suit le visiteur d'une page a l'autre ; ?lang=fr permet
+// aussi de partager directement la version francaise.
+(function () {
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'en' && lang !== 'fr') {
+    try { lang = localStorage.getItem('iskra-lang'); } catch (e) { lang = null; }
+  }
+  if (lang === 'fr') setLang('fr');
+  else if (lang === 'en') setLang('en');
+})();
+// Echap ferme les mentions legales et le menu mobile
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.getElementById('legal-modal').style.display = 'none';
+  if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
+});
 </script>
 </body>
 </html>
