@@ -63,15 +63,12 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   });
 
   // Les logos et la seconde photo ne s'affichent qu'a la demande.
-  const MORE = {
-    'adopt-ai': FR ? 'Voir la d\u00e9l\u00e9gation et les partenaires' : 'See the delegation and partners',
-    'financing-webinar': FR ? 'Voir les intervenants' : 'See the speakers'
-  };
+  const MORE = FR ? 'Plus d\u2019infos' : 'More information';
   const LESS = FR ? 'R\u00e9duire' : 'Show less';
   rows.forEach(function (row) {
     const side = row.querySelector('.ev-side');
     if (!side) return;
-    const label = MORE[row.id] || (FR ? 'Voir les partenaires' : 'See the partners');
+    const label = MORE;
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'ev-more'; b.textContent = label;
     side.id = row.id + '-details';
@@ -103,7 +100,16 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
     panels.forEach(function (p, k) { p.classList.toggle('is-active', k === i); p.setAttribute('aria-pressed', k === i); });
     rows.forEach(function (r, k) { r.classList.toggle('is-active', k === i); });
     count.textContent = (i + 1) + ' / ' + rows.length;
+    fit();
   }
+  // Telephone : la carte s'arrete sous son titre, le texte la prolonge sans vide.
+  function fit() {
+    const p = panels[current];
+    stage.style.height = phone.matches && p ? p.querySelector('img').offsetHeight + p.querySelector('.stage-front').offsetHeight + 'px' : '';
+  }
+  window.addEventListener('resize', fit);
+  window.addEventListener('load', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   function slideTo(i, smooth) {
     const p = panels[i];
     stage.scrollTo({ left: p.offsetLeft - (stage.clientWidth - p.offsetWidth) / 2, behavior: smooth && !calm.matches ? 'smooth' : 'auto' });
@@ -158,31 +164,21 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   if (!stacks.length && !steps.length) return;
   const bar = document.getElementById('mainNav');
 
-  // Les cartes glissent l'une sur l'autre en gardant la hauteur de leur texte.
-  let stick = 0;
+  // Les cartes ont toutes la hauteur de la plus haute : chacune recouvre entierement la precedente.
   function measure() {
-    stick = bar.offsetHeight + 14;
     stacks.forEach(function (st) {
       const cards = Array.from(st.children);
-      const fits = !calm && cards.every(function (c) { return c.offsetHeight + stick < window.innerHeight; });
-      st.classList.toggle('is-stacked', fits);
-      cards.forEach(function (c) { c.style.top = stick + 'px'; if (!fits) { c.style.clipPath = ''; c.style.visibility = ''; } });
+      st.classList.remove('is-stacked');
+      cards.forEach(function (c) { c.style.minHeight = ''; });
+      const h = Math.max.apply(null, cards.map(function (c) { return c.offsetHeight; }));
+      const top = bar.offsetHeight + 16;
+      if (calm || h + top > window.innerHeight) return;
+      cards.forEach(function (c) { c.style.minHeight = h + 'px'; c.style.top = top + 'px'; });
+      st.classList.add('is-stacked');
     });
     paint();
   }
   function paint() {
-    stacks.forEach(function (st) {
-      const cards = Array.from(st.children), on = st.classList.contains('is-stacked');
-      if (!on) return;
-      // la carte du dessous s'arrete la ou commence la suivante, meme si elle est plus haute
-      cards.forEach(function (c, i) {
-        const next = cards[i + 1];
-        if (!next) return;
-        const show = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
-        c.style.clipPath = show < c.offsetHeight ? 'inset(0 0 ' + Math.max(0, c.offsetHeight - show) + 'px 0)' : '';
-        c.style.visibility = next.getBoundingClientRect().top <= stick + 1 ? 'hidden' : '';
-      });
-    });
     const line = window.innerHeight * 0.62;
     steps.forEach(function (st) {
       const b = st.getBoundingClientRect();

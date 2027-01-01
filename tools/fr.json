@@ -79,13 +79,14 @@
   "legal_data_title": "Données personnelles",
   "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
   "mk_t": "Nos marchés",
-  "mk_a": "Notre marché de spécialité : nous y accompagnons des start-up et des entreprises technologiques et aidons les entreprises ukrainiennes à se développer à l’étranger.",
-  "mk_b": "Nous intervenons aussi aux États-Unis, au Canada et plus largement en Europe, notamment en France et en Pologne.",
+  "mk_a": "Notre marché de spécialité. Nous y accompagnons des start-up et des entreprises technologiques et aidons les entreprises ukrainiennes à se développer à l’étranger.",
+  "mk_b": "Nous intervenons partout en Europe, notamment en France et en Pologne.",
   "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président",
   "cl_t": "Nos clients",
   "cl_startups": "Start-up et scale-up",
   "cl_companies": "Entreprises technologiques",
-  "mk_bt": "Europe et Amérique du Nord"
+  "mk_ct": "Amérique du Nord",
+  "mk_c": "Nous intervenons aussi aux États-Unis et au Canada."
  },
  "development-consulting": {
   "_title": "ISKRA Partners Development Consulting | Assistance technique",
