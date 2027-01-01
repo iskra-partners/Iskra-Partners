@@ -1115,3 +1115,9 @@ footer > p:last-child { text-align: right; }
 @media (max-width: 900px) { .foot-contact { align-items: center; } }
 /* Lab2Market : photo entiere, pour voir aussi les deux presentatrices */
 @media (max-width: 900px) { .stage-panel.is-wide img[src*="lab2market"], .stage-panel.is-wide.is-active img[src*="lab2market"] { aspect-ratio: 1500 / 701; } }
+/* Pied de page : ISKRA Partners 2027 d'abord, puis adresse et mail */
+footer > p[data-i18n="footer"] { order: 0; }
+footer .foot-contact { order: 1; }
+footer .socials { order: 2; }
+footer > p:last-child { order: 3; }
+@media (min-width: 901px) { footer > p:last-child { align-self: end; } }
