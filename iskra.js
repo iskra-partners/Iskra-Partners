@@ -63,12 +63,12 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   });
 
   // Les logos et la seconde photo ne s'affichent qu'a la demande.
-  const WITH = FR ? 'Avec' : 'With';
+  const MORE = FR ? 'Afficher les partenaires et les d\u00e9tails' : 'Show partners and details';
   rows.forEach(function (row) {
     const side = row.querySelector('.ev-side');
     if (!side) return;
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'ev-more'; b.textContent = WITH;
+    b.type = 'button'; b.className = 'ev-more'; b.setAttribute('aria-label', MORE);
     side.id = row.id + '-details';
     b.setAttribute('aria-controls', side.id);
     b.setAttribute('aria-expanded', 'false');

@@ -1040,13 +1040,6 @@ p, li, .practice-line { text-wrap: pretty; }
   .ev-stage .ev-row .ev-text p { font-size: 1.1rem; font-weight: 400; line-height: 1.45; }
   .ev-more { margin-top: 1.1rem; }
 }
-/* ---------- Marches : trois lignes ---------- */
-#markets { background: #edeff3; padding: clamp(3.2rem, 9vh, 5.5rem) var(--edge); max-width: none; }
-#markets .section-label { margin: 0 0 1.8rem; }
-.markets { margin: 0; border-bottom: 1px solid #7f91b0; }
-.markets > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 0.5rem 4rem; align-items: baseline; padding: 1.7rem 0; border-top: 1px solid #7f91b0; }
-.markets dt { font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #021f59; }
-.markets dd { margin: 0; font-size: 1.15rem; line-height: 1.5; color: #021f59; }
 /* ---------- Pied de page : nos coordonnees ---------- */
 footer { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1.1rem 2rem; }
 .foot-contact { font-style: normal; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; align-items: baseline; color: #c9d2e6; font-size: 1rem; }
@@ -1054,7 +1047,6 @@ footer { display: grid; grid-template-columns: 1fr auto; align-items: center; ga
 footer .socials { grid-column: 2; grid-row: 1; }
 footer > p:last-child { text-align: right; }
 @media (max-width: 900px) {
-  .markets > div { grid-template-columns: minmax(0, 1fr); padding: 1.2rem 0 1.3rem; } .markets dd { font-size: 1.06rem; }
   .page-head.is-practice, .page-head.is-practice.is-dev { min-height: 0; padding-bottom: 2rem; }
   footer { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.1rem; padding: 2.4rem 1.5rem 2.2rem; }
   .foot-contact { flex-direction: column; align-items: center; } footer .socials { grid-column: 1; grid-row: auto; } footer > p:last-child { text-align: center; }
@@ -1096,3 +1088,24 @@ footer > p:last-child { text-align: right; }
   .ev-stage .ev-names > div { grid-template-columns: minmax(0, 1fr); } .ev-stage .ev-names span { height: auto; min-height: 50px; }
 }
 .ev-side > .ev-logos:only-child h4[data-i18n="l_with"] { display: none; }
+/* ---------- Marches : la carte ---------- */
+#markets { background: #edeff3; padding: clamp(3.2rem, 9vh, 5.5rem) var(--edge); max-width: none; }
+.markets { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 3.5rem; align-items: center; }
+#markets .section-label { margin: 0 0 1.5rem; }
+.markets p { font-size: 1.12rem; line-height: 1.5; color: #021f59; margin: 0; } .markets p.markets-core { font-size: 1.3rem; font-weight: 700; line-height: 1.38; margin-bottom: 1rem; }
+.markets-map { position: relative; } .markets-map img { display: block; width: 100%; height: auto; }
+.markets-map span { position: absolute; transform: translate(-50%, -50%); color: #021f59; font-size: clamp(0.72rem, 1.05vw, 0.95rem); font-weight: 700; line-height: 1.1; white-space: nowrap; }
+.markets-map .is-ua { color: #fff; font-size: clamp(0.85rem, 1.35vw, 1.25rem); font-weight: 800; }
+@media (max-width: 900px) {
+  .markets { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } .markets p.markets-core { font-size: 1.18rem; } .markets p { font-size: 1.05rem; }
+  .markets-map { margin: 0 -1.1rem; } .markets-map span { font-size: 0.68rem; } .markets-map .is-ua { font-size: 0.86rem; }
+}
+/* ---------- Actualites : un simple plus ---------- */
+.ev-stage .ev-row .ev-more { display: block; position: relative; width: 46px; height: 46px; margin: 1.2rem 0 0; padding: 0; border: 0; background: #021f59; color: #fff; }
+.ev-more:hover { background: #fff !important; color: #021f59 !important; }
+.ev-stage .ev-more::before, .ev-stage .ev-more::after, .ev-stage .ev-more[aria-expanded="true"]::after { content: ''; position: absolute; left: 14px; top: 22px; width: 18px; height: 2px; margin: 0; border: 0; background: currentColor; transform: none; transition: transform 0.3s var(--ease); }
+.ev-stage .ev-more::after { transform: rotate(90deg); } .ev-stage .ev-more[aria-expanded="true"]::after { transform: rotate(0deg); }
+@media (min-width: 901px) {
+  .ev-stage .ev-row.is-active .ev-text { display: flex; align-items: center; justify-content: space-between; gap: 2rem; } .ev-stage .ev-row .ev-more { margin: 0; flex: none; }
+}
+.markets-map img { -webkit-mask: linear-gradient(transparent, #000 16%); mask: linear-gradient(transparent, #000 16%); }
