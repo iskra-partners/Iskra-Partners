@@ -163,26 +163,60 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   check();
 })();
 
-// Partenaires sur telephone : un damier de logos, et une seule fiche dessous,
-// celle du logo touche. Sur ordinateur, toutes les fiches restent affichees.
+// Partenaires sur telephone : un carrousel qui montre une seule fiche entiere,
+// avec des fleches ou au doigt. Le damier de logos sert de raccourci.
+// Sur ordinateur, toutes les fiches restent affichees.
 document.querySelectorAll('[data-picker]').forEach(function (grid) {
   const cards = Array.from(grid.children);
-  const board = document.createElement('div');
-  board.className = 'rail-index';
-  const marks = cards.map(function (card, i) {
+  const caption = grid.previousElementSibling;
+  const marks = [];
+  let now = 0;
+
+  const head = document.createElement('div');
+  head.className = 'picker-head';
+  caption.before(head);
+  const nav = document.createElement('div');
+  nav.className = 'stage-nav';
+  const count = document.createElement('span');
+  count.className = 'stage-count';
+  function arrow(label, glyph, dir) {
     const b = document.createElement('button');
-    b.type = 'button';
-    b.setAttribute('aria-label', card.querySelector('h3').textContent);
-    const im = card.querySelector('.p-logo img').cloneNode(); im.alt = ''; b.append(im);
-    b.addEventListener('click', function () { pick(i); });
-    board.append(b);
+    b.type = 'button'; b.textContent = glyph; b.setAttribute('aria-label', label);
+    b.addEventListener('click', function () { step(dir); });
     return b;
-  });
-  function pick(n) {
+  }
+  nav.append(count, arrow('Previous', '\u2190', -1), arrow('Next', '\u2192', 1));
+  head.append(caption, nav);
+
+  if (grid.dataset.picker === 'board') {
+    const board = document.createElement('div');
+    board.className = 'rail-index';
+    cards.forEach(function (card, i) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', card.querySelector('h3').textContent);
+      const im = card.querySelector('.p-logo img').cloneNode(); im.alt = ''; b.append(im);
+      b.addEventListener('click', function () { pick(i, i < now ? -1 : 1); });
+      board.append(b); marks.push(b);
+    });
+    grid.before(board);
+  }
+  function pick(n, dir) {
+    now = n;
+    grid.style.setProperty('--from', dir * 40 + 'px');
     cards.forEach(function (c, k) { c.classList.toggle('is-picked', k === n); });
     marks.forEach(function (m, k) { m.classList.toggle('is-on', k === n); m.setAttribute('aria-pressed', k === n); });
+    count.textContent = (n + 1) + ' / ' + cards.length;
   }
-  grid.before(board);
+  function step(dir) { pick((now + dir + cards.length) % cards.length, dir); }
+
+  let x = 0, y = 0;
+  grid.addEventListener('touchstart', function (e) { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+  grid.addEventListener('touchend', function (e) {
+    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+
   grid.classList.add('has-board');
-  pick(0);
+  pick(0, 1);
 });

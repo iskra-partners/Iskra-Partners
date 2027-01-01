@@ -1392,7 +1392,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=17">
+<link rel="stylesheet" href="iskra.css?v=18">
 </head>
 <body>
 
@@ -1442,7 +1442,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <section id="partners">
   <div class="band">
     <p class="block-caption fade-in" data-i18n="grp_legal">Legal counsel</p>
-    <div class="p-grid is-two">
+    <div class="p-grid is-two" data-picker>
       <article class="p-card fade-in">
         <div class="p-logo"><img src="logo__apl_home.png" alt="Appleton Luff"></div>
         <h3>Appleton Luff</h3>
@@ -1466,7 +1466,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
     </div>
 
     <p class="block-caption is-second fade-in" data-i18n="grp_eco">Ecosystem &amp; institutions</p>
-    <div class="p-grid is-three" data-picker>
+    <div class="p-grid is-three" data-picker="board">
       <article class="p-tile fade-in">
         <div class="p-logo is-small"><img src="partners/kharkiv-it-cluster.png" alt="Kharkiv IT Cluster"></div>
         <h3>Kharkiv IT Cluster</h3>
@@ -1887,6 +1887,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=17"></script>
+<script src="iskra.js?v=18"></script>
 </body>
 </html>
