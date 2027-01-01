@@ -23,7 +23,6 @@
   "partners_label": "Nos partenaires",
   "gate_dev": "Assistance technique dans les pays en développement et mobilisation du secteur privé en Ukraine.",
   "gate_cta": "Découvrir notre expertise",
-  "hero_cta": "Nos expertises",
   "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
  },
  "tech": {
@@ -80,9 +79,12 @@
   "legal_data_title": "Données personnelles",
   "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
   "mk_t": "Nos marchés",
-  "mk_a": "L’Ukraine est notre marché de spécialité : nous y accompagnons des entreprises internationales, et nous aidons les entreprises ukrainiennes à se développer à l’étranger.",
-  "mk_b": "Nous intervenons aussi plus largement en Europe, notamment en France et en Pologne, ainsi qu’aux États-Unis et au Canada.",
-  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
+  "mk_a": "L’Ukraine est notre marché de spécialité : nous y accompagnons des entreprises internationales et aidons les entreprises ukrainiennes à se développer à l’étranger.",
+  "mk_b": "Nous intervenons aussi aux États-Unis, au Canada et plus largement en Europe, notamment en France et en Pologne.",
+  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président",
+  "cl_t": "Nos clients",
+  "cl_startups": "Start-up et scale-up",
+  "cl_companies": "Entreprises technologiques"
  },
  "development-consulting": {
   "_title": "ISKRA Partners Development Consulting | Assistance technique",
@@ -91,7 +93,7 @@
   "l_with": "Avec",
   "l_spk": "Intervenants",
   "rb_d": "12 et 13 novembre 2026 · Varsovie, Pologne",
-  "rb_p": "Participation à la conférence de référence sur la reconstruction de l’Ukraine, à Varsovie, et échanges avec des partenaires français, européens et ukrainiens sur des coopérations dans la reconstruction, l’énergie, l’eau et les infrastructures.",
+  "rb_p": "Participation à la conférence de référence sur la reconstruction de l’Ukraine à Varsovie et échanges avec des partenaires français, européens et ukrainiens sur des coopérations dans la reconstruction, l’énergie, l’eau et les infrastructures.",
   "lbl_what": "Nos expertises",
   "pr_tag": "Pôle",
   "lbl_events": "Actualités",
@@ -146,7 +148,11 @@
   "legal_ip_p": "Les textes, la charte graphique et le logo d’ISKRA Partners sont protégés et ne peuvent être reproduits sans autorisation préalable. Les marques, logos et photographies de tiers restent la propriété de leurs titulaires respectifs et sont présentés à titre d’information.",
   "legal_data_title": "Données personnelles",
   "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
-  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président"
+  "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président",
+  "cl_t": "Nos clients",
+  "cl_companies": "Entreprises industrielles",
+  "cl_institutions": "Bailleurs et institutions",
+  "cl_implementers": "Opérateurs de projets"
  },
  "about": {
   "_title": "À propos d’ISKRA Partners | Équipe et approche",
@@ -170,7 +176,7 @@
   "how1_h3": "Un conseil adapté à votre activité",
   "how1_p": "Nous commençons par comprendre votre technologie, vos objectifs commerciaux et vos contraintes opérationnelles. Nous construisons ensuite une stratégie adaptée à votre marché, à vos moyens et à votre stade de développement.",
   "how2_h3": "La connaissance du secteur public et des entreprises",
-  "how2_p": "Nous avons travaillé dans des institutions publiques et dans le conseil aux entreprises. Nous analysons l’effet de la demande, des priorités publiques et de la réglementation sur vos options, et les étapes à suivre pour avancer.",
+  "how2_p": "Nous avons travaillé dans des institutions publiques et dans le conseil aux entreprises. Nous analysons l’effet de la demande, des priorités publiques et de la réglementation sur vos options et les étapes à suivre pour avancer.",
   "how3_h3": "Un réseau établi en France et en Ukraine",
   "how3_p": "Nos relations avec les institutions publiques, les industriels et les acteurs de l’innovation facilitent l’accès aux bons interlocuteurs. Nous mobilisons des partenaires spécialisés selon les besoins de chaque mission.",
   "how4_h3": "Un suivi de la stratégie à la mise en œuvre",

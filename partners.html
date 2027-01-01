@@ -1397,7 +1397,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=20">
+<link rel="stylesheet" href="iskra.css?v=21">
 </head>
 <body>
 
@@ -1446,6 +1446,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 <section id="partners">
   <div class="band">
+    <div class="parts-partner">
     <h2 class="block-caption fade-in" data-i18n="grp_legal">Legal counsel</h2>
     <div class="p-grid is-two" data-picker>
       <article class="p-card fade-in">
@@ -1462,14 +1463,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
         <div class="p-logo"><img src="rasons-legal-01-r.png" alt="Rasons Legal"></div>
         <h3>Rasons Legal</h3>
         <p class="p-type" data-i18n="ras_type">Ukrainian Legal Counsel</p>
-        <p class="p-text" data-i18n="ras_p">A Ukrainian law firm with headquarters in Kyiv, advising international companies and investors on corporate, regulatory and legal matters in Ukraine. Rasons Legal supports ISKRA Partners and its clients on all legal aspects of operating in Ukraine, including corporate establishment, regulatory compliance, anti-corruption and governance frameworks, public sector projects, and complex cross-border transactions.</p>
+        <p class="p-text" data-i18n="ras_p">A Ukrainian law firm with headquarters in Kyiv, advising international companies and investors on corporate, regulatory and legal matters in Ukraine. Rasons Legal supports ISKRA Partners and its clients on all legal aspects of operating in Ukraine, including corporate establishment, regulatory compliance, anti-corruption and governance frameworks, public sector projects and complex cross-border transactions.</p>
         <div class="p-rep">
           <img src="gia.jpeg" alt="Gia Getsadze" loading="lazy">
           <p data-i18n="ras_rep"><strong>Gia Getsadze</strong>, Senior Partner &amp; Founder, Kyiv<br>Former First Deputy Minister of Justice of Georgia (2003-2004) and Deputy Minister of Justice of Ukraine (2015-2018).</p>
         </div>
       </article>
     </div>
+    </div>
 
+    <div class="parts-partner">
     <h2 class="block-caption is-second fade-in" data-i18n="grp_eco">Ecosystem &amp; institutions</h2>
     <div class="p-grid is-three" data-picker="board">
       <article class="p-tile fade-in">
@@ -1482,7 +1485,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
         <div class="p-logo is-small"><img src="partners/artefact.png" alt="Artefact"></div>
         <h3>Artefact</h3>
         <p class="p-type" data-i18n="art_type">Strategic Ecosystem Partner</p>
-        <p class="p-text" data-i18n="art_short">Global consulting and engineering company specialising in data and artificial intelligence, and organiser of the Adopt AI Summit, one of Europe's leading AI events. ISKRA Partners works with Artefact to bring Ukrainian technology companies and innovation ecosystems into the European AI community.</p>
+        <p class="p-text" data-i18n="art_short">Global consulting and engineering company specialising in data and artificial intelligence. It organises the Adopt AI Summit, one of Europe's leading AI events. ISKRA Partners works with Artefact to bring Ukrainian technology companies and innovation ecosystems into the European AI community.</p>
       </article>
       <article class="p-tile fade-in">
         <div class="p-logo is-small"><img src="partners/sikorsky-challenge.png" alt="Sikorsky Challenge"></div>
@@ -1545,13 +1548,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
         <p class="p-text" data-i18n="spe_short">Cooperation on solar and storage policy, deployment and investment.</p>
       </article>
     </div>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer>
+  <a class="foot-mail" href="mailto:contact@iskra-partners.com">contact@iskra-partners.com</a>
   <p data-i18n="footer">© ISKRA Partners 2027. All rights reserved.</p>
+  <div class="socials"><a href="https://www.linkedin.com/company/iskra-partners/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.8h3.7V21H3.6zM5.45 3a2.15 2.15 0 1 1 0 4.3 2.15 2.15 0 0 1 0-4.3zM9.7 8.8h3.5v1.7h.05c.5-.9 1.7-2 3.55-2 3.8 0 4.5 2.4 4.5 5.6V21h-3.7v-6.1c0-1.45-.03-3.3-2.05-3.3s-2.35 1.55-2.35 3.2V21H9.7z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/iskra_partners/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.25" fill="currentColor" stroke="none"/></svg></a></div>
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
@@ -1677,6 +1683,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=20"></script>
+<script src="iskra.js?v=21"></script>
 </body>
 </html>

@@ -1481,7 +1481,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=20">
+<link rel="stylesheet" href="iskra.css?v=21">
 </head>
 <body>
 
@@ -1526,11 +1526,18 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
     <span class="practice-tag is-tech" data-i18n="pr_tag">Practice</span>
     <h1 class="page-title">ISKRA Partners Tech</h1>
     <p class="page-lede" data-i18n="tech_lede">ISKRA Partners Tech supports startups and technology companies in entering and developing international markets. We provide market intelligence, market-entry strategies, business development and support for local establishment. The practice covers civilian technologies, defence and dual-use applications.</p>
+    <div class="clients">
+      <h2 data-i18n="cl_t">Our clients</h2>
+      <ul>
+        <li><span class="picto is-startups" aria-hidden="true"></span><span data-i18n="cl_startups">Startups and scale-ups</span></li>
+        <li><span class="picto is-companies" aria-hidden="true"></span><span data-i18n="cl_companies">Technology companies</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section id="services">
-  <div class="section-header fade-in">
+<section id="services" data-parts>
+  <div class="section-header fade-in" data-head>
     <h2 class="section-label" data-i18n="lbl_what">What we do</h2>
   </div>
   <div class="band">
@@ -1587,8 +1594,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <div class="band markets-head">
     <h2 class="section-label" data-i18n="mk_t">Our markets</h2>
     <div>
-      <p class="markets-core" data-i18n="mk_a">Ukraine is our core market: we support international companies there, and help Ukrainian companies expand abroad.</p>
-      <p data-i18n="mk_b">We also work more widely across Europe, particularly in France and Poland, and in the United States and Canada.</p>
+      <p class="markets-core" data-i18n="mk_a">Ukraine is our core market: we support international companies there and help Ukrainian companies expand abroad.</p>
+      <p data-i18n="mk_b">We also work in the United States, Canada and across Europe, particularly in France and Poland.</p>
     </div>
   </div>
 </section>
@@ -1666,7 +1673,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 </main>
 
 <footer>
+  <a class="foot-mail" href="mailto:contact@iskra-partners.com">contact@iskra-partners.com</a>
   <p data-i18n="footer">© ISKRA Partners 2027. All rights reserved.</p>
+  <div class="socials"><a href="https://www.linkedin.com/company/iskra-partners/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 8.8h3.7V21H3.6zM5.45 3a2.15 2.15 0 1 1 0 4.3 2.15 2.15 0 0 1 0-4.3zM9.7 8.8h3.5v1.7h.05c.5-.9 1.7-2 3.55-2 3.8 0 4.5 2.4 4.5 5.6V21h-3.7v-6.1c0-1.45-.03-3.3-2.05-3.3s-2.35 1.55-2.35 3.2V21H9.7z" fill="currentColor"/></svg></a><a href="https://www.instagram.com/iskra_partners/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="17" height="17" rx="4.6"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1.25" fill="currentColor" stroke="none"/></svg></a></div>
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
@@ -1792,6 +1801,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=20"></script>
+<script src="iskra.js?v=21"></script>
 </body>
 </html>
