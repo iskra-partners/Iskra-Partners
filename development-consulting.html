@@ -1496,7 +1496,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=6">
+<link rel="stylesheet" href="iskra.css?v=9">
 </head>
 <body>
 
@@ -1651,9 +1651,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   </div>
   <div class="band">
     <p class="lede fade-in" data-i18n="dev_ev_lede">We contribute to sector dialogue and institutional exchanges on development, investment and reconstruction, bringing together public institutions, companies, research organisations and financing actors.</p>
-    <div class="ev-slides slider-track after-lede" data-slider tabindex="0" role="region" aria-label="Events">
+    <div class="ev-stage" data-stage>
       <div class="ev-row" id="rebuild-ukraine">
-        <div class="ev-media is-fit"><img src="rebuild.jpeg" alt="Rebuild Ukraine 2026, Warsaw" loading="lazy"></div>
+        <div class="ev-media"><img src="photos/rebuild-ukraine.jpg" alt="Rebuild Ukraine 2026, Warsaw" loading="lazy"></div>
         <div>
           <span class="ev-date" data-i18n="rb_d">12–13 November 2026 · Warsaw, Poland</span>
           <h3>Rebuild Ukraine 2026</h3>
@@ -1669,7 +1669,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
         </div>
       </div>
       <div class="ev-row" id="financing-webinar">
-        <div class="ev-media is-fit"><img src="bpifrance.jpeg" alt="Webinaire Bpifrance" loading="lazy"></div>
+        <div class="ev-media" data-panel="logo"><img src="partners/bpifrance.png" alt="Bpifrance" loading="lazy"></div>
         <div>
           <span class="ev-date" data-i18n="ev2_d">March 2026</span>
           <h3 data-i18n="dv1_h">Reconstruction-financing webinar with Bpifrance</h3>
@@ -2048,6 +2048,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=4"></script>
+<script src="iskra.js?v=9"></script>
 </body>
 </html>
