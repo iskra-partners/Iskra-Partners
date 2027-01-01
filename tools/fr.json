@@ -18,7 +18,7 @@
   "legal_ip_p": "Les textes, la charte graphique et le logo d’ISKRA Partners sont protégés et ne peuvent être reproduits sans autorisation préalable. Les marques, logos et photographies de tiers restent la propriété de leurs titulaires respectifs et sont présentés à titre d’information.",
   "legal_data_title": "Données personnelles",
   "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
-  "hero_p": "ISKRA Partners est un cabinet de conseil basé à Paris, spécialisé dans les secteurs stratégiques. Il accompagne le développement international des entreprises, des projets d’assistance technique dans les pays en développement et la mobilisation du secteur privé en Ukraine.",
+  "hero_p": "ISKRA Partners est un cabinet de conseil basé à Paris, spécialisé dans les secteurs stratégiques. Il accompagne les start-up et les entreprises technologiques dans leur développement international. Il appuie aussi des projets d’assistance technique dans les pays en développement et la mobilisation du secteur privé en Ukraine.",
   "gate_tech": "Accompagnement des start-up et des entreprises technologiques à l’international.",
   "partners_label": "Nos partenaires",
   "gate_dev": "Assistance technique dans les pays en développement et mobilisation du secteur privé en Ukraine.",
@@ -79,12 +79,13 @@
   "legal_data_title": "Données personnelles",
   "legal_data_p": "Ce site n’utilise ni cookie de suivi ni formulaire. Les données transmises par e-mail sont traitées par ISKRA Partners uniquement pour répondre aux demandes et assurer le suivi de la relation, sur la base de son intérêt légitime. Elles sont conservées le temps nécessaire à ce suivi et ne sont pas vendues. Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, ou vous opposer à leur traitement, à l’adresse contact@iskra-partners.com. Vous pouvez aussi saisir la CNIL (cnil.fr).",
   "mk_t": "Nos marchés",
-  "mk_a": "L’Ukraine est notre marché de spécialité : nous y accompagnons des entreprises internationales et aidons les entreprises ukrainiennes à se développer à l’étranger.",
+  "mk_a": "Notre marché de spécialité : nous y accompagnons des start-up et des entreprises technologiques et aidons les entreprises ukrainiennes à se développer à l’étranger.",
   "mk_b": "Nous intervenons aussi aux États-Unis, au Canada et plus largement en Europe, notamment en France et en Pologne.",
   "legal_dir": "Directeur de la publication : Valentin Jedraszyk, Président",
   "cl_t": "Nos clients",
   "cl_startups": "Start-up et scale-up",
-  "cl_companies": "Entreprises technologiques"
+  "cl_companies": "Entreprises technologiques",
+  "mk_bt": "Europe et Amérique du Nord"
  },
  "development-consulting": {
   "_title": "ISKRA Partners Development Consulting | Assistance technique",

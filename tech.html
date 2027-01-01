@@ -1481,7 +1481,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=22">
+<link rel="stylesheet" href="iskra.css?v=23">
 </head>
 <body>
 
@@ -1530,7 +1530,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
       <h2 data-i18n="cl_t">Our clients</h2>
       <ul>
         <li><span class="picto is-startups" aria-hidden="true"></span><span data-i18n="cl_startups">Startups and scale-ups</span></li>
-        <li><span class="picto is-companies" aria-hidden="true"></span><span data-i18n="cl_companies">Technology companies</span></li>
+        <li><span class="picto is-technology" aria-hidden="true"></span><span data-i18n="cl_companies">Technology companies</span></li>
       </ul>
     </div>
   </div>
@@ -1591,10 +1591,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 </section>
 
 <section id="markets">
-  <div class="band markets-head">
+  <div class="section-header">
     <h2 class="section-label" data-i18n="mk_t">Our markets</h2>
-    <div>
-      <p class="markets-core" data-i18n="mk_a">Ukraine is our core market: we support international companies there and help Ukrainian companies expand abroad.</p>
+  </div>
+  <div class="band markets">
+    <div class="market is-core">
+      <h3>Ukraine</h3>
+      <p data-i18n="mk_a">Our core market: we support startups and technology companies there and help Ukrainian companies expand abroad.</p>
+    </div>
+    <div class="market">
+      <h3 data-i18n="mk_bt">Europe and North America</h3>
       <p data-i18n="mk_b">We also work in the United States, Canada and across Europe, particularly in France and Poland.</p>
     </div>
   </div>
@@ -1800,6 +1806,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=22"></script>
+<script src="iskra.js?v=23"></script>
 </body>
 </html>
