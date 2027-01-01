@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — ISKRA Partners</title>
+<title>About | ISKRA Partners</title>
 <meta name="description" content="ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices. How we work, and the team.">
-<meta property="og:title" content="About — ISKRA Partners">
+<meta property="og:title" content="About | ISKRA Partners">
 <meta property="og:description" content="ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices. How we work, and the team.">
 <meta property="og:image" content="https://iskra-partners.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ISKRA Partners">
-<meta property="og:url" content="https://iskra-partners.com">
+<meta property="og:url" content="https://iskra-partners.com/about.html">
+<link rel="canonical" href="https://iskra-partners.com/about.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..700;1,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,300..600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -30,11 +31,11 @@
   --navy: #f6f7f9;
   --navy-deep: #ffffff;
   --navy-light: #eceff4;
-  --cream: #01133a;
-  --cream-dim: rgba(1,19,58,0.76);
-  --cream-soft: rgba(1,19,58,0.62);
-  --cream-faint: rgba(1,19,58,0.16);
-  --cream-whisper: rgba(1,19,58,0.07);
+  --cream: #021f59;
+  --cream-dim: rgba(2,31,89,0.76);
+  --cream-soft: rgba(2,31,89,0.72);
+  --cream-faint: rgba(2,31,89,0.16);
+  --cream-whisper: rgba(2,31,89,0.07);
   --gold: #8a6734;
   --gold-light: #7a5a2c;
   --gold-soft: rgba(138,103,52,0.55);
@@ -42,7 +43,7 @@
   /* Les deux poles forment un diptyque : une moitie pleine bleu nuit,
      une moitie gris clair. Pas de teinte supplementaire — le contraste
      vient de la valeur, pas de la couleur. */
-  --tech: #01133a;
+  --tech: #021f59;
   --tech-deep: #061d52;
   --dev: #edeff2;
   --corp: #4a4f57;
@@ -612,7 +613,7 @@ section {
 .practice.is-tech:hover { background: var(--tech-deep); }
 .practice.is-dev:hover  { background: var(--dev-deep); }
 
-.practice.is-dev .practice-eyebrow { color: rgba(1,19,58,0.55); }
+.practice.is-dev .practice-eyebrow { color: rgba(2,31,89,0.55); }
 .practice.is-dev .practice-name { color: var(--cream); }
 .practice.is-dev .practice-line { color: var(--cream-dim); }
 .practice.is-dev .practice-cta { color: var(--cream); border-top-color: var(--cream-faint); }
@@ -1318,7 +1319,15 @@ footer a:hover { color: var(--gold); }
 @media (max-width: 860px) {
   .practice-split.is-about { margin-top: 1.5rem; }
 }
+
+/* Accessibilite : focus clavier visible, mouvement reduit respecte */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
 </style>
+<link rel="stylesheet" href="iskra.css">
 </head>
 <body>
 
@@ -1332,7 +1341,7 @@ footer a:hover { color: var(--gold); }
     <li><a class="nav-practice is-tech" href="tech.html">Tech</a></li>
     <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
     <li class="nav-sep" aria-hidden="true"></li>
-    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+    <li><a href="about.html" aria-current="page" data-i18n="nav_about">About</a></li>
     <li><a href="partners.html" data-i18n="nav_partners">Partners</a></li>
     <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
   </ul>
@@ -1341,7 +1350,7 @@ footer a:hover { color: var(--gold); }
       <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('fr')">FR</button>
     </div>
-    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu">
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1353,7 +1362,6 @@ footer a:hover { color: var(--gold); }
   <a href="about.html" data-i18n="nav_about">About</a>
   <a href="partners.html" data-i18n="nav_partners">Partners</a>
   <a href="contact.html" data-i18n="nav_contact">Contact</a>
-  <a href="adopt-ai-2026.html" class="nav-live">Adopt AI</a>
 </div>
 
 <main>
@@ -1441,19 +1449,19 @@ footer a:hover { color: var(--gold); }
 </main>
 
 <footer>
-  <p data-i18n="footer">© ISKRA Partners 2026. All rights reserved.</p>
+  <p data-i18n="footer">© ISKRA Partners 2027. All rights reserved.</p>
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
 <div id="legal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
   <div style="max-width:700px;margin:0 auto;">
-    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
-    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
-    <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>Valentin Jedraszyk — ISKRA Partners<br>25 rue de Ponthieu, 75008 Paris, France<br>SIREN 109542746<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages — GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
+    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#021f59;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
+    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#021f59;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
+    <div style="font-size:0.9rem;color:rgba(2,31,89,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners, SAS au capital de 1 000 €<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(2,31,89,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
     </div>
   </div>
 </div>
@@ -1465,7 +1473,7 @@ const translations = {
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
     team_label:"Our team",
-    footer:"© ISKRA Partners 2026. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
+    footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
     about_p2:"Our work focuses on sectors in which public policy, industrial priorities and regulatory conditions shape commercial opportunities and project implementation.",
     how_label:"How we support our clients",
     how1_h3:"Advice built around your business",
@@ -1491,7 +1499,7 @@ const translations = {
     nav_about:"À propos",
     nav_partners:"Partenaires",nav_contact:"Contact",
     team_label:"Notre équipe",
-    footer:"© ISKRA Partners 2026. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+    footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
     about_p2:"Nos interventions portent sur des secteurs où les politiques publiques, les priorités industrielles et le cadre réglementaire déterminent les opportunités commerciales et la mise en œuvre des projets.",
     how_label:"Notre façon de travailler",
     how1_h3:"Un conseil construit sur votre activité",
@@ -1528,11 +1536,13 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.lang-btn[onclick="setLang(\'' + lang + '\')"]').forEach(b => b.classList.add('active'));
   document.documentElement.lang = lang;
+  try { localStorage.setItem('iskra-lang', lang); } catch (e) {}
   requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 }
 
 function toggleMenu() {
-  document.getElementById('hamburger').classList.toggle('open');
+  const open = document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
   document.getElementById('mobileMenu').classList.toggle('open');
 }
 
@@ -1735,11 +1745,26 @@ window.addEventListener('load', () => window.dispatchEvent(new Event('resize')))
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', remeasure);
   document.addEventListener('visibilitychange', () => { queued = false; remeasure(); });
-  window.addEventListener('pagehide', () => { dust = []; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
   window.addEventListener('load', remeasure);
   remeasure();
 })();
+// La langue choisie suit le visiteur d'une page a l'autre ; ?lang=fr permet
+// aussi de partager directement la version francaise.
+(function () {
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'en' && lang !== 'fr') {
+    try { lang = localStorage.getItem('iskra-lang'); } catch (e) { lang = null; }
+  }
+  if (lang === 'fr') setLang('fr');
+  else if (lang === 'en') setLang('en');
+})();
+// Echap ferme les mentions legales et le menu mobile
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.getElementById('legal-modal').style.display = 'none';
+  if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
+});
 </script>
 </body>
 </html>

@@ -5,20 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ISKRA Partners Tech | Technology market entry and international development</title>
 <meta name="description" content="ISKRA Partners Tech supports startups and technology companies entering international markets: market intelligence, market-entry strategy, business development and local establishment.">
-<meta property="og:title" content="ISKRA Partners Tech — ISKRA Partners">
+<meta property="og:title" content="ISKRA Partners Tech">
 <meta property="og:description" content="ISKRA Partners Tech supports startups and technology companies entering international markets: market intelligence, market-entry strategy, business development and local establishment.">
 <meta property="og:image" content="https://iskra-partners.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ISKRA Partners">
-<meta property="og:url" content="https://iskra-partners.com">
+<meta property="og:url" content="https://iskra-partners.com/tech.html">
+<link rel="canonical" href="https://iskra-partners.com/tech.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..700;1,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,300..600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -30,11 +31,11 @@
   --navy: #f6f7f9;
   --navy-deep: #ffffff;
   --navy-light: #eceff4;
-  --cream: #01133a;
-  --cream-dim: rgba(1,19,58,0.76);
-  --cream-soft: rgba(1,19,58,0.62);
-  --cream-faint: rgba(1,19,58,0.16);
-  --cream-whisper: rgba(1,19,58,0.07);
+  --cream: #021f59;
+  --cream-dim: rgba(2,31,89,0.76);
+  --cream-soft: rgba(2,31,89,0.72);
+  --cream-faint: rgba(2,31,89,0.16);
+  --cream-whisper: rgba(2,31,89,0.07);
   --gold: #8a6734;
   --gold-light: #7a5a2c;
   --gold-soft: rgba(138,103,52,0.55);
@@ -42,7 +43,7 @@
   /* Les deux poles forment un diptyque : une moitie pleine bleu nuit,
      une moitie gris clair. Pas de teinte supplementaire — le contraste
      vient de la valeur, pas de la couleur. */
-  --tech: #01133a;
+  --tech: #021f59;
   --tech-deep: #061d52;
   --dev: #edeff2;
   --dev-mark: #5c6679;
@@ -611,7 +612,7 @@ section {
 .practice.is-tech:hover { background: var(--tech-deep); }
 .practice.is-dev:hover  { background: var(--dev-deep); }
 
-.practice.is-dev .practice-eyebrow { color: rgba(1,19,58,0.55); }
+.practice.is-dev .practice-eyebrow { color: rgba(2,31,89,0.55); }
 .practice.is-dev .practice-name { color: var(--cream); }
 .practice.is-dev .practice-line { color: var(--cream-dim); }
 .practice.is-dev .practice-cta { color: var(--cream); border-top-color: var(--cream-faint); }
@@ -1466,7 +1467,15 @@ footer a:hover { color: var(--gold); }
   .fields { gap: 0.9rem; }
   .field { padding: 1.5rem 1.3rem; }
 }
+
+/* Accessibilite : focus clavier visible, mouvement reduit respecte */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
 </style>
+<link rel="stylesheet" href="iskra.css">
 </head>
 <body>
 
@@ -1477,7 +1486,7 @@ footer a:hover { color: var(--gold); }
 <nav id="mainNav">
   <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup_navy.svg" alt="ISKRA Partners"></a>
   <ul class="nav-links">
-    <li><a class="nav-practice is-tech" href="tech.html">Tech</a></li>
+    <li><a class="nav-practice is-tech" href="tech.html" aria-current="page">Tech</a></li>
     <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
     <li class="nav-sep" aria-hidden="true"></li>
     <li><a href="about.html" data-i18n="nav_about">About</a></li>
@@ -1489,7 +1498,7 @@ footer a:hover { color: var(--gold); }
       <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('fr')">FR</button>
     </div>
-    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu">
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1501,11 +1510,11 @@ footer a:hover { color: var(--gold); }
   <a href="about.html" data-i18n="nav_about">About</a>
   <a href="partners.html" data-i18n="nav_partners">Partners</a>
   <a href="contact.html" data-i18n="nav_contact">Contact</a>
-  <a href="adopt-ai-2026.html" class="nav-live">Adopt AI</a>
 </div>
 
 <main>
 
+<div class="deck-split">
 <section class="page-head is-practice is-tech">
   <div class="band">
     <a class="crumb" href="index.html">&larr; ISKRA Partners</a>
@@ -1524,34 +1533,44 @@ footer a:hover { color: var(--gold); }
       <div class="field">
       <div class="svc-grid">
         <div class="svc">
-          <span class="svc-num">01</span>
-          <h3 data-i18n="t1_h">Market intelligence</h3>
+          <div class="svc-head"><span class="svc-num">1.</span>
+          <h3 data-i18n="t1_h">Market intelligence</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t1_a">We assess market demand, customer needs and competition to identify priority markets and segments.</p>
             <p class="svc-body" data-i18n="t1_b">We examine relevant use cases, purchasing practices and regulatory conditions to determine where the company’s offer has the strongest fit.</p>
+          </div>
         </div>
         <div class="svc">
-          <span class="svc-num">02</span>
-          <h3 data-i18n="t2_h">Market entry strategy</h3>
+          <div class="svc-head"><span class="svc-num">2.</span>
+          <h3 data-i18n="t2_h">Market entry strategy</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t2_a">We define suitable entry routes and refine the offer for target customers.</p>
             <p class="svc-body" data-i18n="t2_b">This includes adapting the value proposition and commercial materials to local expectations, and setting out the actions required to develop a market presence.</p>
+          </div>
         </div>
         <div class="svc">
-          <span class="svc-num">03</span>
-          <h3 data-i18n="t3_h">Business development</h3>
+          <div class="svc-head"><span class="svc-num">3.</span>
+          <h3 data-i18n="t3_h">Business development</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t3_a">We identify prospective customers, distributors, buyers and partners, then conduct targeted outreach.</p>
             <p class="svc-body" data-i18n="t3_b">We support business meetings and participation in trade shows and conferences, followed by lead qualification, preparation for negotiations and commercial follow-up.</p>
+          </div>
         </div>
         <div class="svc">
-          <span class="svc-num">04</span>
-          <h3 data-i18n="t4_h">Local establishment and cross-border structuring</h3>
+          <div class="svc-head"><span class="svc-num">4.</span>
+          <h3 data-i18n="t4_h">Local establishment and cross-border structuring</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t4_a">We compare distribution agreements, partnerships, subsidiaries and joint ventures from a strategic and operating perspective.</p>
             <p class="svc-body" data-i18n="t4_b">With specialist legal counsel, we clarify establishment requirements and coordinate the necessary contractual arrangements. Where relevant, we also map public funding and private investment options supporting the company’s development.</p>
+          </div>
         </div>
         <div class="svc">
-          <span class="svc-num">05</span>
-          <h3 data-i18n="t5_h">Corporate cooperation</h3>
+          <div class="svc-head"><span class="svc-num">5.</span>
+          <h3 data-i18n="t5_h">Corporate cooperation</h3></div>
+          <div class="svc-text">
             <p class="svc-intro" data-i18n="t5_a">We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.</p>
             <p class="svc-body" data-i18n="t5_b">We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.</p>
+          </div>
         </div>
       </div>
       </div>
@@ -1559,31 +1578,42 @@ footer a:hover { color: var(--gold); }
   </div>
 </section>
 
+</div>
+
 <section id="events">
   <div class="section-header fade-in">
     <span class="section-label" data-i18n="lbl_events">Events</span>
   </div>
   <div class="band">
-    <div class="ev-list fade-in">
-      <div class="ev-row">
-        <div class="ev-media is-fit"><img src="adopt-venue.jpg" alt="Adopt AI Summit, Grand Palais, Paris" loading="lazy"></div>
+    <div class="ev-list ev-grid">
+      <div class="ev-row is-feature fade-in">
+        <div class="ev-photos">
+          <div class="ev-media"><img src="photos/adopt-ai-delegation.jpg" alt="The Ukrainian delegation at Adopt AI, Grand Palais, Paris" loading="lazy"></div>
+          <div class="ev-media"><img src="photos/adopt-ai-gide.jpg" alt="Side event at Gide, Paris" loading="lazy"></div>
+        </div>
         <div>
           <span class="ev-date" data-i18n="ev1_d">3–4 December 2026 · Grand Palais, Paris</span>
           <h3>Adopt AI 2026</h3>
-          <p data-i18n="ev1_p">Preparation of Ukrainian participation with Artefact and Kharkiv IT Cluster, supporting exchanges between technology companies, European industry and investors.</p>
-          <span class="ev-note" data-i18n="ev1_n">In preparation</span>
-          <a class="inline-cta" href="adopt-ai-2026.html" data-i18n="ev1_c">Explore Adopt AI 2026</a>
+          <p data-i18n="ev1_p">ISKRA Partners brought Ukrainian defence tech to Adopt AI, the AI summit organised by Artefact at the Grand Palais.</p>
+          <div class="ev-points">
+            <div><h4 data-i18n="a1_h">The delegation</h4><p data-i18n="a1_p">Six Ukrainian companies over two days at the summit, to meet institutions, industrial players and investors: General Cherry, Farsight Vision, Synteza AI, UKRMT, Sloboda Studio and Beezi. Organised with Defence Builder and Kharkiv IT Cluster.</p></div>
+            <div><h4 data-i18n="a2_h">The side event at Gide</h4><p data-i18n="a2_p">“Defence Tech &amp; AI: The Ukrainian Perspective”, an official side event of the summit, co-organised with Defence Builder and Kharkiv IT Cluster and hosted by the law firm Gide. Bpifrance, the French public investment bank, presented its support for French-Ukrainian projects, followed by a panel on defence industrial cooperation and pitches by Ukrainian companies.</p></div>
+            <div><h4 data-i18n="a3_h">Two hackathons</h4><p data-i18n="a3_p">ISKRA Partners was an official partner of two of the summit’s hackathons: Humanoid Defense Robot, and Disinformation &amp; Democratic Sovereignty.</p></div>
+          </div>
         </div>
       </div>
-      <div class="ev-row">
-        <div class="ev-media"><img src="edw.jpg" alt="Panel at European Defence Week 2026, Paris" loading="lazy"></div>
+      <div class="ev-row is-feature is-flipped fade-in">
+        <div class="ev-photos">
+          <div class="ev-media"><img src="edw.jpg" alt="Panel at European Defence Week 2026, Paris" loading="lazy"></div>
+          <div class="ev-media"><img src="photos/edw-women.jpg" alt="Women in Defence panel, European Defence Week 2026" loading="lazy"></div>
+        </div>
         <div>
           <span class="ev-date" data-i18n="ev4_d">2–6 November 2026 · Bpifrance, Paris</span>
           <h3>European Defence Week 2026</h3>
           <p data-i18n="ev4_p">Second edition of the annual event of the European Defence Alliance, organised by Bpifrance. ISKRA Partners supported the identification of Ukrainian military and industry speakers, and moderated three panels: “Women in Defence”, “War of the Drones: from Strike Systems to Evacuation” and “Ukraine Investment Framework”.</p>
         </div>
       </div>
-      <div class="ev-row">
+      <div class="ev-row fade-in">
         <div class="ev-media"><img src="deeptech.JPG" alt="European Deep Tech Week" loading="lazy"></div>
         <div>
           <span class="ev-date" data-i18n="ev2_d">March 2026</span>
@@ -1591,7 +1621,7 @@ footer a:hover { color: var(--gold); }
           <p data-i18n="ev2_p">Support for Ukrainian participation and exchanges with French research, innovation and institutional actors, in partnership with Bpifrance.</p>
         </div>
       </div>
-      <div class="ev-row">
+      <div class="ev-row fade-in">
         <div class="ev-media"><img src="lab2market.JPG" alt="Lab2Market AgroTech" loading="lazy"></div>
         <div>
           <span class="ev-date" data-i18n="ev3_d">February–May 2026</span>
@@ -1606,19 +1636,19 @@ footer a:hover { color: var(--gold); }
 </main>
 
 <footer>
-  <p data-i18n="footer">© ISKRA Partners 2026. All rights reserved.</p>
+  <p data-i18n="footer">© ISKRA Partners 2027. All rights reserved.</p>
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
 <div id="legal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
   <div style="max-width:700px;margin:0 auto;">
-    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
-    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
-    <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>Valentin Jedraszyk — ISKRA Partners<br>25 rue de Ponthieu, 75008 Paris, France<br>SIREN 109542746<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages — GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
+    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#021f59;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
+    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#021f59;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
+    <div style="font-size:0.9rem;color:rgba(2,31,89,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners, SAS au capital de 1 000 €<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(2,31,89,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
     </div>
   </div>
 </div>
@@ -1648,16 +1678,20 @@ const translations = {
     t5_a:"We identify industrial counterparts and assess the potential fit between their needs and the company’s technology.",
     t5_b:"We facilitate introductions and help define cooperation opportunities, including pilot projects and demonstrations.",
     ev1_d:"3–4 December 2026 · Grand Palais, Paris",
-    ev1_p:"Preparation of Ukrainian participation with Artefact and Kharkiv IT Cluster, supporting exchanges between technology companies, European industry and investors.",
-    ev1_n:"In preparation",
-    ev1_c:"Explore Adopt AI 2026",
+    ev1_p:"ISKRA Partners brought Ukrainian defence tech to Adopt AI, the AI summit organised by Artefact at the Grand Palais.",
+    a1_h:"The delegation",
+    a1_p:"Six Ukrainian companies over two days at the summit, to meet institutions, industrial players and investors: General Cherry, Farsight Vision, Synteza AI, UKRMT, Sloboda Studio and Beezi. Organised with Defence Builder and Kharkiv IT Cluster.",
+    a2_h:"The side event at Gide",
+    a2_p:"“Defence Tech & AI: The Ukrainian Perspective”, an official side event of the summit, co-organised with Defence Builder and Kharkiv IT Cluster and hosted by the law firm Gide. Bpifrance, the French public investment bank, presented its support for French-Ukrainian projects, followed by a panel on defence industrial cooperation and pitches by Ukrainian companies.",
+    a3_h:"Two hackathons",
+    a3_p:"ISKRA Partners was an official partner of two of the summit’s hackathons: Humanoid Defense Robot, and Disinformation & Democratic Sovereignty.",
     ev2_d:"March 2026",
     ev2_p:"Support for Ukrainian participation and exchanges with French research, innovation and institutional actors, in partnership with Bpifrance.",
     ev3_d:"February–May 2026",
     ev3_p:"International partner contribution to the programme led by UANIPIO, supporting research commercialisation and connections with international industry and investment networks.",
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
-    footer:"© ISKRA Partners 2026. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
+    footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
   },
   fr: {
     ev4_d:"2–6 novembre 2026 · Bpifrance, Paris",
@@ -1682,16 +1716,20 @@ const translations = {
     t5_a:"Nous identifions les interlocuteurs industriels et évaluons l’adéquation entre leurs besoins et la technologie de l’entreprise.",
     t5_b:"Nous facilitons les mises en relation et aidons à définir les opportunités de coopération, y compris les projets pilotes et les démonstrations.",
     ev1_d:"3–4 décembre 2026 · Grand Palais, Paris",
-    ev1_p:"Préparation de la participation ukrainienne avec Artefact et le Kharkiv IT Cluster, pour favoriser les échanges entre entreprises technologiques, industriels européens et investisseurs.",
-    ev1_n:"En préparation",
-    ev1_c:"Découvrir Adopt AI 2026",
+    ev1_p:"ISKRA Partners a amené la defence tech ukrainienne à Adopt AI, le sommet sur l’IA organisé par Artefact au Grand Palais.",
+    a1_h:"La délégation",
+    a1_p:"Six entreprises ukrainiennes pendant deux jours au sommet, à la rencontre d’institutions, d’industriels et d’investisseurs : General Cherry, Farsight Vision, Synteza AI, UKRMT, Sloboda Studio et Beezi. Organisée avec Defence Builder et le Kharkiv IT Cluster.",
+    a2_h:"Le side event chez Gide",
+    a2_p:"« Defence Tech & AI: The Ukrainian Perspective », side event officiel du sommet, co-organisé avec Defence Builder et le Kharkiv IT Cluster et accueilli par le cabinet d’avocats Gide. Bpifrance, la banque publique d’investissement, y a présenté son soutien aux projets franco-ukrainiens, avant une table ronde sur la coopération industrielle de défense et des pitchs d’entreprises ukrainiennes.",
+    a3_h:"Deux hackathons",
+    a3_p:"ISKRA Partners était partenaire officiel de deux hackathons du sommet : Humanoid Defense Robot, et Disinformation & Democratic Sovereignty.",
     ev2_d:"Mars 2026",
     ev2_p:"Appui à la participation ukrainienne et aux échanges avec les acteurs français de la recherche, de l’innovation et des institutions, en partenariat avec Bpifrance.",
     ev3_d:"Février–mai 2026",
     ev3_p:"Contribution en tant que partenaire international au programme porté par l’UANIPIO, pour la valorisation de la recherche et la mise en relation avec les réseaux industriels et d’investissement internationaux.",
     nav_about:"À propos",
     nav_partners:"Partenaires",nav_contact:"Contact",
-    footer:"© ISKRA Partners 2026. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+    footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
   },
 };
 
@@ -1709,11 +1747,13 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.lang-btn[onclick="setLang(\'' + lang + '\')"]').forEach(b => b.classList.add('active'));
   document.documentElement.lang = lang;
+  try { localStorage.setItem('iskra-lang', lang); } catch (e) {}
   requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 }
 
 function toggleMenu() {
-  document.getElementById('hamburger').classList.toggle('open');
+  const open = document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
   document.getElementById('mobileMenu').classList.toggle('open');
 }
 
@@ -1916,11 +1956,26 @@ window.addEventListener('load', () => window.dispatchEvent(new Event('resize')))
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', remeasure);
   document.addEventListener('visibilitychange', () => { queued = false; remeasure(); });
-  window.addEventListener('pagehide', () => { dust = []; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
   window.addEventListener('load', remeasure);
   remeasure();
 })();
+// La langue choisie suit le visiteur d'une page a l'autre ; ?lang=fr permet
+// aussi de partager directement la version francaise.
+(function () {
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'en' && lang !== 'fr') {
+    try { lang = localStorage.getItem('iskra-lang'); } catch (e) { lang = null; }
+  }
+  if (lang === 'fr') setLang('fr');
+  else if (lang === 'en') setLang('en');
+})();
+// Echap ferme les mentions legales et le menu mobile
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.getElementById('legal-modal').style.display = 'none';
+  if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
+});
 </script>
 </body>
 </html>

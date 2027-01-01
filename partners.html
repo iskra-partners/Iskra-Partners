@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Partners — ISKRA Partners</title>
+<title>Partners | ISKRA Partners</title>
 <meta name="description" content="Legal counsel and ecosystem partners of ISKRA Partners in France and Ukraine.">
-<meta property="og:title" content="Partners — ISKRA Partners">
+<meta property="og:title" content="Partners | ISKRA Partners">
 <meta property="og:description" content="Legal counsel and ecosystem partners of ISKRA Partners in France and Ukraine.">
 <meta property="og:image" content="https://iskra-partners.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ISKRA Partners">
-<meta property="og:url" content="https://iskra-partners.com">
+<meta property="og:url" content="https://iskra-partners.com/partners.html">
+<link rel="canonical" href="https://iskra-partners.com/partners.html">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..700;1,300..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,200..900;1,300..600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -30,11 +31,11 @@
   --navy: #f6f7f9;
   --navy-deep: #ffffff;
   --navy-light: #eceff4;
-  --cream: #01133a;
-  --cream-dim: rgba(1,19,58,0.76);
-  --cream-soft: rgba(1,19,58,0.62);
-  --cream-faint: rgba(1,19,58,0.16);
-  --cream-whisper: rgba(1,19,58,0.07);
+  --cream: #021f59;
+  --cream-dim: rgba(2,31,89,0.76);
+  --cream-soft: rgba(2,31,89,0.72);
+  --cream-faint: rgba(2,31,89,0.16);
+  --cream-whisper: rgba(2,31,89,0.07);
   --gold: #8a6734;
   --gold-light: #7a5a2c;
   --gold-soft: rgba(138,103,52,0.55);
@@ -42,7 +43,7 @@
   /* Les deux poles forment un diptyque : une moitie pleine bleu nuit,
      une moitie gris clair. Pas de teinte supplementaire — le contraste
      vient de la valeur, pas de la couleur. */
-  --tech: #01133a;
+  --tech: #021f59;
   --tech-deep: #061d52;
   --dev: #edeff2;
   --corp: #4a4f57;
@@ -679,7 +680,7 @@ section {
 .practice.is-tech:hover { background: var(--tech-deep); }
 .practice.is-dev:hover  { background: var(--dev-deep); }
 
-.practice.is-dev .practice-eyebrow { color: rgba(1,19,58,0.55); }
+.practice.is-dev .practice-eyebrow { color: rgba(2,31,89,0.55); }
 .practice.is-dev .practice-name { color: var(--cream); }
 .practice.is-dev .practice-line { color: var(--cream-dim); }
 .practice.is-dev .practice-cta { color: var(--cream); border-top-color: var(--cream-faint); }
@@ -1382,7 +1383,15 @@ footer a:hover { color: var(--gold); }
   /* start, pas end : c'est le filet en haut du bloc qui doit s'aligner. */
   .p-grid.is-two .p-rep { margin-top: 0; align-self: start; }
 }
+
+/* Accessibilite : focus clavier visible, mouvement reduit respecte */
+a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}
 </style>
+<link rel="stylesheet" href="iskra.css">
 </head>
 <body>
 
@@ -1397,7 +1406,7 @@ footer a:hover { color: var(--gold); }
     <li><a class="nav-practice is-dev" href="development-consulting.html">Development Consulting</a></li>
     <li class="nav-sep" aria-hidden="true"></li>
     <li><a href="about.html" data-i18n="nav_about">About</a></li>
-    <li><a href="partners.html" data-i18n="nav_partners">Partners</a></li>
+    <li><a href="partners.html" aria-current="page" data-i18n="nav_partners">Partners</a></li>
     <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
   </ul>
   <div class="nav-actions" style="display:flex;align-items:center;gap:0.7rem;">
@@ -1405,7 +1414,7 @@ footer a:hover { color: var(--gold); }
       <button class="lang-btn active" onclick="setLang('en')">EN</button>
       <button class="lang-btn" onclick="setLang('fr')">FR</button>
     </div>
-    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu">
+    <button class="hamburger" onclick="toggleMenu()" id="hamburger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -1417,7 +1426,6 @@ footer a:hover { color: var(--gold); }
   <a href="about.html" data-i18n="nav_about">About</a>
   <a href="partners.html" data-i18n="nav_partners">Partners</a>
   <a href="contact.html" data-i18n="nav_contact">Contact</a>
-  <a href="adopt-ai-2026.html" class="nav-live">Adopt AI</a>
 </div>
 
 <main>
@@ -1441,7 +1449,7 @@ footer a:hover { color: var(--gold); }
         <p class="p-text" data-i18n="app_p">An international law firm with offices across Europe and the United States, advising companies in regulated and strategic sectors including defense and dual-use environments. Appleton Luff supports ISKRA Partners and its clients on international trade, export controls, sanctions compliance and regulatory matters related to strategic sectors and international market expansion.</p>
         <div class="p-rep">
           <img src="marc.jpeg" alt="Marc Tejtel" loading="lazy">
-          <p data-i18n="app_rep"><strong>Marc Tejtel</strong> — Partner, Washington, D.C.<br>Former Deputy Chief Counsel for Strategic Initiatives at the U.S. Department of Commerce.</p>
+          <p data-i18n="app_rep"><strong>Marc Tejtel</strong>, Partner, Washington, D.C.<br>Former Deputy Chief Counsel for Strategic Initiatives at the U.S. Department of Commerce.</p>
         </div>
       </article>
       <article class="p-card fade-in">
@@ -1451,7 +1459,7 @@ footer a:hover { color: var(--gold); }
         <p class="p-text" data-i18n="ras_p">A Ukrainian law firm with headquarters in Kyiv, advising international companies and investors on corporate, regulatory and legal matters in Ukraine. Rasons Legal supports ISKRA Partners and its clients on all legal aspects of operating in Ukraine, including corporate establishment, regulatory compliance, anti-corruption and governance frameworks, public sector projects, and complex cross-border transactions.</p>
         <div class="p-rep">
           <img src="gia.jpeg" alt="Gia Getsadze" loading="lazy">
-          <p data-i18n="ras_rep"><strong>Gia Getsadze</strong> — Senior Partner &amp; Founder, Kyiv<br>Former First Deputy Minister of Justice of Georgia (2003-2004) and Deputy Minister of Justice of Ukraine (2015-2018).</p>
+          <p data-i18n="ras_rep"><strong>Gia Getsadze</strong>, Senior Partner &amp; Founder, Kyiv<br>Former First Deputy Minister of Justice of Georgia (2003-2004) and Deputy Minister of Justice of Ukraine (2015-2018).</p>
         </div>
       </article>
     </div>
@@ -1459,40 +1467,76 @@ footer a:hover { color: var(--gold); }
     <p class="block-caption is-second fade-in" data-i18n="grp_eco">Ecosystem &amp; institutions</p>
     <div class="p-grid is-three">
       <article class="p-tile fade-in">
-        <div class="p-logo is-small"><img src="kharkiv_IT.png" alt="Kharkiv IT Cluster" loading="lazy"></div>
+        <div class="p-logo is-small"><img src="partners/kharkiv-it-cluster.png" alt="Kharkiv IT Cluster" loading="lazy"></div>
         <h3>Kharkiv IT Cluster</h3>
         <p class="p-type" data-i18n="khar_type">Strategic Ecosystem Partner</p>
         <p class="p-text" data-i18n="khar_short">One of Ukraine's leading technology ecosystems, bringing together more than 1,000 companies and partners, 50,000 professionals and 250 educational institutions. ISKRA Partners connects its members with European partners, with a particular focus on France.</p>
       </article>
       <article class="p-tile fade-in">
-        <div class="p-logo is-small"><img src="artefact-logo-768x784-1.png" alt="Artefact" loading="lazy"></div>
+        <div class="p-logo is-small"><img src="partners/artefact.png" alt="Artefact" loading="lazy"></div>
         <h3>Artefact</h3>
         <p class="p-type" data-i18n="art_type">Strategic Ecosystem Partner</p>
-        <p class="p-text" data-i18n="art_short">Global consulting and engineering company specialising in data and artificial intelligence, and organiser of the Adopt AI Summit — one of Europe's leading AI events. ISKRA Partners works with Artefact to bring Ukrainian technology companies and innovation ecosystems into the European AI community.</p>
+        <p class="p-text" data-i18n="art_short">Global consulting and engineering company specialising in data and artificial intelligence, and organiser of the Adopt AI Summit, one of Europe's leading AI events. ISKRA Partners works with Artefact to bring Ukrainian technology companies and innovation ecosystems into the European AI community.</p>
       </article>
       <article class="p-tile fade-in">
-        <div class="p-logo is-small"><img src="sikorsky.png" alt="Sikorsky Challenge" loading="lazy"></div>
+        <div class="p-logo is-small"><img src="partners/sikorsky-challenge.png" alt="Sikorsky Challenge" loading="lazy"></div>
         <h3>Sikorsky Challenge</h3>
         <p class="p-type" data-i18n="sik_type">Strategic Ecosystem Partner</p>
         <p class="p-text" data-i18n="sik_short">One of Ukraine's largest innovation ecosystems, built around the Igor Sikorsky Kyiv Polytechnic Institute and combining a national startup competition, innovation parks and startup schools. ISKRA Partners works with Sikorsky Challenge to connect Ukrainian deep-tech teams with European investors and industrial partners.</p>
       </article>
       <article class="p-tile fade-in">
-        <div class="p-logo is-small"><img src="lviv.png" alt="Lviv Polytechnic National University" loading="lazy"></div>
+        <div class="p-logo is-small"><img src="partners/lviv-polytechnic.png" alt="Lviv Polytechnic National University" loading="lazy"></div>
         <h3>Lviv Polytechnic National University</h3>
         <p class="p-type" data-i18n="lviv_type">Academic & Research Partner</p>
         <p class="p-text" data-i18n="lviv_short">Founded in 1816, Lviv Polytechnic is one of Ukraine's oldest and largest technical universities, with strong engineering and applied research capacity. ISKRA Partners works with its research and innovation teams to open European pathways for technology transfer and industrial cooperation.</p>
       </article>
       <article class="p-tile fade-in">
-        <div class="p-logo is-small"><img src="kyiv.png" alt="Regional Development Agency of Kyiv Region" loading="lazy"></div>
+        <div class="p-logo is-small"><img src="partners/rda-kyiv.png" alt="Regional Development Agency of Kyiv Region" loading="lazy"></div>
         <h3>Regional Development Agency of Kyiv Region</h3>
         <p class="p-type" data-i18n="rdak_type">Institutional Partner</p>
         <p class="p-text" data-i18n="rdak_short">Institutional partner for the Kyiv region, supporting the identification, preparation and structuring of reconstruction and modernisation projects. ISKRA Partners works with the agency to connect regional priorities with European industrial partners and international financing mechanisms.</p>
       </article>
       <article class="p-tile fade-in">
-        <div class="p-logo is-small"><img src="rda-logo-name-down-5.png" alt="Regional Development Agency of Odesa Region" loading="lazy"></div>
+        <div class="p-logo is-small"><img src="partners/rda-odesa.png" alt="Regional Development Agency of Odesa Region" loading="lazy"></div>
         <h3>Regional Development Agency of Odesa Region</h3>
         <p class="p-type" data-i18n="rdao_type">Institutional Partner</p>
         <p class="p-text" data-i18n="rdao_short">Institutional partner for the Odesa region, supporting the identification, preparation and structuring of reconstruction and modernisation projects, including in energy, logistics and municipal infrastructure. ISKRA Partners works with the agency to bring these projects to European partners and financing institutions.</p>
+      </article>
+      <article class="p-tile fade-in">
+        <div class="p-logo is-small"><img src="partners/bpifrance.png" alt="Bpifrance" loading="lazy"><img src="partners/european-defence-alliance.png" alt="European Defence Alliance" loading="lazy"></div>
+        <h3>Bpifrance</h3>
+        <p class="p-type" data-i18n="bpi_type">French public investment bank</p>
+        <p class="p-text" data-i18n="bpi_short">Cooperation with the European Defence Alliance on defence innovation.</p>
+      </article>
+      <article class="p-tile fade-in">
+        <div class="p-logo is-small"><img src="partners/inas.png" alt="INAS" loading="lazy"></div>
+        <h3>INAS</h3>
+        <p class="p-type" data-i18n="inas_type">French institute for strategic affairs</p>
+        <p class="p-text" data-i18n="inas_short">Cooperation on defence innovation as its member for Ukraine.</p>
+      </article>
+      <article class="p-tile fade-in">
+        <div class="p-logo is-small"><img src="partners/defence-builder.png" alt="Defence Builder" loading="lazy"></div>
+        <h3>Defence Builder</h3>
+        <p class="p-type" data-i18n="db_type">Ukrainian defence tech accelerator</p>
+        <p class="p-text" data-i18n="db_short">Cooperation on the international expansion of startups.</p>
+      </article>
+      <article class="p-tile fade-in">
+        <div class="p-logo is-small"><img src="partners/defense-angels.png" alt="Défense Angels" loading="lazy"><img src="partners/daen.png" alt="Defence Angels European Network" loading="lazy"></div>
+        <h3>Défense Angels</h3>
+        <p class="p-type" data-i18n="da_type">Defence business angels, with the Defence Angels European Network</p>
+        <p class="p-text" data-i18n="da_short">Investment in dual-use startups.</p>
+      </article>
+      <article class="p-tile fade-in">
+        <div class="p-logo is-small"><img src="partners/ip-office.png" alt="IP Office of Ukraine" loading="lazy"></div>
+        <h3>IP Office of Ukraine</h3>
+        <p class="p-type" data-i18n="ipo_type">National intellectual property office</p>
+        <p class="p-text" data-i18n="ipo_short">Cooperation on IP protection and technology commercialisation.</p>
+      </article>
+      <article class="p-tile fade-in">
+        <div class="p-logo is-small"><img src="partners/solarpower-europe.png" alt="SolarPower Europe" loading="lazy"></div>
+        <h3>SolarPower Europe</h3>
+        <p class="p-type" data-i18n="spe_type">European solar industry association</p>
+        <p class="p-text" data-i18n="spe_short">Cooperation on solar and storage policy, deployment and investment.</p>
       </article>
     </div>
   </div>
@@ -1501,19 +1545,19 @@ footer a:hover { color: var(--gold); }
 </main>
 
 <footer>
-  <p data-i18n="footer">© ISKRA Partners 2026. All rights reserved.</p>
+  <p data-i18n="footer">© ISKRA Partners 2027. All rights reserved.</p>
   <p><a href="#legal" onclick="document.getElementById('legal-modal').style.display='flex'; return false;" style="font-size:0.75rem;letter-spacing:0.05em;" data-i18n="legal_link">Legal notice</a></p>
 </footer>
 
 <div id="legal-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);z-index:200;overflow-y:auto;padding:4rem 2rem;">
   <div style="max-width:700px;margin:0 auto;">
-    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#01133a;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
-    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#01133a;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
-    <div style="font-size:0.9rem;color:rgba(1,19,58,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>Valentin Jedraszyk — ISKRA Partners<br>25 rue de Ponthieu, 75008 Paris, France<br>SIREN 109542746<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(1,19,58,0.76);">valentin@iskra-partners.com</a></p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages — GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
-      <div><p style="color:#01133a;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
+    <button onclick="document.getElementById('legal-modal').style.display='none'" style="background:none;border:1px solid var(--cream-faint);color:#021f59;padding:0.55rem 1.6rem;cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;margin-bottom:3rem;font-family:var(--sans);" data-i18n="legal_close">Close</button>
+    <h2 style="font-family:var(--serif);font-size:2.2rem;font-weight:400;color:#021f59;margin-bottom:2rem;" data-i18n="legal_title">Legal notice</h2>
+    <div style="font-size:0.9rem;color:rgba(2,31,89,0.76);line-height:1.85;display:flex;flex-direction:column;gap:1.6rem;font-weight:300;">
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_pub_title">Publisher</p><p>ISKRA Partners, SAS au capital de 1 000 €<br>25 rue de Ponthieu, 75008 Paris, France<br>RCS Paris 109 542 746<br>VAT (TVA) FR10109542746<br>Valentin Jedraszyk, President<br><a href="mailto:valentin@iskra-partners.com" style="color:rgba(2,31,89,0.76);">valentin@iskra-partners.com</a></p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_host_title">Hosting</p><p>GitHub Pages, GitHub, Inc.<br>88 Colin P Kelly Jr St<br>San Francisco, CA 94107, United States<br>pages.github.com</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_ip_title">Intellectual property</p><p data-i18n="legal_ip_p">All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.</p></div>
+      <div><p style="color:#021f59;font-weight:500;margin-bottom:0.5rem;letter-spacing:0.05em;" data-i18n="legal_data_title">Personal data</p><p data-i18n="legal_data_p">This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.</p></div>
     </div>
   </div>
 </div>
@@ -1524,15 +1568,27 @@ const translations = {
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
     app_type:"International Legal Counsel",app_p:"An international law firm with offices across Europe and the United States, advising companies in regulated and strategic sectors including defense and dual-use environments. Appleton Luff supports ISKRA Partners and its clients on international trade, export controls, sanctions compliance and regulatory matters related to strategic sectors and international market expansion.",
-    app_rep:"<strong>Marc Tejtel</strong> — Partner, Washington, D.C.<br>Former Deputy Chief Counsel for Strategic Initiatives at the U.S. Department of Commerce.",
+    app_rep:"<strong>Marc Tejtel</strong>, Partner, Washington, D.C.<br>Former Deputy Chief Counsel for Strategic Initiatives at the U.S. Department of Commerce.",
     ras_type:"Ukrainian Legal Counsel",ras_p:"A Ukrainian law firm with headquarters in Kyiv, advising international companies and investors on corporate, regulatory and legal matters in Ukraine. Rasons Legal supports ISKRA Partners and its clients on all legal aspects of operating in Ukraine, including corporate establishment, regulatory compliance, anti-corruption and governance frameworks, public sector projects, and complex cross-border transactions.",
-    ras_rep:"<strong>Gia Getsadze</strong> — Senior Partner &amp; Founder, Kyiv<br>Former First Deputy Minister of Justice of Georgia (2003-2004) and Deputy Minister of Justice of Ukraine (2015-2018).",
+    ras_rep:"<strong>Gia Getsadze</strong>, Senior Partner &amp; Founder, Kyiv<br>Former First Deputy Minister of Justice of Georgia (2003-2004) and Deputy Minister of Justice of Ukraine (2015-2018).",
     grp_legal:"Legal counsel",
     grp_eco:"Ecosystem & institutions",
+    bpi_type:"French public investment bank",
+    bpi_short:"Cooperation with the European Defence Alliance on defence innovation.",
+    inas_type:"French institute for strategic affairs",
+    inas_short:"Cooperation on defence innovation as its member for Ukraine.",
+    db_type:"Ukrainian defence tech accelerator",
+    db_short:"Cooperation on the international expansion of startups.",
+    da_type:"Defence business angels, with the Defence Angels European Network",
+    da_short:"Investment in dual-use startups.",
+    ipo_type:"National intellectual property office",
+    ipo_short:"Cooperation on IP protection and technology commercialisation.",
+    spe_type:"European solar industry association",
+    spe_short:"Cooperation on solar and storage policy, deployment and investment.",
     khar_type:"Strategic Ecosystem Partner",
     khar_short:"One of Ukraine's leading technology ecosystems, bringing together more than 1,000 companies and partners, 50,000 professionals and 250 educational institutions. ISKRA Partners connects its members with European partners, with a particular focus on France.",
     art_type:"Strategic Ecosystem Partner",
-    art_short:"Global consulting and engineering company specialising in data and artificial intelligence, and organiser of the Adopt AI Summit — one of Europe's leading AI events. ISKRA Partners works with Artefact to bring Ukrainian technology companies and innovation ecosystems into the European AI community.",
+    art_short:"Global consulting and engineering company specialising in data and artificial intelligence, and organiser of the Adopt AI Summit, one of Europe's leading AI events. ISKRA Partners works with Artefact to bring Ukrainian technology companies and innovation ecosystems into the European AI community.",
     sik_type:"Strategic Ecosystem Partner",
     sik_short:"One of Ukraine's largest innovation ecosystems, built around the Igor Sikorsky Kyiv Polytechnic Institute and combining a national startup competition, innovation parks and startup schools. ISKRA Partners works with Sikorsky Challenge to connect Ukrainian deep-tech teams with European investors and industrial partners.",
     lviv_type:"Academic & Research Partner",
@@ -1541,7 +1597,7 @@ const translations = {
     rdak_short:"Institutional partner for the Kyiv region, supporting the identification, preparation and structuring of reconstruction and modernisation projects. ISKRA Partners works with the agency to connect regional priorities with European industrial partners and international financing mechanisms.",
     rdao_type:"Institutional Partner",
     rdao_short:"Institutional partner for the Odesa region, supporting the identification, preparation and structuring of reconstruction and modernisation projects, including in energy, logistics and municipal infrastructure. ISKRA Partners works with the agency to bring these projects to European partners and financing institutions.",
-    footer:"© ISKRA Partners 2026. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
+    footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
     partners_label:"Our partners",
     legal_intro:"We coordinate specialist legal inputs with the commercial and sectoral requirements of each assignment.",
   },
@@ -1550,16 +1606,28 @@ const translations = {
     nav_partners:"Partenaires",nav_contact:"Contact",
     app_type:"Conseil juridique international",
     app_p:"Cabinet d'avocats international présent en Europe et aux États-Unis, conseillant des entreprises dans des secteurs réglementés et stratégiques, dont la défense et le double usage. Appleton Luff accompagne ISKRA Partners et ses clients sur le commerce international, le contrôle des exportations, la conformité aux sanctions et les questions réglementaires liées aux secteurs stratégiques et au développement international.",
-    app_rep:"<strong>Marc Tejtel</strong> — Associé, Washington, D.C.<br>Ancien Deputy Chief Counsel for Strategic Initiatives au Département du Commerce des États-Unis.",
+    app_rep:"<strong>Marc Tejtel</strong>, Associé, Washington, D.C.<br>Ancien Deputy Chief Counsel for Strategic Initiatives au Département du Commerce des États-Unis.",
     ras_type:"Conseil juridique ukrainien",
     ras_p:"Cabinet d'avocats ukrainien basé à Kyiv, conseillant des entreprises et investisseurs internationaux sur les aspects corporate, réglementaires et juridiques en Ukraine. Rasons Legal accompagne ISKRA Partners et ses clients sur l'ensemble des aspects juridiques liés à l'activité en Ukraine, y compris la création de sociétés, la conformité réglementaire, les dispositifs anti-corruption et de gouvernance, les projets du secteur public et les transactions transfrontalières complexes.",
-    ras_rep:"<strong>Gia Getsadze</strong> — Associé principal &amp; Fondateur, Kyiv<br>Ancien Premier vice-ministre de la Justice de Géorgie (2003-2004) et vice-ministre de la Justice d'Ukraine (2015-2018).",
+    ras_rep:"<strong>Gia Getsadze</strong>, Associé principal &amp; Fondateur, Kyiv<br>Ancien Premier vice-ministre de la Justice de Géorgie (2003-2004) et vice-ministre de la Justice d'Ukraine (2015-2018).",
     grp_legal:"Conseil juridique",
     grp_eco:"Écosystème & institutions",
+    bpi_type:"Banque publique d’investissement française",
+    bpi_short:"Coopération avec l’European Defence Alliance sur l’innovation de défense.",
+    inas_type:"Institut national des affaires stratégiques",
+    inas_short:"Coopération sur l’innovation de défense en tant que membre pour l’Ukraine.",
+    db_type:"Accélérateur ukrainien de defence tech",
+    db_short:"Coopération sur le développement international des startups.",
+    da_type:"Business angels de la défense, avec le Defence Angels European Network",
+    da_short:"Investissement dans les startups duales.",
+    ipo_type:"Office national de la propriété intellectuelle",
+    ipo_short:"Coopération sur la protection de la PI et la valorisation technologique.",
+    spe_type:"Association européenne du solaire",
+    spe_short:"Coopération sur le solaire et le stockage : politiques, déploiement et investissement.",
     khar_type:"Partenaire écosystème stratégique",
     khar_short:"L'un des principaux écosystèmes technologiques d'Ukraine, réunissant plus de 1 000 entreprises et partenaires, 50 000 professionnels et 250 établissements d'enseignement. ISKRA Partners met ses membres en relation avec des partenaires européens, avec un accent particulier sur la France.",
     art_type:"Partenaire écosystème stratégique",
-    art_short:"Société internationale de conseil et d'ingénierie spécialisée dans la donnée et l'intelligence artificielle, organisatrice de l'Adopt AI Summit — l'un des principaux événements européens dédiés à l'IA. ISKRA Partners travaille avec Artefact à intégrer les entreprises technologiques et les écosystèmes d'innovation ukrainiens à la communauté européenne de l'IA.",
+    art_short:"Société internationale de conseil et d'ingénierie spécialisée dans la donnée et l'intelligence artificielle, organisatrice de l'Adopt AI Summit, l'un des principaux événements européens dédiés à l'IA. ISKRA Partners travaille avec Artefact à intégrer les entreprises technologiques et les écosystèmes d'innovation ukrainiens à la communauté européenne de l'IA.",
     sik_type:"Partenaire écosystème stratégique",
     sik_short:"L'un des plus vastes écosystèmes d'innovation d'Ukraine, constitué autour de l'Institut polytechnique Igor Sikorsky de Kyiv et réunissant un concours national de startups, des parcs d'innovation et des écoles de startups. ISKRA Partners travaille avec Sikorsky Challenge pour mettre en relation les équipes deep tech ukrainiennes avec des investisseurs et des partenaires industriels européens.",
     lviv_type:"Partenaire académique & recherche",
@@ -1568,7 +1636,7 @@ const translations = {
     rdak_short:"Partenaire institutionnel pour la région de Kyiv, accompagnant l'identification, la préparation et la structuration de projets de reconstruction et de modernisation. ISKRA Partners travaille avec l'agence pour relier les priorités régionales aux partenaires industriels européens et aux mécanismes de financement internationaux.",
     rdao_type:"Partenaire institutionnel",
     rdao_short:"Partenaire institutionnel pour la région d'Odesa, accompagnant l'identification, la préparation et la structuration de projets de reconstruction et de modernisation, notamment dans l'énergie, la logistique et les infrastructures municipales. ISKRA Partners travaille avec l'agence pour présenter ces projets aux partenaires et aux institutions de financement européens.",
-    footer:"© ISKRA Partners 2026. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
+    footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
     partners_label:"Nos partenaires",
     legal_intro:"Nous coordonnons les contributions juridiques spécialisées avec les exigences commerciales et sectorielles de chaque mission.",
   },
@@ -1588,11 +1656,13 @@ function setLang(lang) {
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.lang-btn[onclick="setLang(\'' + lang + '\')"]').forEach(b => b.classList.add('active'));
   document.documentElement.lang = lang;
+  try { localStorage.setItem('iskra-lang', lang); } catch (e) {}
   requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
 }
 
 function toggleMenu() {
-  document.getElementById('hamburger').classList.toggle('open');
+  const open = document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('hamburger').setAttribute('aria-expanded', open ? 'true' : 'false');
   document.getElementById('mobileMenu').classList.toggle('open');
 }
 
@@ -1795,11 +1865,26 @@ window.addEventListener('load', () => window.dispatchEvent(new Event('resize')))
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', remeasure);
   document.addEventListener('visibilitychange', () => { queued = false; remeasure(); });
-  window.addEventListener('pagehide', () => { dust = []; });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
   window.addEventListener('load', remeasure);
   remeasure();
 })();
+// La langue choisie suit le visiteur d'une page a l'autre ; ?lang=fr permet
+// aussi de partager directement la version francaise.
+(function () {
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'en' && lang !== 'fr') {
+    try { lang = localStorage.getItem('iskra-lang'); } catch (e) { lang = null; }
+  }
+  if (lang === 'fr') setLang('fr');
+  else if (lang === 'en') setLang('en');
+})();
+// Echap ferme les mentions legales et le menu mobile
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  document.getElementById('legal-modal').style.display = 'none';
+  if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
+});
 </script>
 </body>
 </html>

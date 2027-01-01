@@ -1,0 +1,288 @@
+/* ==========================================================================
+   ISKRA Partners : couche graphique commune, alignee sur le deck (12/2026).
+   Bleu 021F59, gris-bleus 7F91B0 / C9D2E6, pave clair EDEFF3 / F1F3F8.
+   Source Sans, titres gras, tout cale a gauche, angles droits, filets fins.
+   Chargee apres les styles de chaque page, qu'elle remplace la ou il faut.
+   ========================================================================== */
+:root {
+  --navy: #f1f3f8; --navy-deep: #ffffff; --navy-light: #edeff3;
+  --cream: #021f59;
+  --cream-dim: rgba(2,31,89,0.86);
+  --cream-soft: #566788;
+  --cream-faint: #c9d2e6;
+  --cream-whisper: #e1e6f0;
+  /* Le deck n'a pas de dore : les accents passent au gris-bleu. */
+  --gold: #566788; --gold-light: #021f59;
+  --gold-soft: #7f91b0; --gold-faint: #c9d2e6;
+  --tech: #021f59; --tech-deep: #0a2d75;
+  --dev: #edeff3; --dev-deep: #e1e6f0; --dev-mark: #7f91b0;
+  --corp: #021f59;
+}
+body { font-weight: 400; line-height: 1.6; }
+.grain, .bg-glow { display: none; }
+.scroll-progress { background: #7f91b0; box-shadow: none; }
+::selection { background: #021f59; color: #fff; }
+
+/* ---------- Bandeau ---------- */
+nav, nav.scrolled { background: #fff; border-bottom-color: var(--cream-faint); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.logo::after { display: none; }
+.nav-links a { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--cream); }
+.nav-links a::after { height: 2px; background: var(--cream); }
+.nav-links a[aria-current]::after { width: 100%; }
+.nav-links a.nav-practice::after { left: 1rem; width: 0; }
+.nav-links a.nav-practice:hover::after, .nav-links a.nav-practice[aria-current]::after { width: calc(100% - 1rem); }
+.nav-practice::before { width: 7px; height: 7px; }
+.nav-practice.is-dev:hover { color: var(--cream); }
+.lang-btn { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; }
+.lang-btn.active { background: var(--cream); border-color: var(--cream); color: #fff; }
+.lang-btn:hover:not(.active) { border-color: var(--cream); color: var(--cream); }
+.mobile-menu a { font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--cream); }
+
+/* ---------- Titres ---------- */
+.page-title, .sub-title, .practice-name, .team-card h3, .ev-row h3, .p-card h3, .p-tile h3, .reason h3 {
+  font-weight: 800; letter-spacing: -0.01em; color: var(--cream);
+}
+.page-title { font-size: clamp(2rem, 3.4vw, 2.9rem); line-height: 1.12; }
+.page-lede, .lede { font-size: 1.08rem; line-height: 1.6; }
+.section-header { margin-bottom: 1.8rem; }
+.section-label { font-size: clamp(1.5rem, 2.3vw, 1.95rem); font-weight: 800; letter-spacing: -0.01em; text-transform: none; color: var(--cream); line-height: 1.2; }
+.section-label::before { display: none; }
+.crumb { font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+.practice-tag { display: none; }
+section { border-top: 0; }
+
+/* ---------- Accueil : la couverture du deck ---------- */
+.hero.is-cover {
+  background: #021f59; color: #fff;
+  align-items: flex-start; text-align: left; overflow: hidden;
+  min-height: clamp(430px, 62vh, 620px);
+  padding: clamp(8rem, 17vh, 11rem) 4rem clamp(3rem, 7vh, 4.5rem);
+}
+.hero.is-cover .cover-inner { width: 100%; max-width: 1240px; margin: 0 auto; position: relative; }
+.hero.is-cover .cover-star { position: absolute; right: 0; top: 50%; width: clamp(200px, 25vw, 350px); transform: translateY(-50%); }
+.hero.is-cover h1 { color: #fff; font-weight: 800; font-size: clamp(2.3rem, 4.8vw, 4rem); line-height: 1.08; max-width: 15ch; margin-bottom: 1.3rem; letter-spacing: -0.02em; }
+.hero.is-cover p:not(.home-place) { color: #c9d2e6; font-weight: 400; font-size: 1.15rem; line-height: 1.55; max-width: 36rem; margin: 0; }
+.hero.is-cover .home-place { color: #c9d2e6; font-size: 0.95rem; letter-spacing: 0; text-transform: none; margin: 2.2rem 0 0; padding-top: 1.1rem; position: relative; }
+.hero.is-cover .home-place::before { content: ''; position: absolute; top: 0; left: 0; width: 150px; height: 1px; background: #7f91b0; }
+
+/* ---------- Les deux practices ---------- */
+.home-practices { padding: clamp(2.6rem, 6vh, 4rem) 4rem; }
+.practice-split { gap: 2rem; max-width: 1240px; margin: 0 auto; }
+.practice { min-height: 270px; padding: clamp(1.8rem, 2.8vw, 2.6rem); gap: 0.7rem; }
+.practice-eyebrow { font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: #c9d2e6; }
+.practice.is-dev .practice-eyebrow { color: var(--cream-soft); }
+.practice-name { font-size: clamp(1.45rem, 2.2vw, 1.9rem); color: #fff; }
+.practice-line { font-size: 1.05rem; line-height: 1.5; }
+.practice-cta, .inline-cta { font-size: 0.98rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.practice-cta { margin-top: 0.6rem; }
+
+/* ---------- Pages des practices : panneau plein a gauche, contenu a droite ---------- */
+.page-head { padding-bottom: clamp(2.6rem, 5vh, 3.6rem); }
+.page-head.is-practice .page-title, .page-head.is-practice.is-tech .page-title { max-width: 16ch; }
+.fields { gap: 3.4rem; }
+.field { background: none; padding: 0; }
+.field .svc-grid, .svc-grid { display: block; border-top: 0; padding-top: 0; }
+.sub-title { font-size: 1.35rem; }
+/* numero et intitule dans le pave clair, propos a cote */
+.svc { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); column-gap: 2rem; margin-bottom: 1rem; grid-auto-flow: row; }
+.svc-head { background: #f1f3f8; padding: 1.25rem 1.3rem; }
+.svc-num { font-size: 1.15rem; font-weight: 800; letter-spacing: 0; color: var(--cream); margin-bottom: 0.25rem; }
+.svc h3 { font-size: 0.98rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; line-height: 1.35; margin: 0; }
+.svc-text { padding: 1.15rem 0; }
+.svc p, .svc .dot-list li { font-size: 1rem; line-height: 1.55; color: var(--cream-dim); }
+.dot-list li { padding-left: 1.3rem; }
+.dot-list li::before { content: '>'; width: auto; height: auto; background: none; top: 0; font-weight: 700; color: #7f91b0; }
+/* reconstruction : les quatre etapes sur un fil */
+#reconstruction .svc { grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0 0 2rem 2.4rem; position: relative; }
+#reconstruction .svc::before { content: ''; position: absolute; left: 0; top: 0.5rem; width: 13px; height: 13px; border-radius: 50%; background: #021f59; }
+#reconstruction .svc::after { content: ''; position: absolute; left: 6px; top: 0.9rem; bottom: -0.5rem; width: 1px; background: #c9d2e6; }
+#reconstruction .svc:last-child::after { display: none; }
+#reconstruction .svc:last-child { padding-bottom: 0; }
+#reconstruction .svc-head { background: none; padding: 0; display: flex; gap: 0.7rem; align-items: baseline; }
+#reconstruction .svc-text { padding: 0.6rem 0 0; }
+@media (min-width: 1000px) {
+  .deck-split { display: grid; grid-template-columns: minmax(330px, 34%) minmax(0, 1fr); }
+  .deck-split > .page-head.is-practice { padding: 9.5rem 2.6rem 3rem 4rem; }
+  .deck-split > .page-head .band { position: sticky; top: 8rem; margin: 0; max-width: 25rem; }
+  .deck-split > section:not(.page-head) { padding: 9.5rem 4rem 4rem 3.4rem; }
+  .deck-split .section-header, .deck-split .band { max-width: 860px; margin-left: 0; }
+}
+
+/* ---------- Evenements ---------- */
+#events { border-top: 1px solid var(--cream-faint); }
+.ev-date { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--cream-soft); margin-bottom: 0.25rem; }
+.ev-row { border-bottom-color: var(--cream-faint); }
+.ev-row:last-child { border-bottom: 0; }
+.ev-row h3 { font-size: 1.3rem; }
+.ev-row p { font-size: 1rem; line-height: 1.55; max-width: 46rem; }
+
+/* ---------- A propos ---------- */
+#team { background: #021f59; }
+#team .section-label, #team .team-card h3 { color: #fff; }
+#team .team-grid { max-width: 1240px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+#team .team-card, #team .team-card.reverse { grid-template-columns: 170px minmax(0, 1fr); gap: 1.8rem; }
+#team .team-card.reverse img { order: 0; }
+#team .team-card.reverse .team-card-content { order: 1; }
+#team .team-card img { width: 170px; height: 213px; }
+#team .team-card-content { padding-top: 0; }
+#team .team-card h3 { font-size: 1.5rem; margin-bottom: 0.2rem; }
+#team .team-card .role { font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; line-height: 1.35; color: #c9d2e6; margin-bottom: 0.8rem; }
+#team .team-card p:not(.role) { font-size: 0.98rem; font-weight: 400; line-height: 1.55; color: rgba(255,255,255,0.88); }
+.reason h3 { font-size: 1.12rem; }
+.reason p, .about-p { font-size: 1rem; line-height: 1.6; }
+.reason, .reasons { border-color: var(--cream-faint); }
+
+/* ---------- Partenaires ---------- */
+.block-caption { font-size: clamp(1.5rem, 2.3vw, 1.95rem); font-weight: 800; letter-spacing: -0.01em; text-transform: none; color: var(--cream); }
+.p-card h3, .p-tile h3 { font-size: 1.2rem; }
+.p-type { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.p-text { font-size: 0.98rem; line-height: 1.55; }
+.p-rep p { font-size: 0.9rem; line-height: 1.5; }
+.p-rep img { width: 54px; height: 54px; border-radius: 0; }
+
+/* ---------- Contact : la derniere slide du deck ---------- */
+.page-head.is-contact .band { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4rem; align-items: center; text-align: left; }
+.page-head.is-contact .contact-logo { width: 100%; max-width: 330px; }
+.page-head.is-contact .page-lede { padding-bottom: 1.8rem; border-bottom: 1px solid #7f91b0; }
+.page-head.is-contact .contact-block { align-items: flex-start; margin-top: 1.9rem; gap: 1.1rem; }
+.page-head.is-contact .contact-btn { align-self: flex-start; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.page-head.is-contact .contact-btn:hover { background: #c9d2e6; color: #021f59; }
+.contact-mail { color: #fff; font-size: 1.05rem; text-underline-offset: 4px; }
+.contact-place { font-size: 0.95rem; letter-spacing: 0; text-transform: none; }
+
+footer p { font-size: 0.88rem; letter-spacing: 0; }
+footer p a { font-size: 0.88rem !important; letter-spacing: 0 !important; }
+.page-head.is-filled a:focus-visible, .page-head.is-tech a:focus-visible, .practice.is-tech:focus-visible { outline-color: #fff; }
+
+@media (max-width: 1150px) and (min-width: 901px) { .nav-links { gap: 1.3rem; } .nav-links a { font-size: 0.88rem; } }
+@media (max-width: 999px) {
+  #team .team-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) {
+  .hero.is-cover { padding: 8rem 1.5rem 3rem; min-height: 0; }
+  .hero.is-cover .cover-star { position: static; transform: none; display: block; width: 120px; margin: 0 0 2rem -4px; }
+  .home-practices { padding: 1.5rem; }
+  .practice-split { gap: 1rem; }
+  .practice { min-height: 200px; }
+  .page-head.is-contact .band { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+  .page-head.is-contact .contact-logo { max-width: 210px; }
+}
+@media (max-width: 700px) {
+  .svc { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.2rem; }
+  .svc-head { padding: 1rem 1.1rem; }
+  .svc-text { padding: 0.9rem 0 0.6rem; }
+  #team .team-card, #team .team-card.reverse { grid-template-columns: 110px minmax(0, 1fr); gap: 1.1rem; }
+  #team .team-card img { width: 110px; height: 138px; }
+}
+
+/* ---------- Ajustements ---------- */
+#what-we-do::before, #what-we-do::after { display: none; }
+#reconstruction .svc::before { z-index: 1; }
+#reconstruction .svc::after { top: 1.3rem; }
+.page-head.is-practice .page-title { text-wrap: wrap; }
+.page-head.is-filled:not(.is-contact) { padding-top: 9rem; }
+.ev-media.is-photo { background: none; }
+@media (min-width: 901px) { .hero.is-cover { padding-top: 11.5rem; } }
+@media (max-width: 900px) { .p-grid.is-two { row-gap: 3.4rem; } .page-head.is-filled:not(.is-contact) { padding-top: 7.5rem; } }
+
+/* logos partenaires : les versions monochromes du deck */
+.p-logo.is-small { height: 58px; gap: 1.4rem; }
+.p-logo.is-small img { max-width: 150px; max-height: 58px; }
+.p-logo.is-small img:not(:only-child) { max-width: 120px; max-height: 42px; }
+
+/* ==========================================================================
+   L'etoile, signe de la maison : grande et coupee par le bord sur l'accueil,
+   en filigrane dans les bandeaux des autres pages.
+   ========================================================================== */
+.hero.is-cover { min-height: clamp(520px, 78vh, 760px); }
+.hero.is-cover .cover-inner { z-index: 1; }
+.hero.is-cover .cover-star {
+  position: absolute; display: block; margin: 0;
+  width: clamp(560px, 64vw, 1080px); aspect-ratio: 374 / 385;
+  right: clamp(-420px, -21vw, -180px); top: 50%; transform: translateY(-50%);
+  animation: star-in 1.8s var(--ease) both;
+}
+.cover-star-shape {
+  display: block; width: 100%; height: 100%;
+  background: linear-gradient(115deg, #fff 0 44%, #a9b9da 50%, #fff 56% 100%) 130% 0 / 320% 100% no-repeat #fff;
+  -webkit-mask: url("star_white.svg") center / contain no-repeat;
+  mask: url("star_white.svg") center / contain no-repeat;
+  animation: star-glint 9s ease-in-out 2.4s infinite;
+}
+@keyframes star-in { from { opacity: 0; transform: translateY(-50%) scale(0.82) rotate(-14deg); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes star-glint { 0% { background-position: 130% 0; } 28%, 100% { background-position: -30% 0; } }
+
+.page-head { overflow: clip; }
+.page-head .band { z-index: 1; position: relative; }
+.page-head.is-filled::after, .page-head.is-practice::after {
+  content: ''; position: absolute; pointer-events: none;
+  width: 620px; height: 640px; right: -170px; top: 50%; transform: translateY(-44%);
+  background: url("star_white.svg") center / contain no-repeat; opacity: 0.07;
+}
+.page-head.is-dev::after { background-image: url("star_navy.svg"); opacity: 0.05; }
+.page-head.is-contact::after { display: none; }
+
+/* ---------- Accueil : evenements et partenaires ---------- */
+.home-news, .home-partners { padding: clamp(2.2rem, 5vh, 3.4rem) 4rem clamp(3rem, 7vh, 4.6rem); }
+.home-news > *, .home-partners > * { max-width: 1240px; margin-left: auto; margin-right: auto; }
+.home-partners { background: #f1f3f8; padding-top: clamp(3rem, 7vh, 4.2rem); }
+.home-title { font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 1.8rem; }
+.news-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.news-card { display: block; text-decoration: none; color: var(--cream); }
+.news-media { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #edeff3; margin-bottom: 1rem; }
+.news-media img, .ev-photos img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s var(--ease); }
+.news-card:hover img { transform: scale(1.04); }
+.news-date { display: block; font-size: 0.95rem; font-weight: 600; color: var(--cream-soft); margin-bottom: 0.2rem; }
+.news-title { display: inline; font-size: 1.3rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; background: linear-gradient(#021f59, #021f59) 0 100% / 0 2px no-repeat; transition: background-size 0.4s var(--ease); }
+.news-card:hover .news-title { background-size: 100% 2px; }
+.news-card:nth-child(2) { transition-delay: 0.1s; } .news-card:nth-child(3) { transition-delay: 0.2s; }
+.logo-wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2.6rem 2.4rem; align-items: center; justify-items: center; }
+.logo-wall img { max-width: 100%; max-height: 58px; width: auto; height: auto; display: block; mix-blend-mode: multiply; }
+
+/* ---------- Pages des practices : les evenements en grand ---------- */
+.ev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.4rem 2rem; }
+.ev-grid.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ev-grid .ev-row { display: block; padding: 0; border: 0; }
+.ev-grid .ev-media { aspect-ratio: 3 / 2; margin-bottom: 1.1rem; }
+.ev-grid .ev-media.is-fit { background: #f1f3f8; }
+.ev-grid .ev-row.is-feature { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1.4rem 2rem; }
+.ev-row.is-feature .ev-photos { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 0.9rem; height: clamp(300px, 34vw, 460px); }
+.ev-row.is-feature.is-flipped .ev-photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+.ev-row.is-feature.is-flipped .ev-photos .ev-media:first-child { order: 2; }
+.ev-row.is-feature .ev-media { aspect-ratio: auto; height: 100%; margin: 0; }
+.ev-row.is-feature > div:last-child { grid-column: 1 / span 9; }
+.ev-row.is-feature h3 { font-size: clamp(1.5rem, 2.3vw, 1.95rem); }
+
+@media (max-width: 1000px) { .logo-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .hero.is-cover { min-height: 600px; justify-content: flex-end; padding-bottom: 3rem; }
+  .hero.is-cover .cover-star { width: 430px; right: -165px; top: 205px; }
+  .home-news, .home-partners { padding: 2.4rem 1.5rem 3rem; }
+  .news-grid, .ev-grid, .ev-grid.is-three { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+  .logo-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem 1.5rem; }
+  .logo-wall img { max-height: 44px; }
+  .ev-row.is-feature .ev-photos, .ev-row.is-feature.is-flipped .ev-photos { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .ev-row.is-feature.is-flipped .ev-photos .ev-media:first-child { order: 0; }
+  .ev-row.is-feature .ev-media { aspect-ratio: 3 / 2; height: auto; }
+  .ev-row.is-feature > div:last-child { grid-column: 1 / -1; }
+  .page-head.is-filled::after, .page-head.is-practice::after { width: 380px; height: 392px; right: -150px; }
+}
+@media (prefers-reduced-motion: reduce) { .hero.is-cover .cover-star, .cover-star-shape { animation: none !important; } }
+/* cadrages */
+.ev-photos img[src*="adopt-ai-gide"] { object-position: 52% 50%; }
+.ev-photos img[src*="edw-women"] { object-position: 0 50%; }
+@media (max-width: 900px) {
+  .ev-grid .ev-row.is-feature { display: block; }
+  .ev-row.is-feature .ev-photos { margin-bottom: 1.1rem; }
+  .hero.is-cover { min-height: 660px; }
+  .hero.is-cover .cover-star { width: 340px; right: -110px; top: 190px; }
+}
+
+/* Adopt AI : ce qui a ete organise, en trois volets */
+.ev-row.is-feature > div:last-child:has(.ev-points) { grid-column: 1 / -1; }
+.ev-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 2rem; margin-top: 1.5rem; }
+.ev-points > div { border-top: 2px solid var(--cream); padding-top: 0.9rem; }
+.ev-points h4 { font-size: 1.1rem; font-weight: 800; line-height: 1.3; color: var(--cream); }
+.ev-row .ev-points p { margin-top: 0.4rem; }
+@media (max-width: 900px) { .ev-points { grid-template-columns: minmax(0, 1fr); } }
+.ev-photos img[src*="adopt-ai-delegation"] { object-position: 50% 0; }
