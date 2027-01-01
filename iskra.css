@@ -1112,4 +1112,6 @@ footer > p:last-child { text-align: right; }
 /* Pied de page : adresse postale, puis adresse mail dessous, sans gras */
 .foot-contact { flex-direction: column; gap: 0.35rem; align-items: flex-start; }
 .foot-contact a { color: #c9d2e6; font-size: 1rem; font-weight: 400; }
-@media (max-width: 760px) { .foot-contact { align-items: center; } }
+@media (max-width: 900px) { .foot-contact { align-items: center; } }
+/* Lab2Market : photo entiere, pour voir aussi les deux presentatrices */
+@media (max-width: 900px) { .stage-panel.is-wide img[src*="lab2market"], .stage-panel.is-wide.is-active img[src*="lab2market"] { aspect-ratio: 1500 / 701; } }
