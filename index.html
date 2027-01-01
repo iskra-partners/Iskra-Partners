@@ -1313,7 +1313,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css">
+<link rel="stylesheet" href="iskra.css?v=4">
 </head>
 <body>
 
@@ -1381,22 +1381,44 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
 <section class="home-news">
   <h2 class="home-title fade-in" data-i18n="lbl_events">Events</h2>
-  <div class="news-grid">
-    <a class="news-card fade-in" href="tech.html#events">
-      <span class="news-media"><img src="photos/adopt-ai-delegation.jpg" alt="" loading="lazy"></span>
-      <span class="news-date" data-i18n="h1_d">3–4 December 2026 · Grand Palais, Paris</span>
-      <span class="news-title">Adopt AI 2026</span>
-    </a>
-    <a class="news-card fade-in" href="tech.html#events">
-      <span class="news-media"><img src="edw.jpg" alt="" loading="lazy"></span>
-      <span class="news-date" data-i18n="h2_d">2–6 November 2026 · Bpifrance, Paris</span>
-      <span class="news-title">European Defence Week 2026</span>
-    </a>
-    <a class="news-card fade-in" href="development-consulting.html#events">
-      <span class="news-media"><img src="parliament.jpg" alt="" loading="lazy"></span>
-      <span class="news-date" data-i18n="h3_d">June 2026</span>
-      <span class="news-title" data-i18n="h3_h">Conference at the French National Assembly</span>
-    </a>
+  <div class="slider" data-slider>
+    <div class="news-grid slider-track" tabindex="0" role="region" aria-label="Events">
+      <a class="news-card" href="tech.html#adopt-ai">
+        <span class="news-media"><img src="photos/adopt-ai-delegation.jpg" alt="" loading="lazy" draggable="false"></span>
+        <span class="news-date" data-i18n="h1_d">3–4 December 2026 · Grand Palais, Paris</span>
+        <span class="news-title" data-i18n="h1_h">Adopt AI 2026</span>
+      </a>
+      <a class="news-card" href="development-consulting.html#rebuild-ukraine">
+        <span class="news-media"><img src="rebuild.jpeg" alt="" loading="lazy" draggable="false"></span>
+        <span class="news-date" data-i18n="h2_d">12–13 November 2026 · Warsaw, Poland</span>
+        <span class="news-title" data-i18n="h2_h">Rebuild Ukraine 2026</span>
+      </a>
+      <a class="news-card" href="tech.html#european-defence-week">
+        <span class="news-media"><img src="edw.jpg" alt="" loading="lazy" draggable="false"></span>
+        <span class="news-date" data-i18n="h3_d">2–6 November 2026 · Bpifrance, Paris</span>
+        <span class="news-title" data-i18n="h3_h">European Defence Week 2026</span>
+      </a>
+      <a class="news-card" href="development-consulting.html#national-assembly">
+        <span class="news-media"><img src="parliament.jpg" alt="" loading="lazy" draggable="false"></span>
+        <span class="news-date" data-i18n="h4_d">June 2026</span>
+        <span class="news-title" data-i18n="h4_h">Conference at the French National Assembly</span>
+      </a>
+      <a class="news-card" href="tech.html#lab2market">
+        <span class="news-media"><img src="lab2market.JPG" alt="" loading="lazy" draggable="false"></span>
+        <span class="news-date" data-i18n="h5_d">February–May 2026</span>
+        <span class="news-title" data-i18n="h5_h">Lab2Market AgroTech</span>
+      </a>
+      <a class="news-card" href="tech.html#deep-tech-week">
+        <span class="news-media"><img src="deeptech.JPG" alt="" loading="lazy" draggable="false"></span>
+        <span class="news-date" data-i18n="h6_d">March 2026</span>
+        <span class="news-title" data-i18n="h6_h">European Deep Tech Week</span>
+      </a>
+      <a class="news-card" href="development-consulting.html#financing-webinar">
+        <span class="news-media is-fit"><img src="bpifrance.jpeg" alt="" loading="lazy" draggable="false"></span>
+        <span class="news-date" data-i18n="h7_d">March 2026</span>
+        <span class="news-title" data-i18n="h7_h">Reconstruction-financing webinar with Bpifrance</span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -1450,7 +1472,7 @@ const translations = {
     footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
     hero_p:"ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices.",
     gate_tech:"Startups and technology companies entering international markets.",
-    lbl_events:"Events",partners_label:"Our partners",h1_d:"3–4 December 2026 · Grand Palais, Paris",h2_d:"2–6 November 2026 · Bpifrance, Paris",h3_d:"June 2026",h3_h:"Conference at the French National Assembly",
+    lbl_events:"Events",partners_label:"Our partners",h1_d:"3–4 December 2026 · Grand Palais, Paris",h1_h:"Adopt AI 2026",h2_d:"12–13 November 2026 · Warsaw, Poland",h2_h:"Rebuild Ukraine 2026",h3_d:"2–6 November 2026 · Bpifrance, Paris",h3_h:"European Defence Week 2026",h4_d:"June 2026",h4_h:"Conference at the French National Assembly",h5_d:"February–May 2026",h5_h:"Lab2Market AgroTech",h6_d:"March 2026",h6_h:"European Deep Tech Week",h7_d:"March 2026",h7_h:"Reconstruction-financing webinar with Bpifrance",
     gate_dev:"Technical assistance in developing countries, and private-sector engagement in Ukraine.",
     gate_cta:"Explore our expertise",
   },
@@ -1462,7 +1484,7 @@ const translations = {
     footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
     hero_p:"ISKRA Partners est un cabinet de conseil qui intervient dans des secteurs stratégiques, organisé en deux pôles.",
     gate_tech:"Start-ups et entreprises technologiques en développement international.",
-    lbl_events:"Événements",partners_label:"Nos partenaires",h1_d:"3–4 décembre 2026 · Grand Palais, Paris",h2_d:"2–6 novembre 2026 · Bpifrance, Paris",h3_d:"Juin 2026",h3_h:"Conférence à l’Assemblée nationale",
+    lbl_events:"Événements",partners_label:"Nos partenaires",h1_d:"3–4 décembre 2026 · Grand Palais, Paris",h1_h:"Adopt AI 2026",h2_d:"12–13 novembre 2026 · Varsovie, Pologne",h2_h:"Rebuild Ukraine 2026",h3_d:"2–6 novembre 2026 · Bpifrance, Paris",h3_h:"European Defence Week 2026",h4_d:"Juin 2026",h4_h:"Conférence à l’Assemblée nationale",h5_d:"Février–mai 2026",h5_h:"Lab2Market AgroTech",h6_d:"Mars 2026",h6_h:"European Deep Tech Week",h7_d:"Mars 2026",h7_h:"Webinaire sur le financement de la reconstruction avec Bpifrance",
     gate_dev:"Assistance technique dans les pays en développement et mobilisation du secteur privé en Ukraine.",
     gate_cta:"Découvrir notre expertise",
   },
@@ -1651,5 +1673,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
+<script src="iskra.js?v=4"></script>
 </body>
 </html>
