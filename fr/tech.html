@@ -1480,7 +1480,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="../iskra.css?v=22">
+<link rel="stylesheet" href="../iskra.css?v=23">
 </head>
 <body>
 
@@ -1529,7 +1529,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
       <h2 data-i18n="cl_t">Nos clients</h2>
       <ul>
         <li><span class="picto is-startups" aria-hidden="true"></span><span data-i18n="cl_startups">Start-up et scale-up</span></li>
-        <li><span class="picto is-companies" aria-hidden="true"></span><span data-i18n="cl_companies">Entreprises technologiques</span></li>
+        <li><span class="picto is-technology" aria-hidden="true"></span><span data-i18n="cl_companies">Entreprises technologiques</span></li>
       </ul>
     </div>
   </div>
@@ -1590,10 +1590,16 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 </section>
 
 <section id="markets">
-  <div class="band markets-head">
+  <div class="section-header">
     <h2 class="section-label" data-i18n="mk_t">Nos marchés</h2>
-    <div>
-      <p class="markets-core" data-i18n="mk_a">L’Ukraine est notre marché de spécialité : nous y accompagnons des entreprises internationales et aidons les entreprises ukrainiennes à se développer à l’étranger.</p>
+  </div>
+  <div class="band markets">
+    <div class="market is-core">
+      <h3>Ukraine</h3>
+      <p data-i18n="mk_a">Notre marché de spécialité : nous y accompagnons des start-up et des entreprises technologiques et aidons les entreprises ukrainiennes à se développer à l’étranger.</p>
+    </div>
+    <div class="market">
+      <h3 data-i18n="mk_bt">Europe et Amérique du Nord</h3>
       <p data-i18n="mk_b">Nous intervenons aussi aux États-Unis, au Canada et plus largement en Europe, notamment en France et en Pologne.</p>
     </div>
   </div>
@@ -1799,6 +1805,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="../iskra.js?v=22"></script>
+<script src="../iskra.js?v=23"></script>
 </body>
 </html>

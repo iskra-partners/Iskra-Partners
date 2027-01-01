@@ -113,7 +113,7 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
     root.closest('section').scrollIntoView({ behavior: 'instant' });
   }
   fromHash(true);
-  window.addEventListener('load', function () { fromHash(false); });
+  window.addEventListener('load', function () { fromHash(false); setTimeout(function () { if (location.hash) fromHash(false); }, 250); });
   window.addEventListener('hashchange', function () { fromHash(false); });
 
   // Les panneaux montent l'un apres l'autre a l'arrivee sur la section.
@@ -136,19 +136,8 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   if (!stacks.length && !steps.length) return;
   const bar = document.getElementById('mainNav');
 
-  function measure() {
-    stacks.forEach(function (st) {
-      const cards = Array.from(st.children);
-      st.classList.remove('is-stacked');
-      cards.forEach(function (c) { c.style.minHeight = ''; });
-      const h = Math.max.apply(null, cards.map(function (c) { return c.offsetHeight; }));
-      const top = bar.offsetHeight + 16, gap = 0;
-      if (calm || h + top + gap * cards.length > window.innerHeight) return;
-      cards.forEach(function (c, i) { c.style.minHeight = h + 'px'; c.style.top = top + i * gap + 'px'; });
-      st.classList.add('is-stacked');
-    });
-    paint();
-  }
+  // les cartes gardent leur hauteur naturelle : plus d'empilement
+  function measure() { paint(); }
   function paint() {
     stacks.forEach(function (st) {
       const cards = Array.from(st.children), on = st.classList.contains('is-stacked');

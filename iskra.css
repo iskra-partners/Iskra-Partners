@@ -880,10 +880,7 @@ p, li, .practice-line { text-wrap: pretty; }
 @media (min-width: 901px) { .hero.is-cover h1 { font-size: clamp(3rem, 5.4vw, 5.2rem); } .hero.is-cover p:not(.home-place) { font-size: 1.25rem; } }
 /* ---------- Marches ---------- */
 #markets { background: #edeff3; padding: clamp(3.4rem, 9vh, 5.5rem) var(--edge); max-width: none; }
-.markets-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.2rem 4rem; align-items: start; }
 #markets .section-label { font-size: clamp(2.3rem, 4.6vw, 4rem); letter-spacing: -0.03em; line-height: 1.02; }
-.markets-head p { font-size: 1.2rem; line-height: 1.5; color: #021f59; }
-.markets-head .markets-core { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 700; line-height: 1.35; margin-bottom: 1rem; }
 /* ---------- Actualites ---------- */
 .stage-date { color: #fff; font-size: 1.08rem; } .stage-date i { font-style: normal; }
 .lang-btn { text-decoration: none; }
@@ -905,7 +902,6 @@ p, li, .practice-line { text-wrap: pretty; }
 }
 @media (max-width: 900px) {
   .hero.is-cover p:not(.home-place) { font-size: 1.08rem; }
-  .markets-head { grid-template-columns: minmax(0, 1fr); }
   .stage-date { font-size: 1rem; }
   .contact-actions { width: 100%; } .contact-actions .contact-btn { flex: 1 1 100%; justify-content: space-between; }
   .stage-date i { display: none; } .stage-date span { display: block; } .stage-date span + span { font-weight: 400; }
@@ -919,34 +915,86 @@ p, li, .practice-line { text-wrap: pretty; }
 .socials a { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: #0a2d75; color: #c9d2e6; transition: background 0.3s var(--ease), color 0.3s var(--ease); }
 .socials a:hover { background: #fff; color: #021f59; }
 .socials svg { width: 21px; height: 21px; display: block; }
-/* ---------- Nos clients : les pictogrammes du deck, centres sur leur legende ---------- */
-.clients { grid-column: 2; margin-top: 0.8rem; padding-top: 1.4rem; border-top: 1px solid #7f91b0; color: #021f59; }
-.page-head .clients h2 { font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: 0; color: inherit; margin: 0 0 1.2rem; }
-.clients ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+/* ---------- Nos clients : une case par client, pictogrammes au trait ---------- */
+.clients { grid-column: 2; margin-top: 1rem; color: #021f59; }
+.page-head .clients h2 { font-family: var(--sans); font-size: 1rem; font-weight: 700; letter-spacing: 0; color: inherit; margin: 0 0 0.7rem; }
+.clients ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .is-tech .clients ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.clients li { display: grid; grid-template-rows: 56px auto; justify-items: center; gap: 0.7rem; text-align: center; font-size: 1rem; font-weight: 600; line-height: 1.25; text-wrap: balance; }
-.picto { display: block; width: 72px; height: 56px; background: currentColor; -webkit-mask: var(--p) center / contain no-repeat; mask: var(--p) center / contain no-repeat; }
-.picto.is-startups { --p: url("icons/startups.png"); } .picto.is-companies { --p: url("icons/companies.svg"); }
-.picto.is-institutions { --p: url("icons/institutions.svg"); } .picto.is-implementers { --p: url("icons/implementers.svg"); }
-.page-head.is-practice.is-tech .clients { color: #fff; } .page-head.is-practice.is-tech .clients .picto { background: #c9d2e6; }
+.clients li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; padding: 1.1rem 1rem; background: #fff; font-size: 1rem; font-weight: 600; line-height: 1.25; }
+.is-tech .clients { color: #fff; } .is-tech .clients li { background: #0a2d75; }
+.picto { display: block; width: 32px; height: 32px; background: currentColor; -webkit-mask: var(--p) center / 32px 32px no-repeat; mask: var(--p) center / 32px 32px no-repeat; }
+.picto.is-startups { --p: url("icons/startups-line.svg"); } .picto.is-technology { --p: url("icons/technology-line.svg"); } .picto.is-companies { --p: url("icons/companies-line.svg"); }
+.picto.is-institutions { --p: url("icons/institutions-line.svg"); } .picto.is-implementers { --p: url("icons/implementers-line.svg"); }
+.page-head.is-practice::after { display: none; }
 /* ---------- Telephone : a l'ouverture, le premier ecran est entier ; ensuite on defile normalement ---------- */
 @media (max-width: 900px) {
-  .clients { grid-column: 1; margin-top: 0.4rem; padding-top: 1.1rem; }
-  .clients ul { gap: 0.6rem; } .clients li { font-size: 0.95rem; grid-template-rows: 48px auto; gap: 0.55rem; } .picto { height: 48px; }
+  .clients { grid-column: 1; margin-top: 0.4rem; }
+  .clients li { font-size: 0.92rem; padding: 0.85rem 0.7rem; gap: 0.7rem; }
   .hero.is-cover { --w: 150px; --w: clamp(140px, calc(100svh - 510px), 300px); padding-bottom: 12rem; padding-bottom: calc(100lvh - 100svh + var(--w) + 2.6rem); }
   .hero.is-cover .cover-star { width: var(--w); right: 1.5rem; top: auto; bottom: 1.5rem; bottom: calc(100lvh - 100svh + 1.4rem); transform: none; }
   .page-head.is-contact { padding-bottom: 15rem; }
   .contact-star { width: 180px; right: 1.5rem; top: auto; bottom: 2rem; transform: none; }
 }
 @media (max-width: 700px) {
-  .page-head.is-practice, .page-head.is-filled { min-height: 100vh; min-height: 100lvh; }
+  .page-head.is-practice { min-height: 100vh; min-height: 100lvh; }
   .page-head.is-practice .band { gap: 0.9rem; }
   .page-head.is-practice.is-dev { padding-top: 6.2rem; padding-bottom: 1.5rem; }
   .page-head.is-practice.is-dev .page-title { font-size: clamp(1.7rem, 8.2vw, 2.1rem); max-width: none; }
   .page-head.is-practice.is-dev .page-lede, .page-head.is-practice.is-dev .about-p { font-size: 1rem; line-height: 1.42; }
 }
-.page-head .clients h2 { text-align: center; }
 @media (max-width: 900px) { .hero.is-cover { padding-top: 6.9rem; } }
 /* aucun texte decale ni grise en attendant une animation */
 .fade-in, .hero.is-cover h1, .hero.is-cover p { transform: none !important; opacity: 1 !important; animation: none !important; }
 .stage.is-waiting .stage-panel { translate: none; }
+
+/* ---------- Etoile : entiere et de taille mesuree ---------- */
+@media (min-width: 901px) {
+  .hero.is-cover .cover-star { width: clamp(200px, 23vw, 340px); right: var(--edge); }
+  .contact-star, .page-head.is-contact .contact-star { width: clamp(200px, 23vw, 340px); right: var(--edge); transform: translateY(-50%); }
+}
+@media (max-width: 900px) { .hero.is-cover { --w: clamp(120px, calc(100svh - 530px), 190px); } }
+.page-head.is-filled:not(.is-contact)::after { width: 420px; height: 433px; right: 2vw; }
+/* ---------- Cartes : la hauteur de leur texte, sans vide ---------- */
+.svc-grid.stack { gap: 6px; }
+.stack .svc { min-height: 0 !important; padding: 2.1rem 2.4rem; }
+.stack .svc h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+.stack .svc .svc-intro { font-size: 1.2rem; } .stack .svc p { font-size: 1.05rem; }
+/* ---------- Marches : deux blocs ---------- */
+#markets { background: #fff; padding-top: 0; }
+#markets .section-header { margin-bottom: 1.8rem; }
+.markets { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 6px; }
+.market { position: relative; overflow: hidden; padding: 2.4rem; background: #edeff3; color: #021f59; display: flex; flex-direction: column; justify-content: space-between; gap: 2.6rem; }
+.market.is-core { background: #021f59; color: #fff; }
+.market.is-core::after { content: ''; position: absolute; top: 1.6rem; right: 1.8rem; width: 84px; height: 87px; background: url("star_white.svg") center / contain no-repeat; }
+.market h3 { font-family: var(--sans); font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; color: inherit; max-width: 12ch; }
+.market p { font-size: 1.15rem; line-height: 1.45; color: inherit; max-width: 34rem; }
+@media (max-width: 900px) {
+  .stack .svc { padding: 1.4rem 1.35rem 1.5rem; } .stack .svc h3 { font-size: 1.45rem; } .stack .svc .svc-intro { font-size: 1.12rem; } .stack .svc p { font-size: 1.02rem; }
+  .markets { grid-template-columns: minmax(0, 1fr); }
+  .market { padding: 1.4rem 1.35rem 1.5rem; gap: 1.5rem; } .market p { font-size: 1.08rem; }
+  .market.is-core::after { width: 56px; height: 58px; top: 1.1rem; right: 1.2rem; }
+  #markets { padding-bottom: 3.2rem; }
+  /* A propos : l'equipe se voit des l'ouverture */
+  .page-head.is-filled:not(.is-contact) { padding-top: 6.2rem; padding-bottom: 1rem; }
+  .page-head.is-filled:not(.is-contact) .page-title { font-size: 2.3rem; margin-bottom: 0.7rem; }
+  .page-head.is-filled:not(.is-contact) .page-lede { font-size: 1rem; line-height: 1.42; }
+  .page-head.is-filled:not(.is-contact)::after { width: 230px; height: 237px; right: -60px; }
+  #team { padding-top: 1rem !important; } #team .section-header { margin-bottom: 1rem; }
+  #team .section-label { font-size: 1.6rem !important; }
+  #team .team-card img { aspect-ratio: 4 / 3; object-position: 50% 12%; }
+}
+.market h3 { max-width: 16ch; text-wrap: balance; }
+@media (max-width: 900px) {
+  .hero.is-cover { --w: clamp(100px, calc(100svh - 540px), 180px); padding-top: 6.6rem; }
+  .hero.is-cover h1 { font-size: clamp(2.05rem, 9.7vw, 2.7rem); margin-bottom: 1rem; }
+  .hero.is-cover p:not(.home-place) { font-size: 1.03rem; line-height: 1.5; }
+}
+/* A propos sur ordinateur : les deux portraits entiers des l'ouverture */
+@media (min-width: 901px) {
+  .page-head.is-filled:not(.is-contact) { padding-top: 7.6rem; padding-bottom: 1.6rem; }
+  .page-head.is-filled:not(.is-contact) .page-title { font-size: clamp(2.4rem, 4vw, 3.6rem); margin-bottom: 0.9rem; }
+  .page-head.is-filled:not(.is-contact) .page-lede { font-size: 1.12rem; max-width: 56rem; }
+  .page-head.is-filled:not(.is-contact)::after { width: 260px; height: 268px; }
+  #team { padding-top: 1rem; } #team .section-header { margin-bottom: 1.3rem; } #team .section-label { font-size: clamp(1.8rem, 2.8vw, 2.5rem) !important; }
+  #team .team-card img { aspect-ratio: 3 / 2; object-position: 50% 12%; }
+}
