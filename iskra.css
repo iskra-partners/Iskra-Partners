@@ -795,19 +795,29 @@ main > section > .band, main > section > .section-header, main > section > .team
 }
 @media (max-width: 900px) { #reconstruction .steps .svc { padding: 0 0 2.4rem !important; } #reconstruction .steps .svc:last-child { padding-bottom: 0 !important; } }
 
+
 /* ==========================================================================
-   Accueil : l'etoile vivante (star.js). En descendant, elle grandit jusqu'a
-   remplir l'ecran, puis les deux practices arrivent.
+   Accueil : bleu uni, etoile blanche, sans effet
    ========================================================================== */
-.hero.is-cover { padding-left: var(--edge); padding-right: var(--edge); }
-.hero.is-cover h1, .hero.is-cover .cover-inner p { animation: rise-in 1s var(--ease) both; }
-.hero.is-cover .cover-inner p { animation-delay: 0.15s; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(38px); } to { opacity: 1; transform: none; } }
-.home-practices { padding-left: var(--edge); padding-right: var(--edge); }
-.star-pin { position: relative; height: calc(100vh + 85vh); height: calc(100lvh + 85vh); }
-.star-pin .hero.is-cover { position: sticky; top: 0; height: 100vh; height: 100lvh; min-height: 0; }
-.star-pin .hero.is-cover .cover-star { display: none; }
-.after-star { position: relative; z-index: 3; margin-top: -58vh; }
-.star-pin canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.star-pin .cover-inner { opacity: var(--text, 1); transform: translateY(var(--lift, 0)); }
-@media (prefers-reduced-motion: reduce) { .hero.is-cover h1, .hero.is-cover .cover-inner p { animation: none; } }
+.hero.is-cover, .home-practices { padding-left: var(--edge); padding-right: var(--edge); }
+.cover-star-shape { background: #fff; animation: none; }
+.hero.is-cover .cover-star { animation: none; }
+
+/* ---------- Cartes : intitule en haut, points en colonnes sous un filet, sans puce ---------- */
+.stack .svc:has(.dot-list) { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 2.4rem; }
+.stack .svc:has(.dot-list) h3 { max-width: 24ch; }
+.stack .svc .dot-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.2rem; margin: 0; }
+.stack .svc .dot-list li, .stack .svc .dot-list li:first-child, .stack .svc .dot-list li:last-child { padding: 1.1rem 0 0; border-top: 2px solid var(--soft); font-size: 1.14rem; font-weight: 500; line-height: 1.42; }
+.stack .svc .dot-list li::before { display: none; }
+
+/* ---------- Partenaires juridiques : memes lignes dans les deux fiches ---------- */
+.p-grid.is-two { grid-template-rows: auto auto auto 1fr auto; row-gap: 0; }
+.p-grid.is-two .p-card { display: grid; grid-template-rows: subgrid; grid-row: span 5; align-content: stretch; }
+.p-grid.is-two .p-card .p-rep { margin: 0 !important; align-items: flex-start; align-self: stretch !important; }
+@media (max-width: 900px) {
+  .stack .svc .dot-list { grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }
+  .stack .svc:has(.dot-list) { gap: 1.4rem; align-content: start; }
+  .stack .svc .dot-list li, .stack .svc .dot-list li:first-child, .stack .svc .dot-list li:last-child { padding-top: 0.75rem; border-top-width: 1px; font-size: 1.07rem; }
+  .p-grid.is-two { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 88%; grid-template-rows: auto auto auto 1fr auto; row-gap: 0; }
+  .p-grid.is-two .p-card { display: grid; grid-row: span 5; }
+}
