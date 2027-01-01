@@ -120,7 +120,7 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
       st.classList.remove('is-stacked');
       cards.forEach(function (c) { c.style.minHeight = ''; });
       const h = Math.max.apply(null, cards.map(function (c) { return c.offsetHeight; }));
-      const top = bar.offsetHeight + 12, gap = 12;
+      const top = bar.offsetHeight + 16, gap = 0;
       if (calm || h + top + gap * cards.length > window.innerHeight) return;
       cards.forEach(function (c, i) { c.style.minHeight = h + 'px'; c.style.top = top + i * gap + 'px'; });
       st.classList.add('is-stacked');

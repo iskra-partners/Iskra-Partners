@@ -642,34 +642,6 @@ footer p a:hover { color: #fff !important; }
    Version 11 : bandeau blanc a onglets de couleur, accueil en un ecran,
    logos centres, cartes calees en haut, page Partenaires
    ========================================================================== */
-/* ---------- Bandeau : chaque practice a sa couleur, l'onglet se prolonge dans la page ---------- */
-nav, nav.scrolled { background: #fff; border-bottom: 0; padding-top: 0; padding-bottom: 0; height: 5rem; }
-.nav-links { align-self: stretch; align-items: stretch; gap: 0; }
-.nav-links li { display: flex; }
-.nav-links a, .nav-links a.nav-practice, .nav-links li:last-child a { display: flex; align-items: center; padding: 0 1.5rem; color: #021f59; font-size: 1.02rem; font-weight: 700; background: none; transition: background 0.3s var(--ease), color 0.3s var(--ease); }
-.nav-links .nav-sep { display: none; }
-.nav-links a.nav-practice.is-tech, .nav-links a.nav-practice.is-tech:hover { background: #021f59; color: #fff; }
-.nav-links a.nav-practice.is-dev, .nav-links a.nav-practice.is-dev:hover { background: #c9d2e6; color: #021f59; }
-.nav-links a::after, .nav-links a.nav-practice::after { display: block; left: 1.5rem; right: 1.5rem; bottom: 1.35rem; width: auto !important; height: 2px; background: currentColor; transform: scaleX(0); transition: transform 0.35s var(--ease); }
-.nav-links a:hover::after, .nav-links a.nav-practice:hover::after, .nav-links a[aria-current]::after, .nav-links a.nav-practice[aria-current]::after { transform: scaleX(1); }
-.nav-links li:last-child a:hover { background: none; }
-.nav-links li:last-child a::after { display: block; }
-.lang-btn, .nav-actions .lang-btn { color: #566788; }
-.lang-btn.active, .lang-btn:hover:not(.active) { color: #021f59; }
-.hamburger span { background: #021f59; }
-nav a:focus-visible, nav button:focus-visible { outline-color: #7f91b0; outline-offset: -4px; }
-.scroll-progress { background: #7f91b0; }
-/* menu du telephone : cinq bandes de couleur */
-.mobile-menu { background: #021f59; padding: 4.4rem 0 0; }
-.mobile-menu::before { display: none; }
-.mobile-menu a, .mobile-menu a.nav-practice { flex: 1 1 0; min-height: 4.2rem; padding: 0 1.5rem; border: 0; font-size: 1.85rem; }
-.mobile-menu > a::after { color: inherit; opacity: 0.7; }
-.mobile-menu > a:nth-child(1) { background: #021f59; color: #fff; }
-.mobile-menu > a:nth-child(2) { background: #c9d2e6; color: #021f59; }
-.mobile-menu > a:nth-child(3) { background: #0a2d75; color: #fff; }
-.mobile-menu > a:nth-child(4) { background: #edeff3; color: #021f59; }
-.mobile-menu > a:nth-child(5) { background: #021f59; color: #fff; }
-
 /* ---------- Accueil : le titre et les deux practices dans le meme ecran ---------- */
 .hero.is-cover { padding: 5rem 0 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 100vh; min-height: 100svh; }
 .hero.is-cover .cover-inner { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; max-width: none; margin: 0; padding: 2.5rem max(4rem, calc((100% - 1240px) / 2)); }
@@ -766,13 +738,10 @@ nav a:focus-visible, nav button:focus-visible { outline-color: #7f91b0; outline-
 .rail-index, .rail-dots { display: none; }
 
 @media (max-width: 1150px) and (min-width: 901px) {
-  .nav-links a, .nav-links a.nav-practice, .nav-links li:last-child a { padding: 0 0.95rem; font-size: 0.95rem; }
-  .nav-links a::after, .nav-links a.nav-practice::after { left: 0.95rem; right: 0.95rem; }
   .p-grid.is-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #reconstruction .steps .svc h3 { min-height: 0; }
 }
 @media (max-width: 900px) {
-  nav, nav.scrolled { height: 4.4rem; padding-top: 0; padding-bottom: 0; }
   .hero.is-cover { padding: 4.4rem 0 0; min-height: 100vh; min-height: 100svh; }
   .hero.is-cover .cover-inner { padding: 1.6rem 1.5rem; }
   .hero.is-cover h1 { font-size: clamp(2.2rem, 10.4vw, 3.4rem); line-height: 1.03; letter-spacing: -0.03em; margin-bottom: 0.9rem; max-width: 15ch; }
@@ -857,3 +826,34 @@ nav a:focus-visible, nav button:focus-visible { outline-color: #7f91b0; outline-
   .page-head.is-practice .page-lede { padding-top: 0.5rem; }
 }
 @media (max-width: 900px) { main section.home-partners:not(.hero):not(.page-head) { padding-left: 0; padding-right: 0; } }
+
+/* ==========================================================================
+   Version 12 : tout sur la meme marge, cartes allegees
+   ========================================================================== */
+:root { --edge: max(4rem, calc((100% - 1240px) / 2)); }
+nav, nav.scrolled, footer { padding-left: var(--edge); padding-right: var(--edge); }
+main > section:not(.hero):not(.home-partners) { padding-left: var(--edge); padding-right: var(--edge); }
+main > section > .band, main > section > .section-header, main > section > .team-grid { max-width: none; margin-left: 0; margin-right: 0; width: 100%; }
+.page-head.is-practice.is-dev { background: #edeff3; }
+/* deux tons seulement, pas de motif, une seule carte visible a la fois */
+.stack .svc::after { display: none; }
+.stack .svc, .stack .svc:nth-child(3) { --ink: #fff; --soft: #c9d2e6; background: #021f59; scale: none; }
+.stack .svc:nth-child(even), .stack .svc:nth-child(4) { --ink: #021f59; --soft: #7f91b0; background: #edeff3; }
+.stack .svc-num { font-size: clamp(1.7rem, 2.4vw, 2.1rem); letter-spacing: -0.02em; line-height: 1; }
+.stack .svc-head { gap: 0.7rem; }
+.stack .svc .svc-intro { font-weight: 600; }
+.stack .svc .dot-list li { border-top: 0; padding: 0 0 0.85rem 1.5rem; }
+.stack .dot-list li::before { top: 0; }
+#reconstruction { background: #edeff3; margin: 0; padding: clamp(3.4rem, 9vh, 6rem) 0; box-shadow: 0 0 0 100vmax #edeff3; clip-path: inset(0 -100vmax); }
+.svc-grid.steps { gap: 0 2.4rem; }
+#reconstruction .steps .svc, #reconstruction .steps .svc:nth-child(1), #reconstruction .steps .svc:nth-child(even) { background: none; color: #021f59; padding: 0.6rem 0 0; }
+#reconstruction .steps .svc-num { font-size: clamp(1.7rem, 2.4vw, 2.1rem); color: #7f91b0; margin-bottom: 0.7rem; }
+@media (max-width: 900px) {
+  :root { --edge: 1.5rem; }
+  .stack .svc-num { font-size: 1.6rem; }
+  .stack .svc-head { gap: 0.4rem; }
+  #reconstruction { margin: 0; padding: 3.2rem 0 3.6rem; }
+  .svc-grid.steps { gap: 0; padding-left: 1.5rem; }
+  #reconstruction .steps .svc { padding: 0 0 2.4rem; } #reconstruction .steps .svc:last-child { padding: 0; }
+}
+@media (max-width: 900px) { #reconstruction .steps .svc { padding: 0 0 2.4rem !important; } #reconstruction .steps .svc:last-child { padding-bottom: 0 !important; } }
