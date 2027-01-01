@@ -81,24 +81,7 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
     panels.forEach(function (p, k) { p.classList.toggle('is-active', k === i); p.setAttribute('aria-pressed', k === i); });
     rows.forEach(function (r, k) { r.classList.toggle('is-active', k === i); });
     count.textContent = (i + 1) + ' / ' + rows.length;
-    fit();
   }
-  function fit() {
-    const r = rows[current]; if (!r) return;
-    const parts = [r.querySelector('.ev-photos'), r.querySelector('.ev-side')];
-    parts.forEach(function (p) { if (p) { p.style.marginTop = ''; p.classList.remove('is-next'); } });
-    if (!window.matchMedia('(max-width: 700px)').matches) return;
-    const room = window.innerHeight - document.getElementById('mainNav').offsetHeight;
-    const top = root.closest('section').getBoundingClientRect().top;
-    const hit = parts.find(function (p) { return p && p.offsetHeight && p.getBoundingClientRect().bottom - top > room; });
-    if (!hit) return;
-    hit.style.marginTop = Math.max(0, room - (hit.getBoundingClientRect().top - top)) + 24 + 'px';
-    hit.classList.add('is-next');
-  }
-  let wide = 0;
-  window.addEventListener('resize', function () { if (window.innerWidth !== wide) { wide = window.innerWidth; fit(); } });
-  window.addEventListener('load', fit);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   function slideTo(i, smooth) {
     const p = panels[i];
     stage.scrollTo({ left: p.offsetLeft - (stage.clientWidth - p.offsetWidth) / 2, behavior: smooth && !calm.matches ? 'smooth' : 'auto' });
@@ -160,7 +143,7 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
       cards.forEach(function (c) { c.style.minHeight = ''; });
       const h = Math.max.apply(null, cards.map(function (c) { return c.offsetHeight; }));
       const top = bar.offsetHeight + 16, gap = 0;
-      if (calm || window.innerWidth <= 900 || h + top + gap * cards.length > window.innerHeight) return;
+      if (calm || h + top + gap * cards.length > window.innerHeight) return;
       cards.forEach(function (c, i) { c.style.minHeight = h + 'px'; c.style.top = top + i * gap + 'px'; });
       st.classList.add('is-stacked');
     });
@@ -259,23 +242,3 @@ document.querySelectorAll('[data-picker]').forEach(function (grid) {
   grid.classList.add('has-board');
   pick(0, 1);
 });
-
-// Telephone : une partie entiere par ecran. Le titre de la partie reste en haut,
-// chaque carte remplit le reste de l'ecran (voir "parties" dans iskra.css).
-(function () {
-  const phone = window.matchMedia('(max-width: 700px)');
-  const groups = Array.from(document.querySelectorAll('[data-parts]'));
-  let width = 0;
-  function measure() {
-    groups.forEach(function (g) { g.style.setProperty('--head', g.querySelector('[data-head]').offsetHeight + 'px'); });
-    if (!phone.matches) return;
-    // si une partie depasse l'ecran, le defilement reste libre a l'interieur
-    const room = window.innerHeight + 4;
-    const tall = Array.from(document.querySelectorAll('#news, #partners, .page-head, #team .team-card, .reason, [data-parts] .svc')).some(function (p) { return p.scrollHeight > room; });
-    document.documentElement.classList.toggle('has-parts', !tall);
-  }
-  window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; measure(); } });
-  window.addEventListener('load', measure);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  measure();
-})();
