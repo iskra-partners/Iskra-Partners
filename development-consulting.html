@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#021f59">
 <title>ISKRA Partners Development Consulting | Technical assistance and reconstruction</title>
 <meta name="description" content="ISKRA Partners Development Consulting delivers technical assistance in developing countries and supports private-sector engagement for Ukraine's reconstruction.">
 <meta property="og:title" content="ISKRA Partners Development Consulting">
@@ -1496,7 +1497,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 </style>
-<link rel="stylesheet" href="iskra.css?v=9">
+<link rel="stylesheet" href="iskra.css?v=10">
 </head>
 <body>
 
@@ -1505,7 +1506,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <div class="scroll-progress" id="scrollProgress"></div>
 
 <nav id="mainNav">
-  <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup_navy.svg" alt="ISKRA Partners"></a>
+  <a href="index.html" class="logo" aria-label="ISKRA Partners"><img src="logo_lockup.svg" alt="ISKRA Partners"></a>
   <ul class="nav-links">
     <li><a class="nav-practice is-tech" href="tech.html">Tech</a></li>
     <li><a class="nav-practice is-dev" href="development-consulting.html" aria-current="page">Development Consulting</a></li>
@@ -1531,11 +1532,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   <a href="about.html" data-i18n="nav_about">About</a>
   <a href="partners.html" data-i18n="nav_partners">Partners</a>
   <a href="contact.html" data-i18n="nav_contact">Contact</a>
+  <p class="menu-mail"><a href="mailto:contact@iskra-partners.com">contact@iskra-partners.com</a></p>
 </div>
 
 <main>
 
-<div class="deck-split">
 <section class="page-head is-practice is-dev">
   <div class="band">
     <a class="crumb" href="index.html">&larr; ISKRA Partners</a>
@@ -1555,7 +1556,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
       <div class="field" id="technical-assistance">
       <h2 class="sub-title fade-in" data-i18n="lbl_ta">Technical assistance</h2>
       <p class="lede fade-in" data-i18n="ta_lede">Expertise for development programmes in emerging countries, across four domains.</p>
-      <div class="after-lede svc-grid">
+      <div class="after-lede svc-grid stack" data-stack>
         <div class="svc">
           <div class="svc-head"><span class="svc-num">1.</span>
           <h3 data-i18n="d1_h">Policy and regulatory frameworks, energy sector reform</h3></div>
@@ -1604,7 +1605,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
       <div class="field" id="reconstruction">
       <h2 class="sub-title fade-in" data-i18n="lbl_recon">Ukraine reconstruction</h2>
       <p class="lede fade-in" data-i18n="recon_lede">We prepare projects in the energy and water sectors with Ukrainian beneficiaries, international companies and specialist partners. Each project moves through four stages.</p>
-      <div class="after-lede svc-grid">
+      <div class="after-lede svc-grid steps" data-steps>
         <div class="svc">
           <div class="svc-head"><span class="svc-num">1.</span>
           <h3 data-i18n="r1_h">Identify needs and assess project readiness</h3></div>
@@ -1643,37 +1644,43 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   </div>
 </section>
 
-</div>
-
-<section id="events">
+<section id="news">
   <div class="section-header fade-in">
-    <span class="section-label" data-i18n="lbl_events">Events</span>
+    <span class="section-label" data-i18n="lbl_events">News</span>
   </div>
   <div class="band">
-    <p class="lede fade-in" data-i18n="dev_ev_lede">We contribute to sector dialogue and institutional exchanges on development, investment and reconstruction, bringing together public institutions, companies, research organisations and financing actors.</p>
     <div class="ev-stage" data-stage>
       <div class="ev-row" id="rebuild-ukraine">
-        <div class="ev-media"><img src="photos/rebuild-ukraine.jpg" alt="Rebuild Ukraine 2026, Warsaw" loading="lazy"></div>
-        <div>
+        <div class="ev-photos"><div class="ev-media"><img src="photos/rebuild-ukraine.jpg" alt="ReBuild Ukraine 2026, Warsaw" loading="lazy"></div></div>
+        <div class="ev-text">
           <span class="ev-date" data-i18n="rb_d">12–13 November 2026 · Warsaw, Poland</span>
-          <h3>Rebuild Ukraine 2026</h3>
-          <p data-i18n="rb_p">Sixth edition of the international exhibition and conference dedicated to Ukraine’s reconstruction, covering construction and energy. ISKRA Partners took part in the business programme, with meetings between Ukrainian beneficiaries, international companies and financing institutions.</p>
+          <h3>ReBuild Ukraine</h3>
+          <p data-i18n="rb_p">Participating in the flagship conference for Ukraine’s reconstruction, meeting French, European and Ukrainian partners in Warsaw to explore cooperation in reconstruction, energy, water and infrastructure</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos"><h4 data-i18n="l_with">With</h4><div><img src="logos/idf.png" alt="Région Île-de-France" loading="lazy"><img src="logos/kyiv-rda.png" alt="Regional Development Agency of Kyiv Region" loading="lazy"></div></div>
         </div>
       </div>
       <div class="ev-row" id="national-assembly">
-        <div class="ev-media"><img src="parliament.jpg" alt="Assemblée nationale, Paris" loading="lazy"></div>
-        <div>
+        <div class="ev-photos"><div class="ev-media"><img src="parliament.jpg" alt="Conference at the French National Assembly, Paris" loading="lazy"></div></div>
+        <div class="ev-text">
           <span class="ev-date" data-i18n="dv2_d">June 2026</span>
-          <h3 data-i18n="dv2_h">Conference at the French National Assembly</h3>
-          <p data-i18n="dv2_p">Contribution to a conference on Ukraine’s energy reconstruction, addressing energy resilience, reconstruction priorities and international financing mechanisms.</p>
+          <h3 data-i18n="dv2_h">Conference at the French Parliament</h3>
+          <p data-i18n="dv2_p">Presenting an overview of Ukraine’s reconstruction strategy, needs and priorities, as well as financing options, at the conference “Ukraine: Rebuilding with Sustainable Carbon-Free Energy” at the French National Assembly</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos"><h4 data-i18n="l_with">With</h4><div><img src="logos/calidris.png" alt="Calidris" loading="lazy"><img src="logos/eastern.png" alt="Eastern Circles" loading="lazy"><img src="logos/uwea.png" alt="Ukrainian Wind Energy Association" loading="lazy"><img src="logos/genome.png" alt="Genome Green" loading="lazy"></div></div>
         </div>
       </div>
       <div class="ev-row" id="financing-webinar">
-        <div class="ev-media" data-panel="logo"><img src="partners/bpifrance.png" alt="Bpifrance" loading="lazy"></div>
-        <div>
+        <div class="ev-photos"><div class="ev-media" data-panel="wide"><img src="photos/webinar.jpg" alt="Speakers and slide of the March 2026 webinar on reconstruction needs in Ukraine" loading="lazy"></div></div>
+        <div class="ev-text">
           <span class="ev-date" data-i18n="ev2_d">March 2026</span>
-          <h3 data-i18n="dv1_h">Reconstruction-financing webinar with Bpifrance</h3>
-          <p data-i18n="dv1_p">Co-organised webinar for French SMEs and mid-sized companies on the French Treasury’s Ukraine bilateral fund, financing instruments, regulatory considerations and reconstruction project preparation.</p>
+          <h3 data-i18n="dv1_h">French-Ukrainian webinar on reconstruction projects in Ukraine</h3>
+          <p data-i18n="dv1_p">Organised a webinar for French companies on reconstruction priorities, financing instruments, regulation and access to projects in Ukraine</p>
+        </div>
+        <div class="ev-side">
+          <div class="ev-logos"><h4 data-i18n="l_spk">Speakers</h4><div><img src="logos/bpifrance.png" alt="Bpifrance" loading="lazy"><img src="logos/teleos.png" alt="Teleos" loading="lazy"><img src="logos/appleton-luff.png" alt="Appleton Luff" loading="lazy"></div></div>
         </div>
       </div>
     </div>
@@ -1703,11 +1710,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <script>
 const translations = {
   en: {
+    l_with:"With",
+    l_spk:"Speakers",
     rb_d:"12–13 November 2026 · Warsaw, Poland",
-    rb_p:"Sixth edition of the international exhibition and conference dedicated to Ukraine’s reconstruction, covering construction and energy. ISKRA Partners took part in the business programme, with meetings between Ukrainian beneficiaries, international companies and financing institutions.",
+    rb_p:"Participating in the flagship conference for Ukraine’s reconstruction, meeting French, European and Ukrainian partners in Warsaw to explore cooperation in reconstruction, energy, water and infrastructure",
     lbl_what:"What we do",
     pr_tag:"Practice",
-    lbl_events:"Events",
+    lbl_events:"News",
     ev2_d:"March 2026",
     dev_lede:"ISKRA Partners Development Consulting provides sector advisory and delivers technical assistance projects in developing countries, working with public institutions, development partners and programme implementers. Our expertise includes energy-sector reform, legal and regulatory frameworks, institutional capacity building and industrial decarbonisation.",
     dev_p2:"The practice also supports private-sector engagement for the reconstruction of Ukraine’s energy and water sectors.",
@@ -1742,22 +1751,23 @@ const translations = {
     r4_h:"Support implementation, coordination and reporting",
     r4_a:"Facilitation of coordination among beneficiaries, public authorities, participating companies and technical partners.",
     r4_b:"Monitoring of agreed workplans and milestones, with consolidation of progress and results reporting.",
-    dev_ev_lede:"We contribute to sector dialogue and institutional exchanges on development, investment and reconstruction, bringing together public institutions, companies, research organisations and financing actors.",
-    dv1_h:"Reconstruction-financing webinar with Bpifrance",
-    dv1_p:"Co-organised webinar for French SMEs and mid-sized companies on the French Treasury’s Ukraine bilateral fund, financing instruments, regulatory considerations and reconstruction project preparation.",
+    dv1_h:"French-Ukrainian webinar on reconstruction projects in Ukraine",
+    dv1_p:"Organised a webinar for French companies on reconstruction priorities, financing instruments, regulation and access to projects in Ukraine",
     dv2_d:"June 2026",
-    dv2_h:"Conference at the French National Assembly",
-    dv2_p:"Contribution to a conference on Ukraine’s energy reconstruction, addressing energy resilience, reconstruction priorities and international financing mechanisms.",
+    dv2_h:"Conference at the French Parliament",
+    dv2_p:"Presenting an overview of Ukraine’s reconstruction strategy, needs and priorities, as well as financing options, at the conference “Ukraine: Rebuilding with Sustainable Carbon-Free Energy” at the French National Assembly",
     nav_about:"About",
     nav_partners:"Partners",nav_contact:"Contact",
     footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
   },
   fr: {
+    l_with:"Avec",
+    l_spk:"Intervenants",
     rb_d:"12–13 novembre 2026 · Varsovie, Pologne",
-    rb_p:"Sixième édition du salon et de la conférence internationale consacrés à la reconstruction de l’Ukraine, sur la construction et l’énergie. ISKRA Partners a participé au programme d’affaires, avec des rendez-vous entre bénéficiaires ukrainiens, entreprises internationales et institutions de financement.",
+    rb_p:"Participation à la conférence phare sur la reconstruction de l’Ukraine, à la rencontre de partenaires français, européens et ukrainiens à Varsovie, pour explorer des coopérations dans la reconstruction, l’énergie, l’eau et les infrastructures",
     lbl_what:"Notre métier",
     pr_tag:"Pôle",
-    lbl_events:"Événements",
+    lbl_events:"Actualités",
     ev2_d:"Mars 2026",
     dev_lede:"ISKRA Partners Development Consulting fournit du conseil sectoriel et met en œuvre des projets d’assistance technique dans les pays en développement, aux côtés des institutions publiques, des bailleurs et des opérateurs de programmes. Notre expertise couvre la réforme du secteur de l’énergie, les cadres juridiques et réglementaires, le renforcement des capacités institutionnelles et la décarbonation industrielle.",
     dev_p2:"Le pôle accompagne également l’engagement du secteur privé dans la reconstruction des secteurs de l’énergie et de l’eau en Ukraine.",
@@ -1792,12 +1802,11 @@ const translations = {
     r4_h:"Accompagner la mise en œuvre, la coordination et le reporting",
     r4_a:"Facilitation de la coordination entre bénéficiaires, autorités publiques, entreprises participantes et partenaires techniques.",
     r4_b:"Suivi des plans de travail et des jalons convenus, avec consolidation du reporting d’avancement et de résultats.",
-    dev_ev_lede:"Nous contribuons au dialogue sectoriel et aux échanges institutionnels sur le développement, l’investissement et la reconstruction, en réunissant institutions publiques, entreprises, organismes de recherche et acteurs du financement.",
-    dv1_h:"Webinaire sur le financement de la reconstruction avec Bpifrance",
-    dv1_p:"Webinaire co-organisé pour les PME et ETI françaises sur le fonds bilatéral Ukraine de la Direction générale du Trésor, les instruments de financement, les enjeux réglementaires et la préparation des projets de reconstruction.",
+    dv1_h:"Webinaire franco-ukrainien sur les projets de reconstruction en Ukraine",
+    dv1_p:"Organisation d’un webinaire pour les entreprises françaises sur les priorités de reconstruction, les instruments de financement, la réglementation et l’accès aux projets en Ukraine",
     dv2_d:"Juin 2026",
-    dv2_h:"Conférence à l’Assemblée nationale",
-    dv2_p:"Contribution à une conférence sur la reconstruction énergétique de l’Ukraine : résilience énergétique, priorités de reconstruction et mécanismes de financement internationaux.",
+    dv2_h:"Conférence au Parlement français",
+    dv2_p:"Présentation de la stratégie, des besoins et des priorités de reconstruction de l’Ukraine, ainsi que des options de financement, à la conférence « Ukraine: Rebuilding with Sustainable Carbon-Free Energy » à l’Assemblée nationale",
     nav_about:"À propos",
     nav_partners:"Partenaires",nav_contact:"Contact",
     footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
@@ -2048,6 +2057,6 @@ document.addEventListener('keydown', function (e) {
   if (document.getElementById('mobileMenu').classList.contains('open')) toggleMenu();
 });
 </script>
-<script src="iskra.js?v=9"></script>
+<script src="iskra.js?v=10"></script>
 </body>
 </html>

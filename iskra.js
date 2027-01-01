@@ -1,4 +1,4 @@
-// Evenements des practices : une galerie de panneaux construite a partir de la
+// Actualites des practices : une galerie de panneaux construite a partir de la
 // liste HTML. Sans JavaScript, la liste reste lisible telle quelle.
 document.querySelectorAll('[data-stage]').forEach(function (root) {
   const rows = Array.from(root.querySelectorAll('.ev-row'));
@@ -80,32 +80,9 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
   }, { passive: true });
   phone.addEventListener('change', function () { if (phone.matches) slideTo(current, false); });
 
-  // Adopt AI : les volets s'ouvrent un par un.
-  root.querySelectorAll('.ev-points').forEach(function (list) {
-    const items = Array.from(list.children);
-    function open(item) {
-      items.forEach(function (x) {
-        const on = x === item && !x.classList.contains('is-open');
-        x.classList.toggle('is-open', on);
-        x.querySelector('button').setAttribute('aria-expanded', on);
-      });
-    }
-    items.forEach(function (x) {
-      const h = x.querySelector('h4'), p = x.querySelector('p');
-      const b = document.createElement('button');
-      b.type = 'button';
-      const t = copy(h, ''); b.append(t);
-      delete h.dataset.i18n; h.textContent = ''; h.append(b);
-      const fold = document.createElement('div');
-      fold.className = 'ev-fold'; p.before(fold); fold.append(p);
-      b.addEventListener('click', function () { open(x); });
-    });
-    open(items[0]);
-  });
-
   root.prepend(stage);
   root.classList.add('is-ready');
-  // Un lien direct (#adopt-ai) ouvre le bon evenement.
+  // Un lien direct (#adopt-ai) ouvre la bonne actualite.
   function fromHash(first) {
     const i = rows.findIndex(function (r) { return '#' + r.id === location.hash; });
     if (i < 0) { if (first) show(0); return; }
@@ -127,3 +104,61 @@ document.querySelectorAll('[data-stage]').forEach(function (root) {
     io.observe(stage);
   } else enter();
 });
+
+// Services : des cartes qui s'empilent au defilement. Toutes prennent la hauteur
+// de la plus haute ; si l'ecran est trop petit, elles restent simplement a la suite.
+(function () {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stacks = Array.from(document.querySelectorAll('[data-stack]'));
+  const steps = Array.from(document.querySelectorAll('[data-steps], [data-lit]'));
+  if (!stacks.length && !steps.length) return;
+  const bar = document.getElementById('mainNav');
+
+  function measure() {
+    stacks.forEach(function (st) {
+      const cards = Array.from(st.children);
+      st.classList.remove('is-stacked');
+      cards.forEach(function (c) { c.style.minHeight = ''; });
+      const h = Math.max.apply(null, cards.map(function (c) { return c.offsetHeight; }));
+      const top = bar.offsetHeight + 12, gap = 12;
+      if (calm || h + top + gap * cards.length > window.innerHeight) return;
+      cards.forEach(function (c, i) { c.style.minHeight = h + 'px'; c.style.top = top + i * gap + 'px'; });
+      st.classList.add('is-stacked');
+    });
+    paint();
+  }
+  function paint() {
+    stacks.forEach(function (st) {
+      const cards = Array.from(st.children), on = st.classList.contains('is-stacked');
+      cards.forEach(function (c, i) {
+        const next = cards[i + 1];
+        let p = 0;
+        if (on && next) p = Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight));
+        c.style.setProperty('--under', p.toFixed(3));
+      });
+    });
+    const line = window.innerHeight * 0.62;
+    steps.forEach(function (st) {
+      const b = st.getBoundingClientRect();
+      st.style.setProperty('--run', Math.min(1, Math.max(0, (line - b.top) / b.height)).toFixed(3));
+      Array.from(st.children).forEach(function (c) { c.classList.toggle('is-lit', calm || c.getBoundingClientRect().top < line); });
+    });
+  }
+  let queued = false;
+  window.addEventListener('scroll', function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; paint(); });
+  }, { passive: true });
+  // Sur telephone, la barre du navigateur change la hauteur : on ne remesure que si la largeur ou la langue change.
+  let width = 0, lang = '';
+  function check() {
+    const l = document.documentElement.lang;
+    if (window.innerWidth === width && l === lang) return;
+    width = window.innerWidth; lang = l; measure();
+  }
+  window.addEventListener('resize', check);
+  window.addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  check();
+})();
