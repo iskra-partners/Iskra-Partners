@@ -1353,8 +1353,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <main>
 
 <section class="hero is-cover">
+  <div class="cover-star" aria-hidden="true"><span class="cover-star-shape"></span></div>
   <div class="cover-inner">
-    <img class="cover-star" src="star_white.svg" alt="">
+    
     <h1 data-i18n="hero_headline">Strategic advisory and international cooperation</h1>
     <p data-i18n="hero_p">ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices.</p>
     <p class="home-place">Paris, France</p>
@@ -1377,6 +1378,47 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
   </a>
 </div>
 </div>
+
+<section class="home-news">
+  <h2 class="home-title fade-in" data-i18n="lbl_events">Events</h2>
+  <div class="news-grid">
+    <a class="news-card fade-in" href="tech.html#events">
+      <span class="news-media"><img src="photos/adopt-ai-panel.jpg" alt="" loading="lazy"></span>
+      <span class="news-date" data-i18n="h1_d">3–4 December 2026 · Grand Palais, Paris</span>
+      <span class="news-title">Adopt AI 2026</span>
+    </a>
+    <a class="news-card fade-in" href="tech.html#events">
+      <span class="news-media"><img src="edw.jpg" alt="" loading="lazy"></span>
+      <span class="news-date" data-i18n="h2_d">2–6 November 2026 · Bpifrance, Paris</span>
+      <span class="news-title">European Defence Week 2026</span>
+    </a>
+    <a class="news-card fade-in" href="development-consulting.html#events">
+      <span class="news-media"><img src="parliament.jpg" alt="" loading="lazy"></span>
+      <span class="news-date" data-i18n="h3_d">June 2026</span>
+      <span class="news-title" data-i18n="h3_h">Conference at the French National Assembly</span>
+    </a>
+  </div>
+</section>
+
+<section class="home-partners">
+  <h2 class="home-title fade-in" data-i18n="partners_label">Our partners</h2>
+  <a class="logo-wall fade-in" href="partners.html">
+      <img src="partners/kharkiv-it-cluster.png" alt="Kharkiv IT Cluster" loading="lazy">
+      <img src="partners/artefact.png" alt="Artefact" loading="lazy">
+      <img src="partners/bpifrance.png" alt="Bpifrance" loading="lazy">
+      <img src="partners/european-defence-alliance.png" alt="European Defence Alliance" loading="lazy">
+      <img src="partners/inas.png" alt="INAS" loading="lazy">
+      <img src="partners/defence-builder.png" alt="Defence Builder" loading="lazy">
+      <img src="partners/sikorsky-challenge.png" alt="Sikorsky Challenge" loading="lazy">
+      <img src="partners/lviv-polytechnic.png" alt="Lviv Polytechnic National University" loading="lazy">
+      <img src="partners/solarpower-europe.png" alt="SolarPower Europe" loading="lazy">
+      <img src="partners/ip-office.png" alt="IP Office of Ukraine" loading="lazy">
+      <img src="partners/rda-kyiv.png" alt="Regional Development Agency of Kyiv Region" loading="lazy">
+      <img src="partners/rda-odesa.png" alt="Regional Development Agency of Odesa Region" loading="lazy">
+      <img src="partners/defense-angels.png" alt="Défense Angels" loading="lazy">
+      <img src="partners/daen.png" alt="Defence Angels European Network" loading="lazy">
+  </a>
+</section>
 
 </main>
 
@@ -1408,6 +1450,7 @@ const translations = {
     footer:"© ISKRA Partners 2027. All rights reserved.",legal_link:"Legal notice",legal_close:"Close",legal_title:"Legal notice",legal_pub_title:"Publisher",legal_host_title:"Hosting",legal_ip_title:"Intellectual property",legal_ip_p:"All content on this site (texts, images, logos) is the exclusive property of ISKRA Partners. Any reproduction, even partial, is prohibited without prior authorization.",legal_data_title:"Personal data",legal_data_p:"This site does not collect any personal data. No tracking cookies are used. Email exchanges are treated confidentially and are not shared with third parties.",
     hero_p:"ISKRA Partners is an advisory company operating in strategic sectors, organised into two practices.",
     gate_tech:"Startups and technology companies entering international markets.",
+    lbl_events:"Events",partners_label:"Our partners",h1_d:"3–4 December 2026 · Grand Palais, Paris",h2_d:"2–6 November 2026 · Bpifrance, Paris",h3_d:"June 2026",h3_h:"Conference at the French National Assembly",
     gate_dev:"Technical assistance in developing countries, and private-sector engagement in Ukraine.",
     gate_cta:"Explore our expertise",
   },
@@ -1419,6 +1462,7 @@ const translations = {
     footer:"© ISKRA Partners 2027. Tous droits réservés.",legal_link:"Mentions légales",legal_close:"Fermer",legal_title:"Mentions légales",legal_pub_title:"Éditeur",legal_host_title:"Hébergement",legal_ip_title:"Propriété intellectuelle",legal_ip_p:"L'ensemble du contenu de ce site (textes, images, logos) est la propriété exclusive d'ISKRA Partners. Toute reproduction, même partielle, est interdite sans autorisation préalable.",legal_data_title:"Données personnelles",legal_data_p:"Ce site ne collecte aucune donnée personnelle. Aucun cookie de traçage n'est utilisé. Les échanges par email sont traités de manière confidentielle et ne sont pas transmis à des tiers.",
     hero_p:"ISKRA Partners est un cabinet de conseil qui intervient dans des secteurs stratégiques, organisé en deux pôles.",
     gate_tech:"Start-ups et entreprises technologiques en développement international.",
+    lbl_events:"Événements",partners_label:"Nos partenaires",h1_d:"3–4 décembre 2026 · Grand Palais, Paris",h2_d:"2–6 novembre 2026 · Bpifrance, Paris",h3_d:"Juin 2026",h3_h:"Conférence à l’Assemblée nationale",
     gate_dev:"Assistance technique dans les pays en développement et mobilisation du secteur privé en Ukraine.",
     gate_cta:"Découvrir notre expertise",
   },
